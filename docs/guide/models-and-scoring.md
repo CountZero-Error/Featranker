@@ -45,6 +45,35 @@ print(f"{len(report['models'])} models, {len(families)} families, top 3 {top}")
 5 models, 5 families, top 3 ['s5', 'bmi', 'bp']
 ```
 
+Multiclass works the same way. The wine data has three classes, so a scorer that handles more than two classes fits, such as `balanced_accuracy`.
+
+```python
+from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+
+from featranker import FeatureRanker
+
+data = load_wine(as_frame=True)
+X_train, X_eval, y_train, y_eval = train_test_split(
+    data.data, data.target, test_size=0.3, stratify=data.target, random_state=0
+)
+
+ranker = FeatureRanker(task="clf", group="fast", verbose=False)
+ranker.fit(X_train, y_train)
+report = ranker.rank_features(X_eval, y_eval, scoring="balanced_accuracy", random_state=42)
+
+for row in report["consensus"][:3]:
+    print(f"{row['feature_group']:>15}  median rank {row['median_rank']:.1f}  ({row['n_models']} models)")
+```
+
+```text
+     flavanoids  median rank 1.0  (7 models)
+        proline  median rank 2.0  (7 models)
+color_intensity  median rank 4.0  (7 models)
+```
+
+Labels are encoded to `0..n_classes-1`. With `evidence=True`, for multiclass models the SHAP `direction` is null and `mean_abs` is averaged over the classes; see [Reading SHAP values](noise-and-evidence.md#reading-shap-values).
+
 > [!NOTE]
 > A representative can fail or score below the dummy, and then its family does not vote. In `"all"` another member of that family may still vote, so the voting families can differ. Check `report["models"]` and `report["failures"]`. The trade-off is a thinner vote: one unlucky model moves its family's rank more. `"all"` stays the default.
 

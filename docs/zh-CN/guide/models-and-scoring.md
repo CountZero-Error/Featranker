@@ -45,6 +45,35 @@ print(f"{len(report['models'])} models, {len(families)} families, top 3 {top}")
 5 models, 5 families, top 3 ['s5', 'bmi', 'bp']
 ```
 
+多分类的用法相同。葡萄酒数据有三个类别，因此要选能处理两类以上的评分器，例如 `balanced_accuracy`。
+
+```python
+from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+
+from featranker import FeatureRanker
+
+data = load_wine(as_frame=True)
+X_train, X_eval, y_train, y_eval = train_test_split(
+    data.data, data.target, test_size=0.3, stratify=data.target, random_state=0
+)
+
+ranker = FeatureRanker(task="clf", group="fast", verbose=False)
+ranker.fit(X_train, y_train)
+report = ranker.rank_features(X_eval, y_eval, scoring="balanced_accuracy", random_state=42)
+
+for row in report["consensus"][:3]:
+    print(f"{row['feature_group']:>15}  median rank {row['median_rank']:.1f}  ({row['n_models']} models)")
+```
+
+```text
+     flavanoids  median rank 1.0  (7 models)
+        proline  median rank 2.0  (7 models)
+color_intensity  median rank 4.0  (7 models)
+```
+
+标签会被编码为 `0..n_classes-1`。设置 `evidence=True` 时，对于多分类模型，SHAP 的 `direction` 为 null，`mean_abs` 是对各类别取平均；见[解读 SHAP 值](noise-and-evidence.md#解读-shap-值)。
+
 > [!NOTE]
 > 某个代表模型可能失败，或得分低于哑基线（dummy baseline），这时它所在的模型族不投票。在 `"all"` 中，同族的其他成员仍可能投票，因此参与投票的模型族可能不同。请检查 `report["models"]` 和 `report["failures"]`。代价是投票更单薄：一个运气不好的模型会让其模型族的排名波动更大。`"all"` 仍是默认值。
 

@@ -276,6 +276,49 @@ forest  train 0.92  eval 0.29  overfit gap 0.63
 
 The unpruned tree fits its training data perfectly and does worse than the dummy on the evaluation data, and the forest lost most of its training advantage, so `summarize()` adds an `overfit` finding for both. `s1`/`s2` and `s3`/`s4` are correlated, so their permutation importances share credit (`correlated_groups`). For the ridge model, `s5` and `bmi` push predictions up and carry the largest `mean_abs`.
 
+### Near-copies in real data
+
+Real tables are full of near-copies. In the breast cancer data, radius, perimeter and area are measured on the same nuclei, so their columns put the rows in almost the same order. With 30 single columns, the strongest correlated pairs are easy to read. Two small models keep the example fast.
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from featranker import FeatureRanker
+
+data = load_breast_cancer(as_frame=True)
+X_train, X_eval, y_train, y_eval = train_test_split(
+    data.data, data.target, test_size=0.3, stratify=data.target, random_state=0
+)
+
+ranker = FeatureRanker(
+    task="clf",
+    models={
+        "logistic": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+        "forest": RandomForestClassifier(n_estimators=50, random_state=0),
+    },
+    evidence=True,
+    verbose=False,
+)
+ranker.fit(X_train, y_train)
+report = ranker.rank_features(X_eval, y_eval, scoring="roc_auc", random_state=0)
+
+for pair in report["evidence"]["correlation"]["pairs"][:3]:
+    print(pair["groups"], f"rho {pair['rho']:.2f}")
+```
+
+```text
+['mean area', 'mean radius'] rho 1.00
+['worst area', 'worst radius'] rho 1.00
+['mean perimeter', 'mean radius'] rho 1.00
+```
+
+Permutation importance splits credit among near-copies: shuffling one column barely hurts a model that can read the same signal from its twin. Put such columns in one `feature_groups` entry, as [Getting started](../getting-started.md#a-classification-example) does, or read their ranks together.
+
 ### Reading SHAP values
 
 - `mean_abs` and `direction` are computed on at most 1000 evaluation rows, evenly spaced, so they do not depend on `random_state`. For linear models the background is at most 1000 evenly spaced training rows.

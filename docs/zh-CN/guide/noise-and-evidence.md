@@ -276,6 +276,49 @@ forest  train 0.92  eval 0.29  overfit gap 0.63
 
 未剪枝的树完美拟合了它的训练数据，在评估数据上却不如哑基线（dummy baseline），森林也损失了大部分训练优势，因此 `summarize()` 对两者都增加了 `overfit` 发现。`s1`/`s2` 和 `s3`/`s4` 相关，因此它们的置换重要性分摊功劳（`correlated_groups`）。对于岭回归模型，`s5` 和 `bmi` 把预测向上推，且 `mean_abs` 最大。
 
+### 真实数据中的近似副本
+
+真实的表格里到处都是近似副本。在乳腺癌数据中，半径、周长和面积测自同一批细胞核，所以这些列给各行排出的顺序几乎相同。用 30 个单列时，相关性最强的特征对一目了然。两个小模型让示例保持快速。
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from featranker import FeatureRanker
+
+data = load_breast_cancer(as_frame=True)
+X_train, X_eval, y_train, y_eval = train_test_split(
+    data.data, data.target, test_size=0.3, stratify=data.target, random_state=0
+)
+
+ranker = FeatureRanker(
+    task="clf",
+    models={
+        "logistic": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+        "forest": RandomForestClassifier(n_estimators=50, random_state=0),
+    },
+    evidence=True,
+    verbose=False,
+)
+ranker.fit(X_train, y_train)
+report = ranker.rank_features(X_eval, y_eval, scoring="roc_auc", random_state=0)
+
+for pair in report["evidence"]["correlation"]["pairs"][:3]:
+    print(pair["groups"], f"rho {pair['rho']:.2f}")
+```
+
+```text
+['mean area', 'mean radius'] rho 1.00
+['worst area', 'worst radius'] rho 1.00
+['mean perimeter', 'mean radius'] rho 1.00
+```
+
+置换重要性会在近似副本之间分摊功劳：打乱其中一列，几乎不会伤害一个能从其孪生列读到同样信号的模型。请把这类列放进同一个 `feature_groups` 条目（如[快速入门](../getting-started.md#分类示例)所做），或把它们的排名合起来看。
+
 ### 解读 SHAP 值
 
 - `mean_abs` 和 `direction` 最多在 1000 个均匀间隔的评估行上计算，因此不依赖 `random_state`。对于线性模型，背景数据最多为 1000 个均匀间隔的训练行。

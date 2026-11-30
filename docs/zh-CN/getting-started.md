@@ -92,6 +92,50 @@ feature_group  median_rank  mean_rank  n_families
 > [!WARNING]
 > 排名只说明已拟合的模型在使用什么，不说明什么导致了目标。请在验证折内部选择特征，不要用最终测试集选择。[ConsensusSelector](guide/selection.md#管道中的-consensusselector) 会替你做到这一点。
 
+## 分类示例
+
+同样的步骤也适用于分类。乳腺癌数据集有 30 项细胞核测量值和一个 0/1 标签（恶性或良性）。ROC AUC 适合二分类目标，因此这里用它做评分器。十项测量各有均值、误差和最差值三列，所以 `feature_groups` 把每项测量的三列放进同一个特征组。
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+
+from featranker import FeatureRanker
+
+data = load_breast_cancer(as_frame=True)
+X, y = data.data, data.target
+X_train, X_eval, y_train, y_eval = train_test_split(
+    X, y, test_size=0.3, stratify=y, random_state=0
+)
+
+# Each measurement appears three times: "mean X", "X error" and "worst X".
+measurements = ["radius", "texture", "perimeter", "area", "smoothness",
+                "compactness", "concavity", "concave points", "symmetry", "fractal dimension"]
+feature_groups = {m: [f"mean {m}", f"{m} error", f"worst {m}"] for m in measurements}
+
+ranker = FeatureRanker(task="clf", group="fast", verbose=False)
+ranker.fit(X_train, y_train)
+report = ranker.rank_features(
+    X_eval, y_eval, scoring="roc_auc", feature_groups=feature_groups,
+    n_repeats=5, random_state=42,
+)
+
+for row in report["consensus"][:5]:
+    print(f"{row['feature_group']:>14}  median rank {row['median_rank']:.1f}  ({row['n_models']} models)")
+print([finding["code"] for finding in report.summary()])
+```
+
+```text
+          area  median rank 2.0  (7 models)
+concave points  median rank 3.0  (7 models)
+     perimeter  median rank 3.0  (7 models)
+        radius  median rank 3.0  (7 models)
+       texture  median rank 6.0  (7 models)
+['tied_groups', 'tied_groups', 'tied_groups', 'within_noise']
+```
+
+半径、周长和面积几乎是彼此的副本（面积约等于 π 乘半径的平方），并且都排在靠前的位置。置换重要性可能在近似副本之间分摊功劳。`tied_groups` 发现只表示若干特征组的中位排名相同。[真实数据中的近似副本](guide/noise-and-evidence.md#真实数据中的近似副本)展示了如何找出这类特征。
+
 ## 命令行
 
 ```bash
