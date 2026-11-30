@@ -8,7 +8,7 @@
 
 | 页面 | 内容 |
 |---|---|
-| [10 分钟实践流程](../../README.zh-CN.md#-10-分钟实践流程) 与 [何时使用 FeatRanker](../../README.zh-CN.md#-何时使用-featranker) | 排名、检查支持度、选择子集并在未使用过的行上验证；以及何时不该使用 FeatRanker |
+| [10 分钟实践流程](../../README.zh-CN.md#-03--10-分钟实践流程) 与 [何时使用 FeatRanker](../../README.zh-CN.md#-05--何时使用-featranker) | 排名、检查支持度、选择子集并在未使用过的行上验证；以及何时不该使用 FeatRanker |
 | [快速入门](getting-started.md) | 安装、对第一份数据排名、阅读结果 |
 | [概念](concepts.md) | 排名如何确定，以及每个数字的含义 |
 | [模型与评分](guide/models-and-scoring.md) | 任务、模型组、评分器、多个指标 |

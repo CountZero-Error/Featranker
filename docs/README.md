@@ -8,7 +8,7 @@ This is the FeatRanker manual. Start with Getting started, then pick the guide t
 
 | Page | Contents |
 |---|---|
-| [10-minute recipe](../README.md#-10-minute-recipe) and [When to use FeatRanker](../README.md#-when-to-use-featranker) | Rank, check support, choose a subset and validate it on untouched rows; and when not to use FeatRanker |
+| [10-minute recipe](../README.md#-03--10-minute-recipe) and [When to use FeatRanker](../README.md#-05--when-to-use-featranker) | Rank, check support, choose a subset and validate it on untouched rows; and when not to use FeatRanker |
 | [Getting started](getting-started.md) | Install, rank your first data set, read the result |
 | [Concepts](concepts.md) | How the ranking is decided and what each number means |
 | [Models and scoring](guide/models-and-scoring.md) | Task, group, scorers, several metrics |

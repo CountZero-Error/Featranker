@@ -111,7 +111,7 @@ Mean delta against `all` over 3 seeds, with [min, max]. Negative means the arm s
 ### What this means for users
 
 - `min_shadow_share=0.5` is a strict filter, and on real data it can keep far fewer features than the signal needs. Do not use it as a default way to shrink a feature set.
-- Choose the subset by held-out score instead: use the [ablation curve](guide/selection.md#ablation-curve) to pick `k`, make that choice on training or validation rows only, and compare against all features once on rows nobody has touched (the [10-minute recipe](../README.md#-10-minute-recipe) does this; this study itself is an outer 70/30 train/test split per seed with `ConsensusSelector` cross-validating inside the training part, not nested cross-validation). Include all features (the largest `k`) in that curve, so the subset-versus-all decision is also made before the final held-out rows are used.
+- Choose the subset by held-out score instead: use the [ablation curve](guide/selection.md#ablation-curve) to pick `k`, make that choice on training or validation rows only, and compare against all features once on rows nobody has touched (the [10-minute recipe](../README.md#-03--10-minute-recipe) does this; this study itself is an outer 70/30 train/test split per seed with `ConsensusSelector` cross-validating inside the training part, not nested cross-validation). Include all features (the largest `k`) in that curve, so the subset-versus-all decision is also made before the final held-out rows are used.
 - Treat the shadow rule as evidence that a group is distinguishable from noise, not as proof that the groups it drops are useless.
 
 ### What this does not show

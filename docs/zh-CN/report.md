@@ -43,7 +43,7 @@
 
 - **相关特征会分摊功劳。** 如果两个特征携带相同的信息，打乱其中一个，另一个仍在，因此两者都可能显得不重要。把它们放进同一个 `feature_groups` 条目中一起排名；使用 `evidence=True` 时，`evidence.correlation` 会列出这样的特征对。见 scikit-learn 的[关于相关特征的说明](https://scikit-learn.org/stable/modules/permutation_importance.html#misleading-values-on-strongly-correlated-features)。
 - **排名取决于评估数据和评分器。** 不同的划分或指标可能让相近的组调换顺序。把 `median_rank` 相近的组视为并列。
-- **只在验证内部使用排名。** 用内层折的结果来挑选或舍弃特征，绝不要用最终的测试集。见[数据泄漏警告](../../README.zh-CN.md#-03--工作原理)。
+- **只在验证内部使用排名。** 用内层折的结果来挑选或舍弃特征，绝不要用最终的测试集。见[数据泄漏警告](../../README.zh-CN.md#-06--功能一览)。
 
 <a id="resampled-reports"></a>
 
