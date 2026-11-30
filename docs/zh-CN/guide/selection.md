@@ -4,7 +4,7 @@
 
 本页介绍如何把排名变成特征子集：管道中的 `ConsensusSelector`、消融曲线、`summarize()`、比较运行，以及用 `auto_groups()` 进行分组置换。
 
-[手册](../README.md) | [验证](validation.md) | [噪声与证据](noise-and-evidence.md) | [报告](../../report.md) | [参考](../reference.md)
+[手册](../README.md) | [验证](validation.md) | [噪声与证据](noise-and-evidence.md) | [报告](../report.md) | [参考](../reference.md)
 
 ## 管道中的 ConsensusSelector
 
@@ -74,7 +74,7 @@ print(selector.selected_groups_)
 - 无效的规则会在 `fit()` 中抛出 `ValueError`，而不是在 `__init__` 中，因此 `clone`、`set_params` 和对 `select__k` 的 `GridSearchCV` 都能工作。
 - 对于感知分组的内层 `cv`（如 `GroupKFold`），请传入 `fit(X, y, groups=...)`；在 `Pipeline` 中则传入 `select__groups=...`（例如 `cross_val_score(..., params={"select__groups": groups})`）。使用 `shuffle="within_groups"` 时，同样的分组也会限定打乱的范围。
 - 在 `fit()` 和 `transform()` 中，DataFrame 的列标签按字符串比较。失败的 `fit()` 会清除之前已拟合的状态。
-- 在[真实数据研究](../../realdata.md)的 13 个数据集中，`min_shadow_share=0.5` 在其中一些上只保留了 1% 的特征，并损失了留出得分。`max_shadow_q` 是实验性的，需要不少于 10 个划分的 `cv`；`min_shadow_families` 是一种启发式方法（[噪声与证据](noise-and-evidence.md#模型族证据)）。
+- 在[真实数据研究](../realdata.md)的 13 个数据集中，`min_shadow_share=0.5` 在其中一些上只保留了 1% 的特征，并损失了留出得分。`max_shadow_q` 是实验性的，需要不少于 10 个划分的 `cv`；`min_shadow_families` 是一种启发式方法（[噪声与证据](noise-and-evidence.md#模型族证据)）。
 
 > [!NOTE]
 > 每次 `fit()` 就是一次 `rank_resampled()` 运行：`cv` 次排名，开启影子特征时翻倍。在 `cross_val_score(cv=n)` 内部，这是 `n x cv` 次排名，拟合最终管道时再加一次运行。`GridSearchCV` 会把开销乘以候选数量，再加上它最后的重新拟合。搜索期间请使用 `group="fast"` 或 `"tree"`、较小的 `cv` 和较少的 `n_repeats`。
@@ -143,7 +143,7 @@ k=10  validation 0.44  test 0.15  added sex
 
 ## 汇总报告
 
-`summarize(report)` 替你应用[阅读指南](../../report.md#reading-the-report)。它返回一个发现列表，不会改变报告。它适用于 `rank_features()` 返回的字典、从命令行 JSON 加载的报告，以及重采样报告。
+`summarize(report)` 替你应用[阅读指南](../report.md#reading-the-report)。它返回一个发现列表，不会改变报告。它适用于 `rank_features()` 返回的字典、从命令行 JSON 加载的报告，以及重采样报告。
 
 ```python
 from featranker import summarize

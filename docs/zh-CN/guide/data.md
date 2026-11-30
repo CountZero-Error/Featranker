@@ -16,7 +16,7 @@
 - 你自己的 `models=` 会原样收到 NaN，必须自行处理，例如使用 `make_pipeline(SimpleImputer(...), ...)`。
 - 哑基线（dummy baseline）忽略特征值，不受影响。
 - 证据在有 NaN 时仍可用。相关特征组和 `auto_groups()` 对涉及含 NaN 列的每一对列，使用两者都有值的行。有效行少于 30 的列对视为不相关。SHAP 把最前面的插补器视为逐列步骤。存在 NaN 时，成对相关的开销为 O(列数的平方乘以行数)。
-- 报告会增加 `missing`，给出每个特征的训练缺失值数量（[报告](../../report.md#structure)）。
+- 报告会增加 `missing`，给出每个特征的训练缺失值数量（[报告](../report.md#structure)）。
 
 ```python
 import numpy as np

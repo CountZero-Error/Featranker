@@ -50,7 +50,7 @@ for row in report["stability"][:4]:
 - 完全失败的划分会以 `stage: "split"` 记录在 `failures` 中，运行继续。只有没有任何划分能排名时才会抛出异常。
 - 无效的 `cv`、`top_k`、评分器、`n_repeats` 或特征组，会在任何模型拟合之前抛出异常。
 - `sample_weight`、`max_samples` 和 `max_train_samples` 按划分应用。第 `i` 个划分使用随机种子 `(random_state + i)` 对 2**64 取模。
-- 输出参见[报告](../../report.md#resampled-reports)。
+- 输出参见[报告](../report.md#resampled-reports)。
 
 > [!WARNING]
 > 请只传入开发数据，把最终测试集留在外面。这里的划分属于内部验证。根据这些结果选出特征，再在同一份数据上给模型打分，会高估它的性能。请在每个训练划分内部拟合学习得到的预处理：把它放进自定义模型的管道中，使用 `missing="impute"`（[数据](data.md#缺失值)）和 `categorical=`（[数据](data.md#类别特征)），或使用手动划分的工作流。不要在这次调用之前就在全部开发行上拟合它。

@@ -4,9 +4,9 @@
 
 本页列出 FeatRanker 的每个公开名称，包括签名、参数、返回值和错误。内容与 `help()` 中的文字相同。
 
-[手册](README.md) | [快速入门](getting-started.md) | [报告](../report.md) | [输入规则](#输入规则)
+[手册](README.md) | [快速入门](getting-started.md) | [报告](report.md) | [输入规则](#输入规则)
 
-`featranker.__all__` 中的所有名称都是公开的：`FeatureRanker`、`ConsensusSelector`、`Report`、`auto_groups` 和 `summarize`，另有 `featranker.__version__`。稳定性策略见 [API](../api.md)。
+`featranker.__all__` 中的所有名称都是公开的：`FeatureRanker`、`ConsensusSelector`、`Report`、`auto_groups` 和 `summarize`，另有 `featranker.__version__`。稳定性策略见 [API](api.md)。
 
 ## FeatureRanker
 
@@ -24,7 +24,7 @@ FeatureRanker(task, group="all", models=None, n_jobs=None, verbose=True, shadows
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `task` | `"clf"` or `"reg"` | required | 分类或回归。 |
-| `group` | `"all"`, `"linear"`, `"tree"`, `"fast"` | `"all"` | 内置模型组。`"fast"` 每个模型族只运行一个模型。不能与 `models` 同时使用。见[模型](../models.md)。 |
+| `group` | `"all"`, `"linear"`, `"tree"`, `"fast"` | `"all"` | 内置模型组。`"fast"` 每个模型族只运行一个模型。不能与 `models` 同时使用。见[模型](models.md)。 |
 | `models` | dict | `None` | 非空的 `{name: estimator}`，用于替换内置模型。名称须为非空字符串，且不能是 `dummy_baseline`。见[自定义模型](guide/custom-models.md)。 |
 | `n_jobs` | int | `None` | 在模型之间并行的工作进程数。`None` 或 `1` 为顺序执行，`-1` 使用全部核心。 |
 | `verbose` | bool | `True` | 显示进度条。警告始终显示。 |
@@ -67,7 +67,7 @@ rank_features(X_eval, y_eval, *, scoring, feature_groups=None, n_repeats=10, ran
               sample_weight=None, max_samples=None, shuffle_groups=None)
 ```
 
-在 `fit()` 没见过的评估数据上对特征组排名。返回 [`Report`](../report.md)。未调用 `fit()` 或所有模型都失败时引发 `RuntimeError`，数据或选项无效时引发 `ValueError`。
+在 `fit()` 没见过的评估数据上对特征组排名。返回 [`Report`](report.md)。未调用 `fit()` 或所有模型都失败时引发 `RuntimeError`，数据或选项无效时引发 `ValueError`。
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
@@ -89,7 +89,7 @@ rank_resampled(X, y, *, scoring, cv=5, groups=None, feature_names=None, feature_
                max_train_samples=None)
 ```
 
-在每个交叉验证划分上拟合并排名，并报告排名的稳定性。每个划分使用一个沿用本排名器设置的新排名器，因此本排名器不会被改变。返回重采样的 [`Report`](../report.md#resampled-reports)。单个划分失败会记录在 `failures` 中；只有没有任何划分能排名时才引发 `RuntimeError`。
+在每个交叉验证划分上拟合并排名，并报告排名的稳定性。每个划分使用一个沿用本排名器设置的新排名器，因此本排名器不会被改变。返回重采样的 [`Report`](report.md#resampled-reports)。单个划分失败会记录在 `failures` 中；只有没有任何划分能排名时才引发 `RuntimeError`。
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
@@ -114,7 +114,7 @@ ablate(X, y, X_eval, y_eval, report, *, ks=None, scoring=None, sample_weight=Non
        eval_sample_weight=None)
 ```
 
-用留出报告中的投票模型，仅在前 `k` 个特征组上重新拟合并评分，得到一条曲线。返回新的 `Report`：`report` 的深拷贝，外加一个 [`ablation` 块](../report.md#ablation)。`report` 不会被改变。代价是每个投票模型重新拟合 `len(ks)` 次。见[消融曲线](guide/selection.md#消融曲线)。
+用留出报告中的投票模型，仅在前 `k` 个特征组上重新拟合并评分，得到一条曲线。返回新的 `Report`：`report` 的深拷贝，外加一个 [`ablation` 块](report.md#ablation)。`report` 不会被改变。代价是每个投票模型重新拟合 `len(ks)` 次。见[消融曲线](guide/selection.md#消融曲线)。
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
@@ -202,7 +202,7 @@ transform(X)
 
 ## Report
 
-`Report` 是 `dict` 的子类：索引、`json.dumps`、pickle 序列化和字典相等性都与普通字典一样。各键的说明见[报告](../report.md)。它的三个辅助方法只在调用时才导入 pandas 或 matplotlib。
+`Report` 是 `dict` 的子类：索引、`json.dumps`、pickle 序列化和字典相等性都与普通字典一样。各键的说明见[报告](report.md)。它的三个辅助方法只在调用时才导入 pandas 或 matplotlib。
 
 ### `Report.summary`
 
@@ -255,7 +255,7 @@ auto_groups(X, *, threshold=0.7, feature_names=None, categorical=None)
 summarize(report)
 ```
 
-返回结构化的发现，把[阅读指南](../report.md#reading-the-report)应用于一份报告。报告不会被改变。每个发现包含 `code`、`severity`、`message`、`evidence`、`basis` 和 `scoring`。`report` 不是字典时引发 `TypeError`，缺少报告应有的键时引发 `ValueError`。见[汇总报告](guide/selection.md#汇总报告)。
+返回结构化的发现，把[阅读指南](report.md#reading-the-report)应用于一份报告。报告不会被改变。每个发现包含 `code`、`severity`、`message`、`evidence`、`basis` 和 `scoring`。`report` 不是字典时引发 `TypeError`，缺少报告应有的键时引发 `ValueError`。见[汇总报告](guide/selection.md#汇总报告)。
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|

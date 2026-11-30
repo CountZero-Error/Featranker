@@ -1,5 +1,7 @@
 # Usage
 
+English · [简体中文](zh-CN/usage.md)
+
 The usage guide is now a manual of several pages. This page maps each former section to its new place.
 
 [Manual](README.md) | [Getting started](getting-started.md) | [Reference](reference.md)

@@ -4,7 +4,7 @@
 
 本页说明 FeatRanker 如何确定排名，以及报告中每个数字的含义。
 
-[手册](README.md) | [快速入门](getting-started.md) | [报告](../report.md) | [参考](reference.md)
+[手册](README.md) | [快速入门](getting-started.md) | [报告](report.md) | [参考](reference.md)
 
 ## 一图看懂管道
 
@@ -19,7 +19,7 @@ rank_features()  score every model on the evaluation rows
 
 ## 模型与模型族
 
-FeatRanker 拟合多个模型，而不是一个。它内置 40 个模型（22 个用于分类，18 个用于回归；其中 4 个需要可选的 `xgboost` 或 `catboost` 包），你也可以带上自己的模型（[自定义模型](guide/custom-models.md)）。每个内置模型都属于某个模型族，例如 `logistic`、`bagging` 或 `boosting`；见[模型](../models.md)。
+FeatRanker 拟合多个模型，而不是一个。它内置 40 个模型（22 个用于分类，18 个用于回归；其中 4 个需要可选的 `xgboost` 或 `catboost` 包），你也可以带上自己的模型（[自定义模型](guide/custom-models.md)）。每个内置模型都属于某个模型族，例如 `logistic`、`bagging` 或 `boosting`；见[模型](models.md)。
 
 - `group` 选择运行哪些内置模型：`"linear"`、`"tree"`、`"fast"`（每个模型族一个）或 `"all"`。
 - 一个模型族只投一票，无论它有多少个模型。四个逻辑回归只算一票。
@@ -59,7 +59,7 @@ importance = model_score - model_score_after_shuffling
 | `n_families` | 有多少个模型族投票。少于 3 个说明投票偏薄。 |
 | `n_models` | 有多少个模型投票。这是覆盖数，不是置信度。 |
 
-排名是相对的：排名只说明打乱该组比打乱其他组伤害更大，并不说明伤害很大。要看幅度，请查看 `models[name]["importance"][group]["mean"]` 和 `["std"]`。完整定义见[报告](../report.md#reading-the-report)。
+排名是相对的：排名只说明打乱该组比打乱其他组伤害更大，并不说明伤害很大。要看幅度，请查看 `models[name]["importance"][group]["mean"]` 和 `["std"]`。完整定义见[报告](report.md#reading-the-report)。
 
 ## 影子特征与证据
 

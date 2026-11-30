@@ -1,5 +1,7 @@
 # API
 
+English · [简体中文](zh-CN/api.md)
+
 [Manual](README.md) | [Getting started](getting-started.md) | [Reference](reference.md)
 
 ## Public API

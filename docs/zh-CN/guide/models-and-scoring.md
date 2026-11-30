@@ -4,7 +4,7 @@
 
 本页介绍如何选择任务、内置模型组和评分器，以及如何用多个指标检查同一个排名。
 
-[手册](../README.md) | [概念](../concepts.md) | [模型列表](../../models.md) | [参考](../reference.md)
+[手册](../README.md) | [概念](../concepts.md) | [模型列表](../models.md) | [参考](../reference.md)
 
 ## 任务与模型组
 
@@ -19,7 +19,7 @@
 | `"linear"` | 标准化后的线性、判别分析、朴素贝叶斯和核模型（包括 RBF `SVR`），因此并非纯加性模型。 |
 | `"fast"` | 从上述两类中各取每个模型族的一个代表：分类 7 个（`"all"` 中为 22 个），回归 5 个（`"all"` 中为 18 个），全部来自 scikit-learn。 |
 
-[模型列表](../../models.md)中的 **Fast** 列标出了会运行的模型。`group="fast"` 在 `rank_resampled()`、`ConsensusSelector(group="fast")` 和命令行（`--group fast`）中的行为相同，且不能与 `models=` 同时使用。
+[模型列表](../models.md)中的 **快速** 列标出了会运行的模型。`group="fast"` 在 `rank_resampled()`、`ConsensusSelector(group="fast")` 和命令行（`--group fast`）中的行为相同，且不能与 `models=` 同时使用。
 
 ```python
 from sklearn.datasets import load_diabetes
@@ -98,4 +98,4 @@ hist_gradient_boosting_regressor: r2 0.28, MAE 46.6, top under MAE s5
 ['s5', 'bmi', 'bp']
 ```
 
-共识就是 `r2` 的排名。MAE 列显示每个模型在第二个指标下是否仍会把同一个特征组排在第一。存储的字段参见[报告](../../report.md#several-scorers)。
+共识就是 `r2` 的排名。MAE 列显示每个模型在第二个指标下是否仍会把同一个特征组排在第一。存储的字段参见[报告](../report.md#several-scorers)。

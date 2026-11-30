@@ -1,5 +1,7 @@
 # Real-data study
 
+English · [简体中文](zh-CN/realdata.md)
+
 [Manual](README.md) | [Getting started](getting-started.md) | [Reference](reference.md)
 
 Does FeatRanker's selection keep held-out performance close to using all features while dropping features, on real tabular data? This is a descriptive study, fixed in [`PREREG.md`](https://github.com/CountZero-Error/Featranker/blob/main/benchmarks/realdata/PREREG.md) on 2026-11-20 before any run: no significance test, and every dataset and outcome is reported, including where selection loses. The code is [`benchmarks/realdata/run.py`](https://github.com/CountZero-Error/Featranker/tree/main/benchmarks/realdata) (not part of the package, not run by CI). Every number below comes from `benchmarks/results/realdata/realdata-20261120-final.json` (rendered as `realdata-final.md`). FeatRanker 1.22.0 (an internal build; first released as part of 2.0), scikit-learn 1.5.1, NumPy 1.26.4.

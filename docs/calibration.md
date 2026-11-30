@@ -1,5 +1,7 @@
 # Calibration study
 
+English · [简体中文](zh-CN/calibration.md)
+
 [Manual](README.md) | [Getting started](getting-started.md) | [Reference](reference.md)
 
 FeatRanker 1.5 labels the [shadow hits test](guide/noise-and-evidence.md#shadow-hits-test) as uncalibrated, and 1.6 added `min_shadow_families` and `shadow_mode` without measuring them. This study measures, on synthetic data with fresh seeds and decision rules written down before the run: how often each shadow rule selects pure noise, how often it finds planted signal, and whether independent shadow shuffling matters for collinear features. The code is [`benchmarks/calibration.py`](https://github.com/CountZero-Error/Featranker/tree/main/benchmarks) (not part of the package, not run by CI); the numbers come from `benchmarks/results/20261020-calibration.json`.

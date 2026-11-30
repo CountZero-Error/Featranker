@@ -87,7 +87,7 @@ feature_group  median_rank  mean_rank  n_families
            bp          3.0       4.50           4
 ```
 
-这些发现表明有些特征组并列，有些在噪声范围内，因此对榜首以下的顺序要谨慎解读。[报告](../report.md#reading-the-report)解释了每个发现和每一列。
+这些发现表明有些特征组并列，有些在噪声范围内，因此对榜首以下的顺序要谨慎解读。[报告](report.md#reading-the-report)解释了每个发现和每一列。
 
 > [!WARNING]
 > 排名只说明已拟合的模型在使用什么，不说明什么导致了目标。请在验证折内部选择特征，不要用最终测试集选择。[ConsensusSelector](guide/selection.md#管道中的-consensusselector) 会替你做到这一点。

@@ -42,7 +42,7 @@
 ```
 
 > [!NOTE]
-> **FeatRanker 2.0** 是一个主要版本：自 1.1 起弃用的报告辅助函数已被移除（见 [API](https://github.com/CountZero-Error/Featranker/blob/main/docs/api.md)），报告带有 `schema_version: 2` 并随包提供 JSON Schema，另有[新手册](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/README.md)，涵盖指南、参考、命令行和故障排查。
+> **FeatRanker 2.0** 是一个主要版本：自 1.1 起弃用的报告辅助函数已被移除（见 [API](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/api.md)），报告带有 `schema_version: 2` 并随包提供 JSON Schema，另有[新手册](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/README.md)，涵盖指南、参考、命令行和故障排查。
 
 FeatRanker 在训练数据上训练一组估计器，在**独立的**评估数据上测量置换重要性（permutation importance），并把每个模型的排名合并为一个共识排名。内置 **40 个模型**（22 个分类、18 个回归），也可以使用你自己的 scikit-learn 估计器和管道（Pipeline）。
 
@@ -139,7 +139,7 @@ for row in report["consensus"]:
 
 该图显示每个投票的模型族对每个特征组的排名，并标出中位数，最重要的特征组在最上方。
 
-所示输出是在安装了 `xgboost` 和 `catboost` 附加项时得到的；仅安装核心包时树模型较少，因此 `n_models` 会更低。六个血清列作为一个组排名，决策树的得分比哑基线差，因此它保留在报告中但没有投票。后续该怎么做，见[阅读报告](https://github.com/CountZero-Error/Featranker/blob/main/docs/report.md#reading-the-report)。
+所示输出是在安装了 `xgboost` 和 `catboost` 附加项时得到的；仅安装核心包时树模型较少，因此 `n_models` 会更低。六个血清列作为一个组排名，决策树的得分比哑基线差，因此它保留在报告中但没有投票。后续该怎么做，见[阅读报告](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/report.md#reading-the-report)。
 
 若要更快运行，`group="fast"` 每个模型族只拟合一个模型（分类 7 个，回归 5 个），约为模型数的三分之一；代表模型可能失败，因此投票的模型族可能与 `"all"` 不同（[详情](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/guide/performance.md)）。
 
@@ -216,8 +216,8 @@ test r2, chosen 5 groups: 0.13   all 10 groups: 0.15
 - **你需要因果结论。** 置换重要性描述的是已拟合模型如何使用某个特征，而不是改变该特征会发生什么。
 - **你想要单个模型的重要性。** 共识按设计是跨多个模型的；对单个模型请直接使用 scikit-learn 的 `permutation_importance`。
 - **p 非常大且没有特征组。** 每一列都是独立的组，成本随组数增长；请对列分组、使用 `group="fast"`，或参阅[性能指南](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/guide/performance.md)中关于内存和速度的说明。
-- **你打算仅凭 `min_shadow_share=0.5` 缩减真实数据的特征集。** 在[真实数据研究](https://github.com/CountZero-Error/Featranker/blob/main/docs/realdata.md)中，该规则在某些数据集上只保留了 1% 的特征，并损失了留出得分；请通过嵌套交叉验证根据消融曲线选择 `k`，并检查留出得分。
-- **你打算把影子 p 值或 q 值当作校准过的值。** 它们是实验性的；见[报告指南](https://github.com/CountZero-Error/Featranker/blob/main/docs/report.md)和[基准测试](https://github.com/CountZero-Error/Featranker/blob/main/docs/benchmark.md)，后者也展示了 FeatRanker 表现不佳之处。
+- **你打算仅凭 `min_shadow_share=0.5` 缩减真实数据的特征集。** 在[真实数据研究](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/realdata.md)中，该规则在某些数据集上只保留了 1% 的特征，并损失了留出得分；请通过嵌套交叉验证根据消融曲线选择 `k`，并检查留出得分。
+- **你打算把影子 p 值或 q 值当作校准过的值。** 它们是实验性的；见[报告指南](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/report.md)和[基准测试](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/benchmark.md)，后者也展示了 FeatRanker 表现不佳之处。
 
 ## ▍ 03 · 工作原理
 
@@ -284,10 +284,10 @@ importance = model_score - model_score_after_shuffling
 | [**命令行**](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/cli.md) | `featranker` 命令及其所有标志 |
 | [**参考**](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/reference.md) | 每个公开名称：签名、参数、返回值、异常 |
 | [**故障排查**](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/troubleshooting.md) | 常见错误和警告，以及简短的常见问题 |
-| [**报告**](https://github.com/CountZero-Error/Featranker/blob/main/docs/report.md) | 如何阅读结果、重采样（稳定性）报告、完整报告结构、排名与失败规则 |
-| [**模型**](https://github.com/CountZero-Error/Featranker/blob/main/docs/models.md) | 全部 40 个内置模型、可选附加项、已知问题 |
-| [**API**](https://github.com/CountZero-Error/Featranker/blob/main/docs/api.md) | 公开 API、稳定性策略、类型标注、发布 |
-| [**基准测试**](https://github.com/CountZero-Error/Featranker/blob/main/docs/benchmark.md) | 在信号已知的合成数据上，将 FeatRanker 的选择器与 Boruta、置换重要性规则和 `SelectByShuffling` 比较，包括它表现不佳之处 |
+| [**报告**](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/report.md) | 如何阅读结果、重采样（稳定性）报告、完整报告结构、排名与失败规则 |
+| [**模型**](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/models.md) | 全部 40 个内置模型、可选附加项、已知问题 |
+| [**API**](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/api.md) | 公开 API、稳定性策略、类型标注、发布 |
+| [**基准测试**](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/benchmark.md) | 在信号已知的合成数据上，将 FeatRanker 的选择器与 Boruta、置换重要性规则和 `SelectByShuffling` 比较，包括它表现不佳之处 |
 
 <details>
 <summary>范围</summary>

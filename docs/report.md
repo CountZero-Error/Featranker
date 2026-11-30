@@ -1,5 +1,7 @@
 # Report
 
+English · [简体中文](zh-CN/report.md)
+
 [Manual](README.md) | [Getting started](getting-started.md) | [Reference](reference.md)
 
 `rank_features()` returns a [`Report`](reference.md#report), a `dict` subclass, that keeps the raw evidence from each model and builds the consensus from ranks only. The CLI writes the same structure as JSON.

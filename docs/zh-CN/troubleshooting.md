@@ -4,7 +4,7 @@
 
 本页列出常见的错误和警告、它们的含义以及应对办法，后面是常见问题的简短解答。
 
-[手册](README.md) | [快速入门](getting-started.md) | [报告](../report.md) | [参考](reference.md)
+[手册](README.md) | [快速入门](getting-started.md) | [报告](report.md) | [参考](reference.md)
 
 ## 错误
 
@@ -27,7 +27,7 @@
 | 你看到的内容 | 含义 | 该怎么做 |
 |---|---|---|
 | `Skipping model '<name>': ...` | 可选库（XGBoost、CatBoost）缺失或损坏。 | 安装对应的附加项，或忽略；其他模型仍会运行。 |
-| `No model beat the dummy baseline, so the consensus is empty.` | 没有模型比忽略特征的模型做得更好。 | 见[阅读报告](../report.md#reading-the-report)：可能是特征无法预测目标，或评估集太小。 |
+| `No model beat the dummy baseline, so the consensus is empty.` | 没有模型比忽略特征的模型做得更好。 | 见[阅读报告](report.md#reading-the-report)：可能是特征无法预测目标，或评估集太小。 |
 | `failures` 条目，`error_type` 为 `SampleWeightNotSupported` | 使用权重时，`fit()` 中没有 `sample_weight` 的模型（内置的 `lda`、`qda`、`pls_regression`）不会以无权重方式拟合。 | 忽略它，或将该模型换成支持权重的模型（[数据](guide/data.md#样本权重)）。 |
 | `failures` 条目，阶段为 `shadows` 且为 `ShadowColumnsDropped` | 自定义管道（Pipeline）丢弃或隐藏了影子列，因此它被排除在影子证据之外。 | 保留影子列，例如 `remainder="passthrough"`（[自定义模型](guide/custom-models.md#影子特征约定)）。 |
 | 关于 `shap` 的 `UserWarning` | `evidence=True` 但 `shap` 缺失、损坏或版本低于 0.49。 | `pip install 'featranker[shap]'`。其余证据仍会计算。 |
@@ -52,4 +52,4 @@
 
 **如何让一次运行可复现？** 使用带种子的估计器、固定的整数 `random_state`，使用影子时再加固定的 `shadow_seed`。见[自定义模型](guide/custom-models.md#并行模型)。
 
-**`to_prompt()` 在哪里？** 它与 `explain()` 一起在 2.0 中被移除。见 [API](../api.md#removed)。
+**`to_prompt()` 在哪里？** 它与 `explain()` 一起在 2.0 中被移除。见 [API](api.md#已移除)。

@@ -4,7 +4,7 @@
 
 本页介绍 `featranker` 命令：它读取什么、全部参数以及示例。
 
-[手册](README.md) | [快速入门](getting-started.md) | [报告](../report.md) | [参考](reference.md)
+[手册](README.md) | [快速入门](getting-started.md) | [报告](report.md) | [参考](reference.md)
 
 ## 快速示例
 
