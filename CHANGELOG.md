@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-`--output` appends `.json` instead of replacing a dotted suffix (`run.v1` -> `run.v1.json`); `--categorical auto` no longer reads the `--sample-weight` column as categorical; CI also tests Python 3.11.
+`--output` appends `.json` instead of replacing a dotted suffix (`run.v1` -> `run.v1.json`, and `--output report.txt` now writes `report.txt.json`, not `report.json`); `--categorical auto` no longer reads the `--sample-weight` column as categorical; CI also tests Python 3.11.
 
 ## 2.0.1 - 2026-11-28
 

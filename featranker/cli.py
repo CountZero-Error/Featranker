@@ -606,7 +606,7 @@ def _run_ranking(args: argparse.Namespace) -> Dict[str, Any]:
 
 def _output_file(output_path: Path) -> Path:
     """The file written: the path with a .json extension guaranteed."""
-    if output_path.suffix.lower() != ".json":
+    if not output_path.name.lower().endswith(".json"):
         return output_path.with_name(output_path.name + ".json")
     return output_path
 
