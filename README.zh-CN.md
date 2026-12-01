@@ -8,7 +8,7 @@
 <p>
   <a href="https://pypi.org/project/featranker/"><img src="https://img.shields.io/pypi/v/featranker?style=for-the-badge&logo=pypi&logoColor=FFB000&label=pypi&labelColor=1C1B19&color=FFB000" alt="PyPI"></a>
   <a href="https://pypi.org/project/featranker/"><img src="https://img.shields.io/badge/python-%E2%89%A53.10-FFB000?style=for-the-badge&logo=python&logoColor=FFB000&labelColor=1C1B19" alt="Python"></a>
-  <a href="https://github.com/CountZero-Error/Featranker/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/CountZero-Error/Featranker/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFB000&label=tests&labelColor=1C1B19&color=33FF66" alt="Tests"></a>
+  <a href="https://github.com/CountZero-Error/Featranker/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/CountZero-Error/Featranker/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFB000&label=tests&labelColor=1C1B19&color=FFB000" alt="Tests"></a>
   <a href="https://github.com/CountZero-Error/Featranker/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFB000?style=for-the-badge&labelColor=1C1B19" alt="MIT License"></a>
 </p>
 <p>
@@ -26,22 +26,22 @@
 
 FeatRanker 训练多个模型，在**独立的**评估数据上测量置换重要性（permutation importance），并把每个模型的排名合并为一个共识排名。内置 **40 个模型**（22 个分类、18 个回归），也可以使用你自己的 scikit-learn 估计器和管道（Pipeline）。
 
-## ▍ 为什么选择 FeatRanker
+## ⟡ 为什么选择 FeatRanker
 
 <table>
   <tr>
-    <td width="33%" valign="top"><h4>▣ 设计上即留出评估</h4> <code>fit()</code> 接收训练数据，<code>rank_features()</code> 接收独立的评估集。</td>
-    <td width="33%" valign="top"><h4>▣ 语义特征组</h4> 独热编码或相关的列一起置换。</td>
-    <td width="33%" valign="top"><h4>▣ 共识排名</h4> 汇总<i>排名</i>，每个模型族一票。</td>
+    <td width="33%" valign="top"><h4>▸ 设计上即留出评估</h4> <code>fit()</code> 接收训练数据，<code>rank_features()</code> 接收独立的评估集。</td>
+    <td width="33%" valign="top"><h4>▸ 语义特征组</h4> 独热编码或相关的列一起置换。</td>
+    <td width="33%" valign="top"><h4>▸ 共识排名</h4> 汇总<i>排名</i>，每个模型族一票。</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><h4>▣ 哑基线门控</h4> 只有严格优于哑基线的模型才投票。</td>
-    <td width="33%" valign="top"><h4>▣ 并行且可复现</h4> <code>n_jobs</code> 并行运行模型；设定随机种子后结果与串行一致。</td>
-    <td width="33%" valign="top"><h4>▣ 可审计的报告</h4> 得分、重复置换重要性、版本来源和失败信息，均为严格 JSON。</td>
+    <td width="33%" valign="top"><h4>▸ 哑基线门控</h4> 只有严格优于哑基线的模型才投票。</td>
+    <td width="33%" valign="top"><h4>▸ 并行且可复现</h4> <code>n_jobs</code> 并行运行模型；设定随机种子后结果与串行一致。</td>
+    <td width="33%" valign="top"><h4>▸ 可审计的报告</h4> 得分、重复置换重要性、版本来源和失败信息，均为严格 JSON。</td>
   </tr>
 </table>
 
-## ▍ 01 · 安装
+## ◆ 01 · 安装
 
 ```bash
 pip install featranker
@@ -57,7 +57,7 @@ pip install featranker
 | `plot` | matplotlib，用于 `report.plot()` | `pip install "featranker[plot]"` |
 | `shap` | 用于 `evidence=True` 的 SHAP 摘要（shap ≥ 0.49）；不包含在 `[all]` 中 | `pip install "featranker[shap]"` |
 
-## ▍ 02 · 快速入门
+## ◆ 02 · 快速入门
 
 数据划分和预处理由调用方负责：先在训练数据上拟合，再在独立的评估集上排名。此示例可直接运行。
 
@@ -108,7 +108,7 @@ featranker --task reg --train-data train.csv --eval-data eval.csv \
 
 > **提示。** NumPy 训练矩阵需要提供 `feature_names`；pandas DataFrame 会保留其列名。每个参数、自定义模型、`n_jobs`、命令行和输入约定，见[手册](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/README.md)。
 
-## ▍ 03 · 10 分钟实践流程
+## ◆ 03 · 10 分钟实践流程
 
 从排名到经过验证的子集，使用三个互不相交的行集合：训练集（拟合）、验证集（排名并选择 `k`）和测试集（最后只使用一次）。脚本在验证行上排名，检查支持度，根据验证集消融曲线选择 `k`，再用 `ablate()` 在测试行上对照全部特征验证所选的特征组。脚本可直接运行，且只使用 scikit-learn 模型（`group="fast"`）。
 
@@ -157,16 +157,16 @@ test r2, chosen 5 groups: 0.13   all 10 groups: 0.15
 - 报告测试集的数值，且不要因为它而改变选择，否则测试行就成了选择过程的一部分。
 - 若要重新决定，请使用新的开发数据（或在训练行内做交叉验证），然后在未用过的行上再测试一次。
 
-## ▍ 04 · 工作原理
+## ◆ 04 · 工作原理
 
 ```text
    fit()                 训练每个模型和一个哑基线（训练数据）
- ▼ rank_features()       在评估数据上为每个模型打分
- ▼ 打乱特征组            将每个特征组置换 n_repeats 次
- ▼ 每个模型的排名        重要性 = 得分下降；对特征组排名
- ▼ 哑基线门控            只有优于哑基线的模型才投票
- ▼ 每个模型族一票        近似重复的模型无法压过其余模型
- ▼ 共识                  每个特征组的中位数 / 平均排名
+ ▸ rank_features()       在评估数据上为每个模型打分
+ ▸ 打乱特征组            将每个特征组置换 n_repeats 次
+ ▸ 每个模型的排名        重要性 = 得分下降；对特征组排名
+ ▸ 哑基线门控            只有优于哑基线的模型才投票
+ ▸ 每个模型族一票        近似重复的模型无法压过其余模型
+ ▸ 共识                  每个特征组的中位数 / 平均排名
 ```
 
 ```text
@@ -175,7 +175,7 @@ importance = model_score - model_score_after_shuffling
 
 每个模型使用相同的评分器；`evaluation_score` 是每个模型未打乱时的得分，`baseline_score` 是哑基线的得分，仅用于投票。内置线性模型被包装在只用训练数据拟合的 `StandardScaler` 管道中；树模型和你自己的模型按原样使用。
 
-## ▍ 05 · 何时使用 FeatRanker
+## ◆ 05 · 何时使用 FeatRanker
 
 **适合的情形**
 
@@ -192,7 +192,7 @@ importance = model_score - model_score_after_shuffling
 - **你打算仅凭 `min_shadow_share=0.5` 缩减真实数据的特征集。** 在[真实数据研究](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/realdata.md)中，该规则在某些数据集上只保留了 1% 的特征，并损失了留出得分；请通过嵌套交叉验证根据消融曲线选择 `k`。
 - **你打算把影子 p 值或 q 值当作校准过的值。** 它们是实验性的；见[报告指南](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/report.md)和[基准测试](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/benchmark.md)，后者也展示了 FeatRanker 表现不佳之处。
 
-## ▍ 06 · 功能一览
+## ◆ 06 · 功能一览
 
 | 我想要…… | 使用 | 指南 |
 |---|---|---|
@@ -214,7 +214,7 @@ importance = model_score - model_score_after_shuffling
 
 > **重要。** 排名应放在验证的训练部分之内。在嵌套验证（nested validation）中，只在内层折上拟合和排名，并在最终评估之前保持外层测试折不被触碰；切勿使用外层折或最终测试集的排名来选择特征。[`ConsensusSelector`](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/guide/selection.md#管道中的-consensusselector) 作为 `Pipeline` 的一个步骤替你完成这一点。
 
-## ▍ 07 · 文档
+## ◆ 07 · 文档
 
 | 页面 | 内容 |
 |---|---|
@@ -234,7 +234,7 @@ importance = model_score - model_score_after_shuffling
 
 </details>
 
-## ▍ 开发
+## ⟡ 开发
 
 ```bash
 git clone https://github.com/CountZero-Error/Featranker.git
@@ -243,7 +243,7 @@ pip install -e '.[test]'
 python -m pytest -q
 ```
 
-## ▍ 许可证
+## ⟡ 许可证
 
 以 [MIT 许可证](https://github.com/CountZero-Error/Featranker/blob/main/LICENSE)发布。
 

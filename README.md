@@ -8,7 +8,7 @@
 <p>
   <a href="https://pypi.org/project/featranker/"><img src="https://img.shields.io/pypi/v/featranker?style=for-the-badge&logo=pypi&logoColor=FFB000&label=pypi&labelColor=1C1B19&color=FFB000" alt="PyPI"></a>
   <a href="https://pypi.org/project/featranker/"><img src="https://img.shields.io/badge/python-%E2%89%A53.10-FFB000?style=for-the-badge&logo=python&logoColor=FFB000&labelColor=1C1B19" alt="Python"></a>
-  <a href="https://github.com/CountZero-Error/Featranker/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/CountZero-Error/Featranker/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFB000&label=tests&labelColor=1C1B19&color=33FF66" alt="Tests"></a>
+  <a href="https://github.com/CountZero-Error/Featranker/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/CountZero-Error/Featranker/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFB000&label=tests&labelColor=1C1B19&color=FFB000" alt="Tests"></a>
   <a href="https://github.com/CountZero-Error/Featranker/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFB000?style=for-the-badge&labelColor=1C1B19" alt="MIT License"></a>
 </p>
 <p>
@@ -26,22 +26,22 @@ English · [简体中文](https://github.com/CountZero-Error/Featranker/blob/mai
 
 FeatRanker trains many models, measures permutation importance on **separate** evaluation data, and combines each model's ranking into one consensus. It ships with **40 built-in models** (22 classification, 18 regression), or you can bring your own scikit-learn estimators and pipelines.
 
-## ▍ Why FeatRanker
+## ⟡ Why FeatRanker
 
 <table>
   <tr>
-    <td width="33%" valign="top"><h4>▣ Held-out by design</h4> <code>fit()</code> takes training data and <code>rank_features()</code> a separate evaluation set.</td>
-    <td width="33%" valign="top"><h4>▣ Semantic feature groups</h4> One-hot or related columns are permuted together.</td>
-    <td width="33%" valign="top"><h4>▣ Rank consensus</h4> Aggregates <i>ranks</i>, with one vote per model family.</td>
+    <td width="33%" valign="top"><h4>▸ Held-out by design</h4> <code>fit()</code> takes training data and <code>rank_features()</code> a separate evaluation set.</td>
+    <td width="33%" valign="top"><h4>▸ Semantic feature groups</h4> One-hot or related columns are permuted together.</td>
+    <td width="33%" valign="top"><h4>▸ Rank consensus</h4> Aggregates <i>ranks</i>, with one vote per model family.</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><h4>▣ Dummy-baseline gate</h4> Only models that strictly beat a dummy vote.</td>
-    <td width="33%" valign="top"><h4>▣ Parallel &amp; reproducible</h4> <code>n_jobs</code> runs models in parallel; seeded runs match the sequential result.</td>
-    <td width="33%" valign="top"><h4>▣ Auditable reports</h4> Scores, repeat importances, provenance and failures, as strict JSON.</td>
+    <td width="33%" valign="top"><h4>▸ Dummy-baseline gate</h4> Only models that strictly beat a dummy vote.</td>
+    <td width="33%" valign="top"><h4>▸ Parallel &amp; reproducible</h4> <code>n_jobs</code> runs models in parallel; seeded runs match the sequential result.</td>
+    <td width="33%" valign="top"><h4>▸ Auditable reports</h4> Scores, repeat importances, provenance and failures, as strict JSON.</td>
   </tr>
 </table>
 
-## ▍ 01 · Install
+## ◆ 01 · Install
 
 ```bash
 pip install featranker
@@ -57,7 +57,7 @@ Requires **Python ≥ 3.10** and scikit-learn ≥ 1.5. Extras:
 | `plot` | matplotlib, for `report.plot()` | `pip install "featranker[plot]"` |
 | `shap` | SHAP summaries for `evidence=True` (shap ≥ 0.49); not part of `[all]` | `pip install "featranker[shap]"` |
 
-## ▍ 02 · Quick start
+## ◆ 02 · Quick start
 
 The caller owns splitting and preprocessing: fit on training data, then rank on a separate evaluation set. This example runs as is.
 
@@ -108,7 +108,7 @@ featranker --task reg --train-data train.csv --eval-data eval.csv \
 
 > **Tip.** NumPy training matrices require `feature_names`; pandas DataFrames keep their column names. The [manual](https://github.com/CountZero-Error/Featranker/blob/main/docs/README.md) covers every parameter, your own models, `n_jobs`, the CLI and the input contract.
 
-## ▍ 03 · 10-minute recipe
+## ◆ 03 · 10-minute recipe
 
 From a ranking to a validated subset on three disjoint sets of rows: train (fit), validation (rank and choose `k`), and test (touched once, at the end). The script ranks on the validation rows, checks support, chooses `k` from the validation ablation curve, then validates the chosen groups against all features on the test rows with `ablate()`. It runs as is and uses only scikit-learn models (`group="fast"`).
 
@@ -157,16 +157,16 @@ What this shows:
 - Report the test number, and do not change the choice because of it, or the test rows become part of the selection.
 - To decide again, use new development data (or cross-validate inside the training rows) and test once more on unused rows.
 
-## ▍ 04 · How it works
+## ◆ 04 · How it works
 
 ```text
    fit()                 train every model + a dummy baseline (training data)
- ▼ rank_features()       score every model on the evaluation data
- ▼ shuffle groups        permute each feature group n_repeats times
- ▼ rank per model        importance = score drop; rank the groups
- ▼ dummy gate            only models that beat the dummy vote
- ▼ one vote per family   near-duplicate models cannot outvote the rest
- ▼ consensus             median / mean rank per feature group
+ ▸ rank_features()       score every model on the evaluation data
+ ▸ shuffle groups        permute each feature group n_repeats times
+ ▸ rank per model        importance = score drop; rank the groups
+ ▸ dummy gate            only models that beat the dummy vote
+ ▸ one vote per family   near-duplicate models cannot outvote the rest
+ ▸ consensus             median / mean rank per feature group
 ```
 
 ```text
@@ -175,7 +175,7 @@ importance = model_score - model_score_after_shuffling
 
 Every model uses the same scorer; `evaluation_score` is each model's unshuffled score and `baseline_score` is the dummy's, used only for the vote. Built-in linear models are wrapped in a `StandardScaler` pipeline fit on training data only; tree models and your own models are used as given.
 
-## ▍ 05 · When to use FeatRanker
+## ◆ 05 · When to use FeatRanker
 
 **Good fit**
 
@@ -192,7 +192,7 @@ Every model uses the same scorer; `evaluation_score` is each model's unshuffled 
 - **You would shrink a real-data feature set with `min_shadow_share=0.5` alone.** In the [real-data study](https://github.com/CountZero-Error/Featranker/blob/main/docs/realdata.md) it kept as little as 1% of the features on some datasets and lost held-out score; choose `k` from the ablation curve with nested cross-validation.
 - **You would trust the shadow p- or q-values as calibrated.** They are experimental; see the [report guide](https://github.com/CountZero-Error/Featranker/blob/main/docs/report.md) and the [benchmark](https://github.com/CountZero-Error/Featranker/blob/main/docs/benchmark.md), which also shows where FeatRanker loses.
 
-## ▍ 06 · Feature map
+## ◆ 06 · Feature map
 
 | I want to... | Use | Guide |
 |---|---|---|
@@ -214,7 +214,7 @@ Every model uses the same scorer; `evaluation_score` is each model's unshuffled 
 
 > **Important.** Ranking belongs inside the training portion of validation. In nested validation, fit and rank on inner folds only and keep the outer test fold untouched until final evaluation; never use outer-fold or final-test rankings to choose features. [`ConsensusSelector`](https://github.com/CountZero-Error/Featranker/blob/main/docs/guide/selection.md#consensusselector-in-a-pipeline) does this for you as a `Pipeline` step.
 
-## ▍ 07 · Docs
+## ◆ 07 · Docs
 
 | Page | Contents |
 |---|---|
@@ -234,7 +234,7 @@ The whole manual is also available in 简体中文: [docs/zh-CN/README.md](https
 
 </details>
 
-## ▍ Development
+## ⟡ Development
 
 ```bash
 git clone https://github.com/CountZero-Error/Featranker.git
@@ -243,7 +243,7 @@ pip install -e '.[test]'
 python -m pytest -q
 ```
 
-## ▍ License
+## ⟡ License
 
 Released under the [MIT License](https://github.com/CountZero-Error/Featranker/blob/main/LICENSE).
 
