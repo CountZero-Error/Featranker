@@ -25,5 +25,5 @@ def test_output_name_ending(given, written):
 
 def test_changelog_names_the_txt_break():
     text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    unreleased = text.split("## Unreleased", 1)[1].split("\n## ", 1)[0]
-    assert "report.txt.json" in unreleased
+    newest = text.split("\n## ", 1)[1].split("\n## ", 1)[0]  # Unreleased, or the release that shipped it
+    assert "report.txt.json" in newest

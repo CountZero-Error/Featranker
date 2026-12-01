@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.2 - 2026-12-01
 
 `--output` appends `.json` instead of replacing a dotted suffix (`run.v1` -> `run.v1.json`, and `--output report.txt` now writes `report.txt.json`, not `report.json`; `--output .json` writes `.json`, not `.json.json`); `--categorical auto` no longer reads the `--sample-weight` column as categorical; CI also tests Python 3.11. README art is regenerated with LF line endings on every platform, and the test suite renders both READMEs with PyPI's renderer.
 

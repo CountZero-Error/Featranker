@@ -2,7 +2,7 @@
 
 <a id="featranker"></a>
 
-<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV 2.0.1. FEATRANKER: Feature ranking you can check. Held-out data, dummy baseline, one consensus." width="100%">
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV 2.0.2. FEATRANKER: Feature ranking you can check. Held-out data, dummy baseline, one consensus." width="100%">
 
 <p>Rank the feature groups your models rely on, checked on held-out data against a dummy baseline.</p>
 <p>

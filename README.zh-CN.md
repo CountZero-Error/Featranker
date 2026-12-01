@@ -2,7 +2,7 @@
 
 <a id="featranker"></a>
 
-<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER 2.0.1 版本，特征排名手册：可检验的特征排名。留出数据、哑基线、单一共识。" width="100%">
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER 2.0.2 版本，特征排名手册：可检验的特征排名。留出数据、哑基线、单一共识。" width="100%">
 
 <p>对模型所依赖的特征组进行排名，并在留出数据上对照哑基线（dummy baseline）加以检验。</p>
 <p>
