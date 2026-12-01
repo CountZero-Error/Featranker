@@ -4,11 +4,21 @@ Usage: python docs/assets/make_readme_art.py [OUT_DIR]   (default OUT_DIR: this 
 """
 import re
 import sys
+from xml.sax.saxutils import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = re.search(r'^version = "([^"]+)"',
-                    (HERE.parents[1] / "pyproject.toml").read_text(encoding="utf-8"), flags=re.M).group(1)
+PYPROJECT = HERE.parents[1] / "pyproject.toml"
+
+
+def read_version():
+    try:
+        found = re.search(r'^version = "([^"]+)"', PYPROJECT.read_text(encoding="utf-8"), flags=re.M)
+    except (OSError, UnicodeDecodeError) as e:
+        sys.exit(f"[x] cannot read version from {PYPROJECT}: {e}")
+    if not found:
+        sys.exit(f"[x] cannot read version from {PYPROJECT}: no version line")
+    return found.group(1)
 
 # ---- 5x7 pixel font ----
 _G = {
@@ -75,8 +85,8 @@ def _n(v):
     return f"{v:.2f}".rstrip("0").rstrip(".")
 
 
-def path_d(text, x, y, px, gap=0.14):
-    """Path data: one square per lit cell; dots are whole pixels; gap is kept for call compatibility and ignored.
+def path_d(text, x, y, px):
+    """Path data: one square per lit cell; dots are whole pixels.
     Moves are relative to the previous square's corner to keep the file small."""
     size = px - (round(px * 0.15) if px >= 4 else 0)  # whole-pixel dots keep the path short
     out, px0, py0 = [], 0.0, 0.0
@@ -94,13 +104,13 @@ def path_d(text, x, y, px, gap=0.14):
     return "".join(out)
 
 
-def text(text_, x, y, px, color, gap=0.14, opacity=None):
+def text(text_, x, y, px, color, opacity=None):
     extra = f' fill-opacity="{opacity}"' if opacity is not None else ""
-    return f'<path fill="{color}"{extra} d="{path_d(text_, x, y, px, gap)}"/>'
+    return f'<path fill="{color}"{extra} d="{path_d(text_, x, y, px)}"/>'
 
 
-def centered(text_, cx, y, px, color, gap=0.14):
-    return text(text_, cx - width(text_, px) / 2, y, px, color, gap)
+def centered(text_, cx, y, px, color):
+    return text(text_, cx - width(text_, px) / 2, y, px, color)
 
 
 
@@ -109,7 +119,6 @@ PAPER, INK, RULE, MUTED = "#e8e3d3", "#1c1b17", "#8b846f", "#5f5a4c"
 AMBER, AMBER_TEXT = "#c7701a", "#8f4f0c"
 GRAPHITE, PHOS, PHOS_INK, PHOS_DIM = "#191814", "#f0a535", "#e6dfcb", "#a39c86"
 RED, BAND_INK, BEZEL = "#a8281e", "#f2eee2", "#cdc6ae"
-BAND_TEXT = f"FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV {VERSION}"
 TAGLINE = "FEATURE RANKING YOU CAN CHECK"
 ALT = "FEATRANKER: Feature ranking you can check"
 PROMPT = "> HELD-OUT DATA // DUMMY BASELINE // ONE CONSENSUS"
@@ -149,47 +158,49 @@ def lamps(x, y, colors):
     return "".join(rect(x + i * 16, y, 8, 8, c) for i, c in enumerate(colors))
 
 
-def banner():
+def banner(version):
     w = 1200
-    band = rect(0, 0, w, 44, RED) + text(BAND_TEXT, 24, 15, 2, BAND_INK, 0.1)
-    cells = [("DESIGNATION", f"FR-{VERSION}"), ("TITLE", "README"), ("STATUS", "CURRENT"),
-             ("REVISION", VERSION), ("LICENSE", "MIT")]
-    grid = rect(0, 44, w, 130, PAPER) + text("DOCUMENT CONTROL", 24, 58, 2, AMBER_TEXT, 0.1)
+    band_text = f"FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV {version}"
+    band = rect(0, 0, w, 44, RED) + text(band_text, 24, 15, 2, BAND_INK)
+    cells = [("DESIGNATION", f"FR-{version}"), ("TITLE", "README"), ("STATUS", "CURRENT"),
+             ("REVISION", version), ("LICENSE", "MIT")]
+    grid = rect(0, 44, w, 130, PAPER) + text("DOCUMENT CONTROL", 24, 58, 2, AMBER_TEXT)
     grid += rect(24, 88, 1152, 2, INK)
     cw = 1152 / 5
     for i, (k, v) in enumerate(cells):
         x = 24 + i * cw
-        grid += text(k, x + 14, 102, 2, MUTED, 0.1) + text(v, x + 14, 124, 3, INK, 0.1)
+        grid += text(k, x + 14, 102, 2, MUTED) + text(v, x + 14, 124, 3, INK)
         if i:
             grid += rect(round(x, 1), 90, 1, 62, RULE)
     grid += rect(24, 152, 1152, 1, RULE) + rect(24, 162, 1152, 2, INK) + rect(24, 167, 1152, 1, INK)
     y0 = 184
     crt = bezel(24, y0, 1152, 310) + screen(56, y0 + 24, 1088, 254)
     tx = (w - width("FEATRANKER", 12)) / 2
-    crt += text("FEATRANKER", tx + 4, y0 + 60 + 4, 12, AMBER_TEXT, 0.14)
-    crt += text("FEATRANKER", tx, y0 + 60, 12, PHOS, 0.14)
-    crt += centered(TAGLINE, w / 2, y0 + 176, 4, PHOS_INK, 0.14)
-    crt += text(PROMPT, 96, y0 + 232, 2, PHOS_DIM, 0.14)
+    crt += text("FEATRANKER", tx + 4, y0 + 60 + 4, 12, AMBER_TEXT)
+    crt += text("FEATRANKER", tx, y0 + 60, 12, PHOS)
+    crt += centered(TAGLINE, w / 2, y0 + 176, 4, PHOS_INK)
+    crt += text(PROMPT, 96, y0 + 232, 2, PHOS_DIM)
     crt += rect(96 + width(PROMPT, 2) + 8, y0 + 232, 10, 14, PHOS)
     crt += lamps(60, y0 + 288, [PHOS, PHOS_DIM, RED])
-    plate = f"FR-{VERSION}"
-    crt += text(plate, 1176 - 40 - width(plate, 2), y0 + 286, 2, MUTED, 0.1)
-    root = f' role="img" aria-label="FEATRANKER, revision {VERSION}: Feature ranking you can check"'
+    plate = f"FR-{version}"
+    crt += text(plate, 1176 - 40 - width(plate, 2), y0 + 286, 2, MUTED)
+    root = f' role="img" aria-label="FEATRANKER, revision {version}: Feature ranking you can check"'
     return svg(w, 508, rect(0, 0, w, 508, PAPER) + SCAN + band + grid + crt, root=root)
 
 
 def chapter_tag(label):
     w, h = 1200, 38
     bw = width(label, 2) + 36
-    body = (rect(0, 3, bw, 30, INK) + text(label, 18, 11, 2, PAPER, 0.1) + rect(bw + 4, 3, 8, 8, AMBER)
+    body = (rect(0, 3, bw, 30, INK) + text(label, 18, 11, 2, PAPER) + rect(bw + 4, 3, 8, 8, AMBER)
             + rect(bw + 20, 13, w - bw - 20, 2, RULE) + rect(bw + 20, 19, w - bw - 20, 1, RULE))
-    return svg(w, h, body, title=label)
+    root = f' role="img" aria-label="{escape(label, {chr(34): "&quot;"})}"'
+    return svg(w, h, body, title=label, root=root)
 
 
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
     (out / "chapters").mkdir(parents=True, exist_ok=True)
-    files = {"featranker-banner.svg": banner()}
+    files = {"featranker-banner.svg": banner(read_version())}
     for slug, name, numbered in CHAPTERS:
         num = slug[:2] if numbered else ""
         files[f"chapters/{slug}.svg"] = chapter_tag(f"§ {num} · {name}" if numbered else f"◆ {name}")
