@@ -8,7 +8,6 @@ import pytest
 ROOT = Path(__file__).parents[1]
 READMES = [ROOT / "README.md", ROOT / "README.zh-CN.md"]
 BANNER = ROOT / "docs" / "assets" / "featranker-banner.svg"
-GLYPHS = "◆⟡▸"
 
 
 def text(path):
@@ -20,17 +19,14 @@ def head(path):
     return text(path).split("\n## ", 1)[0]
 
 
-def test_banner_is_amber_glyph_style():
+def test_banner_has_no_terminal_look():
+    # superseded in part by test_readme_dossier.py (owner picked draft A on 2026-12-01)
     svg = text(BANNER)
     ET.fromstring(svg)
     colours = {c.upper() for c in re.findall(r"#([0-9A-Fa-f]{6})\b", svg)}
     assert "33FF66" not in colours, "no terminal green"
-    assert "FFB000" in colours
-    for gone in ("TERMINAL", "&gt;", "check_", "url(#scan)"):
-        assert gone not in svg, gone
+    assert "TERMINAL" not in svg and "check_" not in svg
     assert "FEATRANKER" in svg and "Feature ranking you can check" in svg
-    assert any(g in svg for g in GLYPHS)
-    assert 'viewBox="0 0 1200 300"' in svg
 
 
 @pytest.mark.parametrize("path", READMES, ids=lambda p: p.name)

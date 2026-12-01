@@ -45,7 +45,7 @@ def test_chinese_readme_has_the_same_sections():
 @pytest.mark.parametrize("name", READMES)
 def test_tidy(name):
     text = body(name)
-    assert len(text.splitlines()) <= 270
+    assert len(text.splitlines()) <= 290
     assert "> [!" not in text  # GitHub alerts render as literal text on PyPI
     assert "Upgrading from 0.3" not in text and "v0.4.0" not in text
 

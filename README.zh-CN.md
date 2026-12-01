@@ -2,7 +2,7 @@
 
 <a id="featranker"></a>
 
-<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER：可检验的特征排名" width="100%">
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER 2.0.1 版本，特征排名手册：可检验的特征排名。留出数据、哑基线、单一共识。" width="100%">
 
 <p>对模型所依赖的特征组进行排名，并在留出数据上对照哑基线加以检验。</p>
 <p>
@@ -23,6 +23,8 @@
 
 FeatRanker 训练多个模型，在**独立的**评估数据上测量置换重要性（permutation importance），并把每个模型的排名合并为一个共识排名。内置 **40 个模型**（22 个分类、18 个回归），也可以使用你自己的 scikit-learn 估计器和管道（Pipeline）。可选的随机打乱影子特征可显示哪些特征组胜过纯噪声。
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-why-featranker.svg" alt="" width="100%">
+
 ## ⟡ 为什么选择 FeatRanker
 
 <table>
@@ -37,6 +39,8 @@ FeatRanker 训练多个模型，在**独立的**评估数据上测量置换重�
     <td width="33%" valign="top"><h4>▸ 可审计的报告</h4> 得分、重复置换重要性、版本来源和失败信息，均为严格 JSON。</td>
   </tr>
 </table>
+
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-01-install.svg" alt="" width="100%">
 
 ## ◆ 01 · 安装
 
@@ -53,6 +57,8 @@ pip install featranker
 | `all` | 仅 XGBoost 和 CatBoost | `pip install "featranker[all]"` |
 | `plot` | matplotlib，用于 `report.plot()` | `pip install "featranker[plot]"` |
 | `shap` | 用于 `evidence=True` 的 SHAP 摘要（shap ≥ 0.49）；不包含在 `[all]` 中 | `pip install "featranker[shap]"` |
+
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-02-quick-start.svg" alt="" width="100%">
 
 ## ◆ 02 · 快速入门
 
@@ -105,6 +111,8 @@ featranker --task reg --train-data train.csv --eval-data eval.csv \
 
 > **提示。** NumPy 训练矩阵需要提供 `feature_names`；pandas DataFrame 会保留其列名。每个参数、自定义模型、`n_jobs`、命令行和输入约定，见[手册](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/README.md)。
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-03-10-minute-recipe.svg" alt="" width="100%">
+
 ## ◆ 03 · 10 分钟实践流程
 
 从排名到经过验证的子集，使用三个互不相交的行集合：训练集（拟合）、验证集（排名并选择 `k`）和测试集（最后只使用一次）。脚本在验证行上排名，检查支持度，根据验证集消融曲线选择 `k`，再用 `ablate()` 在测试行上对照全部特征验证所选的特征组。脚本可直接运行，且只使用 scikit-learn 模型（`group="fast"`）。
@@ -154,6 +162,8 @@ test r2, chosen 5 groups: 0.13   all 10 groups: 0.15
 - 报告测试集的数值，且不要因为它而改变选择，否则测试行就成了选择过程的一部分。
 - 若要重新决定，请使用新的开发数据（或在训练行内做交叉验证），然后在未用过的行上再测试一次。
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-04-how-it-works.svg" alt="" width="100%">
+
 ## ◆ 04 · 工作原理
 
 ```text
@@ -172,6 +182,8 @@ importance = model_score - model_score_after_shuffling
 
 每个模型使用相同的评分器；`evaluation_score` 是每个模型未打乱时的得分，`baseline_score` 是哑基线的得分，仅用于投票。内置线性模型被包装在只用训练数据拟合的 `StandardScaler` 管道中；树模型和你自己的模型按原样使用。
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-05-when-to-use-featranker.svg" alt="" width="100%">
+
 ## ◆ 05 · 何时使用 FeatRanker
 
 **适合的情形**
@@ -188,6 +200,8 @@ importance = model_score - model_score_after_shuffling
 - **p 非常大且没有特征组。** 成本随组数增长；请对列分组、使用 `group="fast"`，或参阅[性能指南](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/guide/performance.md)。
 - **你打算仅凭 `min_shadow_share=0.5` 缩减真实数据的特征集。** 在[真实数据研究](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/realdata.md)中，该规则在某些数据集上只保留了 1% 的特征，并损失了留出得分；请通过嵌套交叉验证根据消融曲线选择 `k`。
 - **你打算把影子 p 值或 q 值当作校准过的值。** 它们是实验性的；见[报告指南](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/report.md)和[基准测试](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/benchmark.md)，后者也展示了 FeatRanker 表现不佳之处。
+
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-06-feature-map.svg" alt="" width="100%">
 
 ## ◆ 06 · 功能一览
 
@@ -211,6 +225,8 @@ importance = model_score - model_score_after_shuffling
 
 > **重要。** 排名应放在验证的训练部分之内。在嵌套验证（nested validation）中，只在内层折上拟合和排名，并在最终评估之前保持外层测试折不被触碰；切勿使用外层折或最终测试集的排名来选择特征。[`ConsensusSelector`](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/guide/selection.md#管道中的-consensusselector) 作为 `Pipeline` 的一个步骤替你完成这一点。
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-07-docs.svg" alt="" width="100%">
+
 ## ◆ 07 · 文档
 
 | 页面 | 内容 |
@@ -231,6 +247,8 @@ importance = model_score - model_score_after_shuffling
 
 </details>
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-development.svg" alt="" width="100%">
+
 ## ⟡ 开发
 
 ```bash
@@ -239,6 +257,8 @@ cd Featranker
 pip install -e '.[test]'
 python -m pytest -q
 ```
+
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-license.svg" alt="" width="100%">
 
 ## ⟡ 许可证
 

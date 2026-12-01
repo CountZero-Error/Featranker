@@ -2,7 +2,7 @@
 
 <a id="featranker"></a>
 
-<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER: Feature ranking you can check" width="100%">
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV 2.0.1. FEATRANKER: Feature ranking you can check. Held-out data, dummy baseline, one consensus." width="100%">
 
 <p>Rank the feature groups your models rely on, checked on held-out data against a dummy baseline.</p>
 <p>
@@ -23,6 +23,8 @@ English · [简体中文](https://github.com/CountZero-Error/Featranker/blob/mai
 
 FeatRanker trains many models, measures permutation importance on **separate** evaluation data, and combines each model's ranking into one consensus. It ships with **40 built-in models** (22 classification, 18 regression), or you can bring your own scikit-learn estimators and pipelines. Optional shuffled shadow features show which groups beat pure noise.
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/why-featranker.svg" alt="" width="100%">
+
 ## ⟡ Why FeatRanker
 
 <table>
@@ -37,6 +39,8 @@ FeatRanker trains many models, measures permutation importance on **separate** e
     <td width="33%" valign="top"><h4>▸ Auditable reports</h4> Scores, repeat importances, provenance and failures, as strict JSON.</td>
   </tr>
 </table>
+
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/01-install.svg" alt="" width="100%">
 
 ## ◆ 01 · Install
 
@@ -53,6 +57,8 @@ Requires **Python ≥ 3.10** and scikit-learn ≥ 1.5. Extras:
 | `all` | XGBoost and CatBoost only | `pip install "featranker[all]"` |
 | `plot` | matplotlib, for `report.plot()` | `pip install "featranker[plot]"` |
 | `shap` | SHAP summaries for `evidence=True` (shap ≥ 0.49); not part of `[all]` | `pip install "featranker[shap]"` |
+
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/02-quick-start.svg" alt="" width="100%">
 
 ## ◆ 02 · Quick start
 
@@ -105,6 +111,8 @@ featranker --task reg --train-data train.csv --eval-data eval.csv \
 
 > **Tip.** NumPy training matrices require `feature_names`; pandas DataFrames keep their column names. The [manual](https://github.com/CountZero-Error/Featranker/blob/main/docs/README.md) covers every parameter, your own models, `n_jobs`, the CLI and the input contract.
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/03-10-minute-recipe.svg" alt="" width="100%">
+
 ## ◆ 03 · 10-minute recipe
 
 From a ranking to a validated subset on three disjoint sets of rows: train (fit), validation (rank and choose `k`), and test (touched once, at the end). The script ranks on the validation rows, checks support, chooses `k` from the validation ablation curve, then validates the chosen groups against all features on the test rows with `ablate()`. It runs as is and uses only scikit-learn models (`group="fast"`).
@@ -154,6 +162,8 @@ What this shows:
 - Report the test number, and do not change the choice because of it, or the test rows become part of the selection.
 - To decide again, use new development data (or cross-validate inside the training rows) and test once more on unused rows.
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/04-how-it-works.svg" alt="" width="100%">
+
 ## ◆ 04 · How it works
 
 ```text
@@ -172,6 +182,8 @@ importance = model_score - model_score_after_shuffling
 
 Every model uses the same scorer; `evaluation_score` is each model's unshuffled score and `baseline_score` is the dummy's, used only for the vote. Built-in linear models are wrapped in a `StandardScaler` pipeline fit on training data only; tree models and your own models are used as given.
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/05-when-to-use-featranker.svg" alt="" width="100%">
+
 ## ◆ 05 · When to use FeatRanker
 
 **Good fit**
@@ -188,6 +200,8 @@ Every model uses the same scorer; `evaluation_score` is each model's unshuffled 
 - **p is very wide and you have no feature groups.** Cost grows with the number of groups; group columns, use `group="fast"`, or see the [performance guide](https://github.com/CountZero-Error/Featranker/blob/main/docs/guide/performance.md).
 - **You would shrink a real-data feature set with `min_shadow_share=0.5` alone.** In the [real-data study](https://github.com/CountZero-Error/Featranker/blob/main/docs/realdata.md) it kept as little as 1% of the features on some datasets and lost held-out score; choose `k` from the ablation curve with nested cross-validation.
 - **You would trust the shadow p- or q-values as calibrated.** They are experimental; see the [report guide](https://github.com/CountZero-Error/Featranker/blob/main/docs/report.md) and the [benchmark](https://github.com/CountZero-Error/Featranker/blob/main/docs/benchmark.md), which also shows where FeatRanker loses.
+
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/06-feature-map.svg" alt="" width="100%">
 
 ## ◆ 06 · Feature map
 
@@ -211,6 +225,8 @@ Every model uses the same scorer; `evaluation_score` is each model's unshuffled 
 
 > **Important.** Ranking belongs inside the training portion of validation. In nested validation, fit and rank on inner folds only and keep the outer test fold untouched until final evaluation; never use outer-fold or final-test rankings to choose features. [`ConsensusSelector`](https://github.com/CountZero-Error/Featranker/blob/main/docs/guide/selection.md#consensusselector-in-a-pipeline) does this for you as a `Pipeline` step.
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/07-docs.svg" alt="" width="100%">
+
 ## ◆ 07 · Docs
 
 | Page | Contents |
@@ -231,6 +247,8 @@ The whole manual is also available in 简体中文: [docs/zh-CN/README.md](https
 
 </details>
 
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/development.svg" alt="" width="100%">
+
 ## ⟡ Development
 
 ```bash
@@ -239,6 +257,8 @@ cd Featranker
 pip install -e '.[test]'
 python -m pytest -q
 ```
+
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/license.svg" alt="" width="100%">
 
 ## ⟡ License
 
