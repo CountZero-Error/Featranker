@@ -206,7 +206,7 @@ def main():
         files[f"chapters/{slug}.svg"] = chapter_tag(f"§ {num} · {name}" if numbered else f"◆ {name}")
         files[f"chapters/zh-{slug}.svg"] = chapter_tag(f"§ {num}" if numbered else "◆")
     for rel, content in files.items():
-        (out / rel).write_text(content, encoding="utf-8")
+        (out / rel).write_text(content, encoding="utf-8", newline="\n")
         print(f"[+] wrote {out / rel}")
 
 
