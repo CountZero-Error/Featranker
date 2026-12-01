@@ -1,17 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="FEATRANKER: Feature ranking you can check">
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#33FF66" stroke-opacity="0.07" stroke-width="1"/>
-    </pattern>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.25"/>
-    </pattern>
-  </defs>
   <rect width="1200" height="300" fill="#1C1B19"/>
-  <rect width="1200" height="300" fill="url(#grid)"/>
-  <rect x="16" y="16" width="1168" height="268" fill="none" stroke="#FFB000" stroke-opacity="0.55" stroke-width="2"/>
-  <text x="600" y="168" text-anchor="middle" font-family="monospace" font-size="120" font-weight="bold" letter-spacing="8" fill="#FFB000">FEATRANKER</text>
-  <text x="600" y="226" text-anchor="middle" font-family="monospace" font-size="32" fill="#33FF66">&gt; Feature ranking you can check_</text>
-  <text x="48" y="58" font-family="monospace" font-size="18" fill="#33FF66" fill-opacity="0.8">[ FEATURE RANKING TERMINAL ]</text>
-  <rect width="1200" height="300" fill="url(#scan)"/>
+  <g stroke="#FFB000" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 50H1200M0 100H1200M0 150H1200M0 200H1200M0 250H1200M100 0V300M200 0V300M300 0V300M400 0V300M500 0V300M600 0V300M700 0V300M800 0V300M900 0V300M1000 0V300M1100 0V300"/>
+  </g>
+  <rect x="24" y="24" width="1152" height="252" fill="none" stroke="#7A5500" stroke-width="1.5"/>
+  <g fill="#FFB000">
+    <polygon points="24,14 34,24 24,34 14,24"/>
+    <polygon points="1176,14 1186,24 1176,34 1166,24"/>
+    <polygon points="24,266 34,276 24,286 14,276"/>
+    <polygon points="1176,266 1186,276 1176,286 1166,276"/>
+  </g>
+  <text x="600" y="158" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="84" font-weight="bold" letter-spacing="10" fill="#FFB000">FEATRANKER</text>
+  <g>
+    <line x1="470" y1="185" x2="580" y2="185" stroke="#7A5500" stroke-width="1.5"/>
+    <line x1="620" y1="185" x2="730" y2="185" stroke="#7A5500" stroke-width="1.5"/>
+    <polygon points="600,175 610,185 600,195 590,185" fill="none" stroke="#FFB000" stroke-width="1.5"/>
+    <circle cx="600" cy="185" r="2.5" fill="#FFB000"/>
+    <polygon points="450,179 462,185 450,191" fill="#FFB000"/>
+    <polygon points="750,179 738,185 750,191" fill="#FFB000"/>
+  </g>
+  <text x="600" y="232" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="24" letter-spacing="3" fill="#FFD27A">◆ Feature ranking you can check ◆</text>
 </svg>

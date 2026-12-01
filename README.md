@@ -1,15 +1,12 @@
 <div align="center">
 
+<a id="featranker"></a>
+
 <img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER: Feature ranking you can check" width="100%">
 
-# FEATRANKER
-
-<p><b>Rank the feature groups your models rely on, checked on held-out data against a dummy baseline and, optionally, shuffled shadow features.</b></p>
+<p>Rank the feature groups your models rely on, checked on held-out data against a dummy baseline.</p>
 <p>
-  <a href="https://pypi.org/project/featranker/"><img src="https://img.shields.io/pypi/v/featranker?style=for-the-badge&logo=pypi&logoColor=FFB000&label=pypi&labelColor=1C1B19&color=FFB000" alt="PyPI"></a>
-  <a href="https://pypi.org/project/featranker/"><img src="https://img.shields.io/badge/python-%E2%89%A53.10-FFB000?style=for-the-badge&logo=python&logoColor=FFB000&labelColor=1C1B19" alt="Python"></a>
-  <a href="https://github.com/CountZero-Error/Featranker/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/CountZero-Error/Featranker/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFB000&label=tests&labelColor=1C1B19&color=FFB000" alt="Tests"></a>
-  <a href="https://github.com/CountZero-Error/Featranker/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFB000?style=for-the-badge&labelColor=1C1B19" alt="MIT License"></a>
+  <a href="https://pypi.org/project/featranker/"><img src="https://img.shields.io/pypi/v/featranker?style=for-the-badge&logo=pypi&logoColor=FFB000&label=pypi&labelColor=1C1B19&color=FFB000" alt="PyPI"></a><a href="https://pypi.org/project/featranker/"><img src="https://img.shields.io/badge/python-%E2%89%A53.10-FFB000?style=for-the-badge&logo=python&logoColor=FFB000&labelColor=1C1B19" alt="Python"></a><a href="https://github.com/CountZero-Error/Featranker/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/CountZero-Error/Featranker/tests.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFB000&label=tests&labelColor=1C1B19&color=FFB000" alt="Tests"></a><a href="https://github.com/CountZero-Error/Featranker/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFB000?style=for-the-badge&labelColor=1C1B19" alt="MIT License"></a>
 </p>
 <p>
   <a href="https://github.com/CountZero-Error/Featranker#-01--install"><b>01 Install</b></a> &nbsp;│&nbsp;
@@ -24,7 +21,7 @@ English · [简体中文](https://github.com/CountZero-Error/Featranker/blob/mai
 
 </div>
 
-FeatRanker trains many models, measures permutation importance on **separate** evaluation data, and combines each model's ranking into one consensus. It ships with **40 built-in models** (22 classification, 18 regression), or you can bring your own scikit-learn estimators and pipelines.
+FeatRanker trains many models, measures permutation importance on **separate** evaluation data, and combines each model's ranking into one consensus. It ships with **40 built-in models** (22 classification, 18 regression), or you can bring your own scikit-learn estimators and pipelines. Optional shuffled shadow features show which groups beat pure noise.
 
 ## ⟡ Why FeatRanker
 
