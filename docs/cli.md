@@ -91,7 +91,7 @@ segment:
 | Flag | Meaning |
 |---|---|
 | `--missing` | `error` (default) rejects empty feature cells. `impute` gives every built-in model a median imputer fit on training data only. |
-| `--categorical` | `auto` reads the training-CSV columns that have a non-numeric cell as text (a stray `NA` makes its whole column categorical; a column literally named `auto` cannot be listed). A comma-separated list such as `city,segment` reads those columns as text. Levels come from the training CSV only; an empty cell in such a column is a missing level. See [Categorical features](guide/data.md#categorical-features). |
+| `--categorical` | `auto` reads the training-CSV columns that have a non-numeric cell as text (it skips the target and the `--sample-weight` column; a stray `NA` makes its whole column categorical; a column literally named `auto` cannot be listed). A comma-separated list such as `city,segment` reads those columns as text. Levels come from the training CSV only; an empty cell in such a column is a missing level. See [Categorical features](guide/data.md#categorical-features). |
 | `--sample-weight` | A column present in both files, used as sample weights for fitting and scoring and not ranked as a feature ([Sample weights](guide/data.md#sample-weights)). |
 | `--drop` | Comma-separated columns removed from both files before any feature is read, such as `id,created_at`, so they never become features (and a dropped text column is not read as categorical). An unknown name, the target, the `--sample-weight` column or a `--categorical` column raises an error, and so does dropping every feature. |
 

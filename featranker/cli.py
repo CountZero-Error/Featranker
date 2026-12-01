@@ -456,7 +456,7 @@ def _categorical_names(args: argparse.Namespace) -> List[str]:
         return []
     if args.categorical.strip() == "auto":
         inferred = _infer_categorical(args.train_data, args.target)
-        return [name for name in inferred if name not in dropped]
+        return [name for name in inferred if name not in dropped and name != args.sample_weight]
     names = [name.strip() for name in args.categorical.split(",")]
     if not all(names):
         raise ValueError("[!] --categorical needs 'auto' or comma-separated column names.")
@@ -607,7 +607,7 @@ def _run_ranking(args: argparse.Namespace) -> Dict[str, Any]:
 def _output_file(output_path: Path) -> Path:
     """The file written: the path with a .json extension guaranteed."""
     if output_path.suffix.lower() != ".json":
-        return output_path.with_suffix(".json")
+        return output_path.with_name(output_path.name + ".json")
     return output_path
 
 
