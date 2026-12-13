@@ -1,0 +1,6575 @@
+{
+  "replay_differences": [],
+  "primary_passes": true,
+  "synthetic": [
+    {
+      "study": "signal",
+      "task": "reg",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 35.9908921875176,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 174,
+          "signal": 144,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 26,
+            "e": 30
+          },
+          "both": 25,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 179,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 29,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "signal",
+      "task": "reg",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 35.79387400049018,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 172,
+          "signal": 142,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 27,
+            "e": 30,
+            "d": 25
+          },
+          "both": 22,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 191,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 11,
+          "runs_with_noise": 9
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 179,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 29,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "signal",
+      "task": "reg",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 92.5743821040378,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 174,
+          "signal": 144,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 27,
+            "d": 27,
+            "e": 30
+          },
+          "both": 25,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 137,
+          "signal": 107,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 8,
+            "d": 9,
+            "e": 30
+          },
+          "both": 3,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "signal",
+      "task": "reg",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 91.62995493703056,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 170,
+          "signal": 140,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "e": 30,
+            "d": 24
+          },
+          "both": 20,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 136,
+          "signal": 108,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "d": 8,
+            "e": 30,
+            "c": 10
+          },
+          "both": 2,
+          "neutral": 28,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "signal",
+      "task": "clf",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 24.190331541991327,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 115,
+          "signal": 87,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 27
+          },
+          "both": 0,
+          "neutral": 28,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 90,
+          "signal": 77,
+          "by_role": {
+            "a": 30,
+            "b": 29,
+            "e": 18
+          },
+          "both": 0,
+          "neutral": 13,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 186,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 6,
+          "runs_with_noise": 6
+        },
+        "fam2": {
+          "selected": 178,
+          "signal": 148,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 29,
+            "e": 30
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 131,
+          "signal": 102,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "d": 7,
+            "c": 5
+          },
+          "both": 2,
+          "neutral": 29,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 63,
+          "signal": 61,
+          "by_role": {
+            "c": 29,
+            "d": 29,
+            "e": 3
+          },
+          "both": 28,
+          "neutral": 2,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 178,
+          "signal": 148,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 29,
+            "e": 30
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "signal",
+      "task": "clf",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 24.242602874990553,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 127,
+          "signal": 97,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "c": 4,
+            "d": 3
+          },
+          "both": 0,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 111,
+          "signal": 85,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 25
+          },
+          "both": 0,
+          "neutral": 26,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 188,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 8,
+          "runs_with_noise": 7
+        },
+        "fam2": {
+          "selected": 182,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "fam3": {
+          "selected": 136,
+          "signal": 106,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "d": 7,
+            "e": 30,
+            "c": 9
+          },
+          "both": 3,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 55,
+          "signal": 52,
+          "by_role": {
+            "c": 25,
+            "d": 27
+          },
+          "both": 22,
+          "neutral": 0,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "union": {
+          "selected": 182,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 3,
+          "runs_with_noise": 3
+        }
+      }
+    },
+    {
+      "study": "signal",
+      "task": "clf",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 89.84818129154155,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 173,
+          "signal": 143,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 27,
+            "d": 26,
+            "e": 30
+          },
+          "both": 25,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 120,
+          "signal": 96,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "d": 8,
+            "e": 22,
+            "c": 6
+          },
+          "both": 4,
+          "neutral": 24,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 179,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 115,
+          "signal": 92,
+          "by_role": {
+            "a": 30,
+            "b": 29,
+            "e": 23,
+            "d": 6,
+            "c": 4
+          },
+          "both": 2,
+          "neutral": 23,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 6,
+          "signal": 6,
+          "by_role": {
+            "c": 2,
+            "d": 4
+          },
+          "both": 1,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 179,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "signal",
+      "task": "clf",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 66.68591279158136,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 176,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 28,
+            "e": 30
+          },
+          "both": 27,
+          "neutral": 29,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 123,
+          "signal": 99,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 23,
+            "c": 10,
+            "d": 6
+          },
+          "both": 5,
+          "neutral": 24,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 179,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 117,
+          "signal": 95,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "d": 6,
+            "e": 21,
+            "c": 8
+          },
+          "both": 3,
+          "neutral": 22,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 3,
+          "signal": 2,
+          "by_role": {
+            "d": 2
+          },
+          "both": 0,
+          "neutral": 1,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 179,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "hard",
+      "task": "reg",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 28.667223916971125,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 169,
+          "signal": 140,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 25,
+            "d": 25,
+            "e": 30
+          },
+          "both": 21,
+          "neutral": 29,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 183,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "fam2": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam3": {
+          "selected": 178,
+          "signal": 148,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 28,
+            "e": 30
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 1,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "union": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        }
+      }
+    },
+    {
+      "study": "hard",
+      "task": "reg",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 28.527098645980004,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "q": {
+          "selected": 173,
+          "signal": 143,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "d": 27,
+            "e": 30
+          },
+          "both": 24,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 188,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 8,
+          "runs_with_noise": 7
+        },
+        "fam2": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam3": {
+          "selected": 179,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 29,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        }
+      }
+    },
+    {
+      "study": "hard",
+      "task": "reg",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 61.34868464601459,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "q": {
+          "selected": 173,
+          "signal": 143,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "d": 27,
+            "e": 30
+          },
+          "both": 24,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 38,
+          "signal": 30,
+          "by_role": {
+            "a": 10,
+            "b": 10,
+            "e": 7,
+            "d": 2,
+            "c": 1
+          },
+          "both": 1,
+          "neutral": 8,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        }
+      }
+    },
+    {
+      "study": "hard",
+      "task": "reg",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 60.90849668753799,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 176,
+          "signal": 146,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 27,
+            "d": 29,
+            "e": 30
+          },
+          "both": 26,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 182,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 26,
+          "signal": 21,
+          "by_role": {
+            "a": 8,
+            "b": 8,
+            "e": 4,
+            "d": 1
+          },
+          "both": 0,
+          "neutral": 5,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "hard",
+      "task": "clf",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 18.6343277914566,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 112,
+          "signal": 88,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 28
+          },
+          "both": 0,
+          "neutral": 24,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 80,
+          "signal": 72,
+          "by_role": {
+            "a": 30,
+            "b": 28,
+            "e": 14
+          },
+          "both": 0,
+          "neutral": 8,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 184,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 4,
+          "runs_with_noise": 4
+        },
+        "fam2": {
+          "selected": 176,
+          "signal": 145,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 27,
+            "e": 30
+          },
+          "both": 26,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam3": {
+          "selected": 124,
+          "signal": 95,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "d": 4,
+            "c": 1
+          },
+          "both": 1,
+          "neutral": 28,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "added": {
+          "selected": 64,
+          "signal": 57,
+          "by_role": {
+            "c": 28,
+            "d": 27,
+            "e": 2
+          },
+          "both": 26,
+          "neutral": 6,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "union": {
+          "selected": 176,
+          "signal": 145,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 27,
+            "e": 30
+          },
+          "both": 26,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        }
+      }
+    },
+    {
+      "study": "hard",
+      "task": "clf",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 18.57673493749462,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 126,
+          "signal": 95,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "c": 4,
+            "d": 1
+          },
+          "both": 0,
+          "neutral": 29,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "q": {
+          "selected": 110,
+          "signal": 88,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 28
+          },
+          "both": 0,
+          "neutral": 22,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 186,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 6,
+          "runs_with_noise": 6
+        },
+        "fam2": {
+          "selected": 176,
+          "signal": 142,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "d": 26,
+            "e": 30
+          },
+          "both": 23,
+          "neutral": 30,
+          "noise": 4,
+          "runs_with_noise": 4
+        },
+        "fam3": {
+          "selected": 131,
+          "signal": 97,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "c": 4,
+            "d": 3
+          },
+          "both": 0,
+          "neutral": 30,
+          "noise": 4,
+          "runs_with_noise": 4
+        },
+        "added": {
+          "selected": 50,
+          "signal": 47,
+          "by_role": {
+            "c": 22,
+            "d": 25
+          },
+          "both": 18,
+          "neutral": 1,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "union": {
+          "selected": 176,
+          "signal": 142,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "d": 26,
+            "e": 30
+          },
+          "both": 23,
+          "neutral": 30,
+          "noise": 4,
+          "runs_with_noise": 4
+        }
+      }
+    },
+    {
+      "study": "hard",
+      "task": "clf",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 61.32438529207138,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 166,
+          "signal": 137,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 24,
+            "d": 24,
+            "e": 29
+          },
+          "both": 22,
+          "neutral": 29,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 101,
+          "signal": 84,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 19,
+            "d": 3,
+            "c": 2
+          },
+          "both": 1,
+          "neutral": 17,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 170,
+          "signal": 142,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "d": 27,
+            "e": 29
+          },
+          "both": 24,
+          "neutral": 28,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 96,
+          "signal": 82,
+          "by_role": {
+            "a": 30,
+            "b": 29,
+            "e": 19,
+            "d": 3,
+            "c": 1
+          },
+          "both": 1,
+          "neutral": 14,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 7,
+          "signal": 6,
+          "by_role": {
+            "c": 3,
+            "d": 3
+          },
+          "both": 1,
+          "neutral": 1,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 173,
+          "signal": 143,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 27,
+            "d": 27,
+            "e": 29
+          },
+          "both": 25,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "hard",
+      "task": "clf",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 62.58710747899022,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 163,
+          "signal": 134,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 21,
+            "d": 23,
+            "e": 30
+          },
+          "both": 17,
+          "neutral": 29,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 100,
+          "signal": 82,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 15,
+            "d": 4,
+            "c": 3
+          },
+          "both": 1,
+          "neutral": 18,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 170,
+          "signal": 141,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "d": 25,
+            "e": 30
+          },
+          "both": 23,
+          "neutral": 29,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 95,
+          "signal": 77,
+          "by_role": {
+            "a": 30,
+            "b": 28,
+            "c": 1,
+            "e": 17,
+            "d": 1
+          },
+          "both": 0,
+          "neutral": 18,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 8,
+          "signal": 8,
+          "by_role": {
+            "d": 2,
+            "c": 6
+          },
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 171,
+          "signal": 142,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 27,
+            "d": 25,
+            "e": 30
+          },
+          "both": 23,
+          "neutral": 29,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "xor",
+      "task": "reg",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 28.01613314601127,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 182,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "xor",
+      "task": "reg",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 27.971820625010878,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "xor",
+      "task": "reg",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 61.50413897895487,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 177,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 28,
+            "e": 30
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 182,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 126,
+          "signal": 98,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "c": 4,
+            "d": 4
+          },
+          "both": 1,
+          "neutral": 28,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "xor",
+      "task": "reg",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 60.79971339547774,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 179,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 131,
+          "signal": 104,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "c": 7,
+            "d": 7
+          },
+          "both": 4,
+          "neutral": 27,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "xor",
+      "task": "clf",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 18.581597729527857,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 111,
+          "signal": 87,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 27
+          },
+          "both": 0,
+          "neutral": 24,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 84,
+          "signal": 74,
+          "by_role": {
+            "a": 30,
+            "b": 28,
+            "e": 16
+          },
+          "both": 0,
+          "neutral": 10,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 183,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "fam2": {
+          "selected": 177,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 30,
+            "e": 29
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 119,
+          "signal": 93,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 28,
+            "c": 4,
+            "d": 1
+          },
+          "both": 0,
+          "neutral": 26,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 66,
+          "signal": 60,
+          "by_role": {
+            "c": 28,
+            "d": 30,
+            "e": 2
+          },
+          "both": 28,
+          "neutral": 6,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 177,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 30,
+            "e": 29
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "xor",
+      "task": "clf",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 18.553944249462802,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 125,
+          "signal": 94,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "c": 4
+          },
+          "both": 0,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "q": {
+          "selected": 107,
+          "signal": 85,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 25
+          },
+          "both": 0,
+          "neutral": 22,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 188,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 8,
+          "runs_with_noise": 7
+        },
+        "fam2": {
+          "selected": 183,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 4,
+          "runs_with_noise": 4
+        },
+        "fam3": {
+          "selected": 127,
+          "signal": 94,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "c": 4
+          },
+          "both": 0,
+          "neutral": 30,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "added": {
+          "selected": 58,
+          "signal": 55,
+          "by_role": {
+            "c": 25,
+            "d": 30
+          },
+          "both": 25,
+          "neutral": 0,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "union": {
+          "selected": 183,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 30,
+            "e": 30
+          },
+          "both": 29,
+          "neutral": 30,
+          "noise": 4,
+          "runs_with_noise": 4
+        }
+      }
+    },
+    {
+      "study": "xor",
+      "task": "clf",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 63.722793145570904,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 172,
+          "signal": 142,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "d": 27,
+            "e": 29
+          },
+          "both": 24,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 99,
+          "signal": 82,
+          "by_role": {
+            "a": 30,
+            "b": 29,
+            "e": 17,
+            "c": 4,
+            "d": 2
+          },
+          "both": 1,
+          "neutral": 17,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 29
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 176,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 30,
+            "e": 29
+          },
+          "both": 28,
+          "neutral": 29,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 100,
+          "signal": 81,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 19,
+            "c": 2
+          },
+          "both": 0,
+          "neutral": 19,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 5,
+          "signal": 5,
+          "by_role": {
+            "d": 3,
+            "c": 2
+          },
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 177,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 30,
+            "e": 29
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "xor",
+      "task": "clf",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 65.07597087457543,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 167,
+          "signal": 137,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 24,
+            "d": 24,
+            "e": 29
+          },
+          "both": 22,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 98,
+          "signal": 84,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 22,
+            "c": 2
+          },
+          "both": 0,
+          "neutral": 14,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 182,
+          "signal": 149,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 29
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "fam2": {
+          "selected": 176,
+          "signal": 146,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 29,
+            "e": 29
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 102,
+          "signal": 80,
+          "by_role": {
+            "a": 30,
+            "b": 29,
+            "e": 20,
+            "c": 1
+          },
+          "both": 0,
+          "neutral": 22,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 9,
+          "signal": 9,
+          "by_role": {
+            "c": 4,
+            "d": 5
+          },
+          "both": 2,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 176,
+          "signal": 146,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 29,
+            "e": 29
+          },
+          "both": 28,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "correlated",
+      "task": "reg",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 28.630188708018977,
+      "noise_inputs": 90,
+      "rules": {
+        "share": {
+          "selected": 208,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 58,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 180,
+          "signal": 141,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "d": 28,
+            "e": 30,
+            "c": 23
+          },
+          "both": 21,
+          "neutral": 39,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 211,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 60,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 211,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 60,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam3": {
+          "selected": 204,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 54,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 3,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 2,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "union": {
+          "selected": 211,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 60,
+          "noise": 1,
+          "runs_with_noise": 1
+        }
+      }
+    },
+    {
+      "study": "correlated",
+      "task": "reg",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 28.47668510407675,
+      "noise_inputs": 90,
+      "rules": {
+        "share": {
+          "selected": 208,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 58,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 187,
+          "signal": 142,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 25,
+            "e": 30,
+            "d": 27
+          },
+          "both": 22,
+          "neutral": 45,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 214,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 60,
+          "noise": 4,
+          "runs_with_noise": 4
+        },
+        "fam2": {
+          "selected": 210,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 60,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 206,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 56,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 2,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 2,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 210,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 60,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "correlated",
+      "task": "reg",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 61.71302741696127,
+      "noise_inputs": 90,
+      "rules": {
+        "share": {
+          "selected": 206,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 56,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 175,
+          "signal": 139,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "d": 28,
+            "e": 30,
+            "c": 21
+          },
+          "both": 19,
+          "neutral": 36,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 210,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 60,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 205,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 55,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 142,
+          "signal": 111,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "d": 13,
+            "e": 30,
+            "c": 8
+          },
+          "both": 4,
+          "neutral": 31,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 206,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 56,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "correlated",
+      "task": "reg",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 62.264162895968184,
+      "noise_inputs": 90,
+      "rules": {
+        "share": {
+          "selected": 205,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 55,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 168,
+          "signal": 132,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 30,
+            "c": 16,
+            "d": 26
+          },
+          "both": 14,
+          "neutral": 36,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 210,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 60,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 204,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 54,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 134,
+          "signal": 103,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "d": 9,
+            "e": 30,
+            "c": 4
+          },
+          "both": 2,
+          "neutral": 31,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 1,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 1,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 206,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 56,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "correlated",
+      "task": "clf",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 18.56769420846831,
+      "noise_inputs": 90,
+      "rules": {
+        "share": {
+          "selected": 115,
+          "signal": 89,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 28,
+            "c": 1
+          },
+          "both": 0,
+          "neutral": 26,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 87,
+          "signal": 74,
+          "by_role": {
+            "a": 30,
+            "b": 29,
+            "e": 15
+          },
+          "both": 0,
+          "neutral": 13,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 206,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 55,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 194,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 27,
+            "d": 30,
+            "e": 30
+          },
+          "both": 27,
+          "neutral": 47,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 132,
+          "signal": 101,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 29,
+            "d": 7,
+            "c": 5
+          },
+          "both": 3,
+          "neutral": 31,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 79,
+          "signal": 58,
+          "by_role": {
+            "c": 26,
+            "d": 30,
+            "e": 2
+          },
+          "both": 26,
+          "neutral": 21,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 194,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 27,
+            "d": 30,
+            "e": 30
+          },
+          "both": 27,
+          "neutral": 47,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "correlated",
+      "task": "clf",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 18.540424874983728,
+      "noise_inputs": 90,
+      "rules": {
+        "share": {
+          "selected": 134,
+          "signal": 102,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 9,
+            "e": 30,
+            "d": 3
+          },
+          "both": 1,
+          "neutral": 32,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 113,
+          "signal": 88,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 25,
+            "c": 3
+          },
+          "both": 0,
+          "neutral": 25,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 207,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 52,
+          "noise": 5,
+          "runs_with_noise": 5
+        },
+        "fam2": {
+          "selected": 194,
+          "signal": 145,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 25,
+            "d": 30,
+            "e": 30
+          },
+          "both": 25,
+          "neutral": 46,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "fam3": {
+          "selected": 147,
+          "signal": 108,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 12,
+            "e": 30,
+            "d": 6
+          },
+          "both": 2,
+          "neutral": 37,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "added": {
+          "selected": 60,
+          "signal": 43,
+          "by_role": {
+            "d": 27,
+            "c": 16
+          },
+          "both": 14,
+          "neutral": 14,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "union": {
+          "selected": 194,
+          "signal": 145,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 25,
+            "d": 30,
+            "e": 30
+          },
+          "both": 25,
+          "neutral": 46,
+          "noise": 3,
+          "runs_with_noise": 3
+        }
+      }
+    },
+    {
+      "study": "correlated",
+      "task": "clf",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 64.51147404196672,
+      "noise_inputs": 90,
+      "rules": {
+        "share": {
+          "selected": 186,
+          "signal": 146,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 26,
+            "d": 30,
+            "e": 30
+          },
+          "both": 26,
+          "neutral": 40,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 129,
+          "signal": 101,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 22,
+            "d": 14,
+            "c": 5
+          },
+          "both": 5,
+          "neutral": 28,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 202,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 52,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 189,
+          "signal": 145,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 25,
+            "d": 30,
+            "e": 30
+          },
+          "both": 25,
+          "neutral": 44,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 122,
+          "signal": 97,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 26,
+            "d": 6,
+            "c": 5
+          },
+          "both": 3,
+          "neutral": 25,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 6,
+          "signal": 2,
+          "by_role": {
+            "c": 2
+          },
+          "both": 0,
+          "neutral": 4,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 192,
+          "signal": 148,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 30,
+            "e": 30
+          },
+          "both": 28,
+          "neutral": 44,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "correlated",
+      "task": "clf",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 64.40269727102714,
+      "noise_inputs": 90,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 144,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 24,
+            "d": 30,
+            "e": 30
+          },
+          "both": 24,
+          "neutral": 36,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 113,
+          "signal": 93,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 19,
+            "d": 8,
+            "c": 6
+          },
+          "both": 3,
+          "neutral": 20,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 202,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 52,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 183,
+          "signal": 142,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 22,
+            "d": 30,
+            "e": 30
+          },
+          "both": 22,
+          "neutral": 41,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 109,
+          "signal": 90,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "e": 22,
+            "d": 4,
+            "c": 4
+          },
+          "both": 1,
+          "neutral": 19,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 6,
+          "signal": 1,
+          "by_role": {
+            "c": 1
+          },
+          "both": 0,
+          "neutral": 5,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 186,
+          "signal": 145,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 25,
+            "d": 30,
+            "e": 30
+          },
+          "both": 25,
+          "neutral": 41,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "additive",
+      "task": "reg",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 27.897869874956086,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 182,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "additive",
+      "task": "reg",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 27.724046021001413,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 183,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "additive",
+      "task": "reg",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 60.72598354140064,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 182,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "additive",
+      "task": "reg",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 61.64235864544753,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "additive",
+      "task": "clf",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 18.34791920852149,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 177,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 27,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 154,
+          "signal": 144,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 24
+          },
+          "both": 30,
+          "neutral": 10,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 184,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 4,
+          "runs_with_noise": 4
+        },
+        "fam2": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam3": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 4,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 3,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "union": {
+          "selected": 181,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 1,
+          "runs_with_noise": 1
+        }
+      }
+    },
+    {
+      "study": "additive",
+      "task": "clf",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 18.24191497953143,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 182,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 2,
+          "runs_with_noise": 2
+        },
+        "q": {
+          "selected": 170,
+          "signal": 147,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 27
+          },
+          "both": 30,
+          "neutral": 23,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 187,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 7,
+          "runs_with_noise": 7
+        },
+        "fam2": {
+          "selected": 185,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 5,
+          "runs_with_noise": 5
+        },
+        "fam3": {
+          "selected": 184,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 4,
+          "runs_with_noise": 4
+        },
+        "added": {
+          "selected": 3,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 3,
+          "runs_with_noise": 3
+        },
+        "union": {
+          "selected": 185,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 5,
+          "runs_with_noise": 5
+        }
+      }
+    },
+    {
+      "study": "additive",
+      "task": "clf",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 63.591498895490076,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 164,
+          "signal": 144,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 24
+          },
+          "both": 30,
+          "neutral": 20,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 168,
+          "signal": 144,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 29,
+            "d": 29,
+            "e": 26
+          },
+          "both": 28,
+          "neutral": 24,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "additive",
+      "task": "clf",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 0,
+      "median_seconds": 61.8542279379908,
+      "noise_inputs": 120,
+      "rules": {
+        "share": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 170,
+          "signal": 148,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 28
+          },
+          "both": 30,
+          "neutral": 22,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 164,
+          "signal": 144,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 28,
+            "d": 29,
+            "e": 27
+          },
+          "both": 27,
+          "neutral": 20,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 180,
+          "signal": 150,
+          "by_role": {
+            "a": 30,
+            "b": 30,
+            "c": 30,
+            "d": 30,
+            "e": 30
+          },
+          "both": 30,
+          "neutral": 30,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "null",
+      "task": "reg",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 6,
+      "empty_splits": 246,
+      "median_seconds": 30.253024687466677,
+      "noise_inputs": 300,
+      "rules": {
+        "share": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "null",
+      "task": "reg",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 3,
+      "empty_splits": 234,
+      "median_seconds": 30.01424022851279,
+      "noise_inputs": 300,
+      "rules": {
+        "share": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "null",
+      "task": "reg",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 5,
+      "empty_splits": 252,
+      "median_seconds": 63.07006712502334,
+      "noise_inputs": 300,
+      "rules": {
+        "share": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "null",
+      "task": "reg",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 3,
+      "empty_splits": 238,
+      "median_seconds": 61.94865047902567,
+      "noise_inputs": 300,
+      "rules": {
+        "share": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam2": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "null",
+      "task": "clf",
+      "group": "fast",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 43,
+      "median_seconds": 19.972772853972856,
+      "noise_inputs": 300,
+      "rules": {
+        "share": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 1,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "null",
+      "task": "clf",
+      "group": "fast",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 39,
+      "median_seconds": 19.769260333501734,
+      "noise_inputs": 300,
+      "rules": {
+        "share": {
+          "selected": 1,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "q": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 3,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 3,
+          "runs_with_noise": 2
+        },
+        "fam2": {
+          "selected": 3,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 3,
+          "runs_with_noise": 2
+        },
+        "fam3": {
+          "selected": 3,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 3,
+          "runs_with_noise": 2
+        },
+        "added": {
+          "selected": 2,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 2,
+          "runs_with_noise": 1
+        },
+        "union": {
+          "selected": 3,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 3,
+          "runs_with_noise": 2
+        }
+      }
+    },
+    {
+      "study": "null",
+      "task": "clf",
+      "group": "tree",
+      "mode": "joint",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 30,
+      "median_seconds": 66.03698208346032,
+      "noise_inputs": 300,
+      "rules": {
+        "share": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 1,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    },
+    {
+      "study": "null",
+      "task": "clf",
+      "group": "tree",
+      "mode": "independent",
+      "runs": 30,
+      "errors": 0,
+      "failures": 0,
+      "ungated": 0,
+      "no_consensus": 0,
+      "empty_splits": 21,
+      "median_seconds": 65.36685800005216,
+      "noise_inputs": 300,
+      "rules": {
+        "share": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "q": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam1": {
+          "selected": 1,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 1,
+          "runs_with_noise": 1
+        },
+        "fam2": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "fam3": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "added": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        },
+        "union": {
+          "selected": 0,
+          "signal": 0,
+          "by_role": {},
+          "both": 0,
+          "neutral": 0,
+          "noise": 0,
+          "runs_with_noise": 0
+        }
+      }
+    }
+  ],
+  "real": {
+    "changed_masks": 32,
+    "added": 194,
+    "missing": 0,
+    "dummy": 0,
+    "errors": 0,
+    "counts": {
+      "share-all": {
+        "within": 20,
+        "better": 0,
+        "worse": 19,
+        "incomplete": 0
+      },
+      "fam2-all": {
+        "within": 26,
+        "better": 0,
+        "worse": 13,
+        "incomplete": 0
+      },
+      "union-all": {
+        "within": 26,
+        "better": 0,
+        "worse": 13,
+        "incomplete": 0
+      },
+      "union-share": {
+        "within": 21,
+        "better": 17,
+        "worse": 1,
+        "incomplete": 0
+      }
+    },
+    "deltas": [
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.0941184275193041
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.10406165013428381
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.07887412777966567
+      },
+      {
+        "dataset": "elevators",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.0007236492784570651
+      },
+      {
+        "dataset": "elevators",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.0001845253586179041
+      },
+      {
+        "dataset": "elevators",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.0003565399588472869
+      },
+      {
+        "dataset": "jm1",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.004990124275539946
+      },
+      {
+        "dataset": "jm1",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.007004315523389315
+      },
+      {
+        "dataset": "jm1",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.0054106234922099245
+      },
+      {
+        "dataset": "kc1",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.028768516752495366
+      },
+      {
+        "dataset": "kc1",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.0058935723822239145
+      },
+      {
+        "dataset": "kc1",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.007695975586496262
+      },
+      {
+        "dataset": "letter",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "letter",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "letter",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.048333333333333305
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.050555555555555576
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.024999999999999873
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.11848897459872211
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.1353484883902135
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.021768349696119665
+      },
+      {
+        "dataset": "pol",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.00034009336923616446
+      },
+      {
+        "dataset": "pol",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.00033804972477232315
+      },
+      {
+        "dataset": "pol",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": 7.23214190882319e-05
+      },
+      {
+        "dataset": "spambase",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.019775853889943112
+      },
+      {
+        "dataset": "spambase",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.02236519607843135
+      },
+      {
+        "dataset": "spambase",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.01478165190807501
+      },
+      {
+        "dataset": "texture",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "texture",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.00020202020202020332
+      },
+      {
+        "dataset": "texture",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.0012121212121211828
+      },
+      {
+        "dataset": "us_crime",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.05632032563151338
+      },
+      {
+        "dataset": "us_crime",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.035394480970408426
+      },
+      {
+        "dataset": "us_crime",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.04163568471530221
+      },
+      {
+        "dataset": "wdbc",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.03380549065420565
+      },
+      {
+        "dataset": "wdbc",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.0322478582554517
+      },
+      {
+        "dataset": "wdbc",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": -0.015089563862928368
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "hist_gb",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "linear",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "random_forest",
+        "arm": "share",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.023318029618252245
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.0457668269509505
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.014154754609845535
+      },
+      {
+        "dataset": "elevators",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.000272833118910946
+      },
+      {
+        "dataset": "elevators",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.00017573409565974085
+      },
+      {
+        "dataset": "elevators",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0003372769770115432
+      },
+      {
+        "dataset": "jm1",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.0010654649199530002
+      },
+      {
+        "dataset": "jm1",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.004694172922093102
+      },
+      {
+        "dataset": "jm1",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.0016667787997911576
+      },
+      {
+        "dataset": "kc1",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.0029467861911119573
+      },
+      {
+        "dataset": "kc1",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.01669527624133771
+      },
+      {
+        "dataset": "kc1",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.016409180494627734
+      },
+      {
+        "dataset": "letter",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "letter",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "letter",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.008888888888888872
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0016666666666666312
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.003333333333333336
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.059061866916004346
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.11545017141966647
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.013689223936418879
+      },
+      {
+        "dataset": "pol",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 2.8948578182882063e-05
+      },
+      {
+        "dataset": "pol",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -4.128505812150962e-05
+      },
+      {
+        "dataset": "pol",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 6.638721287810512e-05
+      },
+      {
+        "dataset": "spambase",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.006019836249912165
+      },
+      {
+        "dataset": "spambase",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.013265894768899203
+      },
+      {
+        "dataset": "spambase",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.0022668640335464785
+      },
+      {
+        "dataset": "texture",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "texture",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "texture",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "us_crime",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.03174979535648551
+      },
+      {
+        "dataset": "us_crime",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.020001920435882597
+      },
+      {
+        "dataset": "us_crime",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.02308391794659233
+      },
+      {
+        "dataset": "wdbc",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wdbc",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": -0.015089563862928332
+      },
+      {
+        "dataset": "wdbc",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "hist_gb",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "linear",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "random_forest",
+        "arm": "fam2",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.023318029618252245
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.0457668269509505
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.014154754609845535
+      },
+      {
+        "dataset": "elevators",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.000272833118910946
+      },
+      {
+        "dataset": "elevators",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.00017573409565974085
+      },
+      {
+        "dataset": "elevators",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0003372769770115432
+      },
+      {
+        "dataset": "jm1",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.0010654649199530002
+      },
+      {
+        "dataset": "jm1",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.004694172922093102
+      },
+      {
+        "dataset": "jm1",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.0016667787997911576
+      },
+      {
+        "dataset": "kc1",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.0029467861911119573
+      },
+      {
+        "dataset": "kc1",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.01669527624133771
+      },
+      {
+        "dataset": "kc1",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.016409180494627734
+      },
+      {
+        "dataset": "letter",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "letter",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "letter",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.008888888888888872
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0016666666666666312
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.003333333333333336
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.059061866916004346
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.11545017141966647
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.013689223936418879
+      },
+      {
+        "dataset": "pol",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": 2.8948578182882063e-05
+      },
+      {
+        "dataset": "pol",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -4.128505812150962e-05
+      },
+      {
+        "dataset": "pol",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": 6.638721287810512e-05
+      },
+      {
+        "dataset": "spambase",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.006019836249912165
+      },
+      {
+        "dataset": "spambase",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.013265894768899203
+      },
+      {
+        "dataset": "spambase",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.0022668640335464785
+      },
+      {
+        "dataset": "texture",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "texture",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "texture",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "us_crime",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.03174979535648551
+      },
+      {
+        "dataset": "us_crime",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.020001920435882597
+      },
+      {
+        "dataset": "us_crime",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.02308391794659233
+      },
+      {
+        "dataset": "wdbc",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wdbc",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": -0.015089563862928332
+      },
+      {
+        "dataset": "wdbc",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "linear",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "all",
+        "delta": 0.0
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.07080039790105186
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.05829482318333331
+      },
+      {
+        "dataset": "analcatdata_authorship",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.06471937316982013
+      },
+      {
+        "dataset": "elevators",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.000996482397368011
+      },
+      {
+        "dataset": "elevators",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 8.791262958163237e-06
+      },
+      {
+        "dataset": "elevators",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": -1.926298183574371e-05
+      },
+      {
+        "dataset": "jm1",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.003924659355586946
+      },
+      {
+        "dataset": "jm1",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.002310142601296213
+      },
+      {
+        "dataset": "jm1",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0037438446924187665
+      },
+      {
+        "dataset": "kc1",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.02582173056138341
+      },
+      {
+        "dataset": "kc1",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": -0.010801703859113795
+      },
+      {
+        "dataset": "kc1",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": -0.00871320490813147
+      },
+      {
+        "dataset": "letter",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0
+      },
+      {
+        "dataset": "letter",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0
+      },
+      {
+        "dataset": "letter",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.03944444444444443
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.052222222222222205
+      },
+      {
+        "dataset": "mfeat-zernike",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.02833333333333321
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.05942710768271777
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.019898316970547003
+      },
+      {
+        "dataset": "ozone-level-8hr",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.008079125759700786
+      },
+      {
+        "dataset": "pol",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": -0.00031114479105328236
+      },
+      {
+        "dataset": "pol",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0002967646666508135
+      },
+      {
+        "dataset": "pol",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": -5.934206210126784e-06
+      },
+      {
+        "dataset": "spambase",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.013756017640030946
+      },
+      {
+        "dataset": "spambase",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.009099301309532145
+      },
+      {
+        "dataset": "spambase",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.012514787874528532
+      },
+      {
+        "dataset": "texture",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0
+      },
+      {
+        "dataset": "texture",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": -0.00020202020202020332
+      },
+      {
+        "dataset": "texture",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0012121212121211828
+      },
+      {
+        "dataset": "us_crime",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.02457053027502787
+      },
+      {
+        "dataset": "us_crime",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.015392560534525831
+      },
+      {
+        "dataset": "us_crime",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.01855176676870988
+      },
+      {
+        "dataset": "wdbc",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.03380549065420565
+      },
+      {
+        "dataset": "wdbc",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.017158294392523366
+      },
+      {
+        "dataset": "wdbc",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.015089563862928368
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "hist_gb",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "linear",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0
+      },
+      {
+        "dataset": "wine_quality",
+        "model": "random_forest",
+        "arm": "union",
+        "reference": "share",
+        "delta": 0.0
+      }
+    ]
+  },
+  "timing": {
+    "summary_sha256": "b20988210582a6753ead7fdd12cf20fa4385478be941c99a8a2be54b2c607f0a",
+    "calls_per_batch": 1000,
+    "batches": 5,
+    "timings": [
+      {
+        "seed": 200,
+        "flags": 2,
+        "seconds": 6.311292061582208e-06,
+        "fraction": 2.644840862092389e-07
+      },
+      {
+        "seed": 201,
+        "flags": 3,
+        "seconds": 8.249499951489269e-06,
+        "fraction": 3.488263232927723e-07
+      },
+      {
+        "seed": 202,
+        "flags": 3,
+        "seconds": 8.291166042909025e-06,
+        "fraction": 3.388734380165722e-07
+      },
+      {
+        "seed": 203,
+        "flags": 2,
+        "seconds": 6.33262493647635e-06,
+        "fraction": 2.6061518431569295e-07
+      },
+      {
+        "seed": 204,
+        "flags": 2,
+        "seconds": 6.338415900245309e-06,
+        "fraction": 2.617336316953315e-07
+      },
+      {
+        "seed": 205,
+        "flags": 2,
+        "seconds": 6.451832945458591e-06,
+        "fraction": 2.709217170366562e-07
+      },
+      {
+        "seed": 206,
+        "flags": 2,
+        "seconds": 6.456917035393417e-06,
+        "fraction": 2.685948389976219e-07
+      },
+      {
+        "seed": 207,
+        "flags": 2,
+        "seconds": 6.62241701502353e-06,
+        "fraction": 2.756011610583528e-07
+      },
+      {
+        "seed": 208,
+        "flags": 1,
+        "seconds": 4.578417050652206e-06,
+        "fraction": 1.8900440017606904e-07
+      },
+      {
+        "seed": 209,
+        "flags": 2,
+        "seconds": 6.492583081126213e-06,
+        "fraction": 2.66456333952533e-07
+      },
+      {
+        "seed": 210,
+        "flags": 2,
+        "seconds": 6.664540967904031e-06,
+        "fraction": 2.772070150146844e-07
+      },
+      {
+        "seed": 211,
+        "flags": 2,
+        "seconds": 6.514041917398572e-06,
+        "fraction": 2.6583721218388863e-07
+      },
+      {
+        "seed": 212,
+        "flags": 2,
+        "seconds": 6.500749965198338e-06,
+        "fraction": 2.7318930477006173e-07
+      },
+      {
+        "seed": 213,
+        "flags": 2,
+        "seconds": 6.530999904498458e-06,
+        "fraction": 2.6895486564327796e-07
+      },
+      {
+        "seed": 214,
+        "flags": 1,
+        "seconds": 4.6744579449296e-06,
+        "fraction": 1.9567548965372103e-07
+      },
+      {
+        "seed": 215,
+        "flags": 2,
+        "seconds": 6.498125032521784e-06,
+        "fraction": 2.7291907941524364e-07
+      },
+      {
+        "seed": 216,
+        "flags": 2,
+        "seconds": 6.628125091083348e-06,
+        "fraction": 2.7508800151120647e-07
+      },
+      {
+        "seed": 217,
+        "flags": 2,
+        "seconds": 6.5279159462079405e-06,
+        "fraction": 2.717624451843106e-07
+      },
+      {
+        "seed": 218,
+        "flags": 2,
+        "seconds": 6.673165946267545e-06,
+        "fraction": 2.75211609055055e-07
+      },
+      {
+        "seed": 219,
+        "flags": 2,
+        "seconds": 6.375332945026457e-06,
+        "fraction": 2.645646534055359e-07
+      },
+      {
+        "seed": 220,
+        "flags": 2,
+        "seconds": 6.484374986030162e-06,
+        "fraction": 2.6835284957191416e-07
+      },
+      {
+        "seed": 221,
+        "flags": 2,
+        "seconds": 6.319083040580154e-06,
+        "fraction": 2.629654520096217e-07
+      },
+      {
+        "seed": 222,
+        "flags": 2,
+        "seconds": 6.443875026889145e-06,
+        "fraction": 2.6597060064124026e-07
+      },
+      {
+        "seed": 223,
+        "flags": 2,
+        "seconds": 6.526582990773022e-06,
+        "fraction": 2.6269436089385854e-07
+      },
+      {
+        "seed": 224,
+        "flags": 2,
+        "seconds": 6.363749969750643e-06,
+        "fraction": 2.621927127259558e-07
+      },
+      {
+        "seed": 225,
+        "flags": 3,
+        "seconds": 8.584916009567678e-06,
+        "fraction": 3.520645355473851e-07
+      },
+      {
+        "seed": 226,
+        "flags": 2,
+        "seconds": 6.541959010064602e-06,
+        "fraction": 2.648148361466367e-07
+      },
+      {
+        "seed": 227,
+        "flags": 2,
+        "seconds": 6.359250051900745e-06,
+        "fraction": 2.5453620318034236e-07
+      },
+      {
+        "seed": 228,
+        "flags": 3,
+        "seconds": 8.46229202579707e-06,
+        "fraction": 3.4808902691046947e-07
+      },
+      {
+        "seed": 229,
+        "flags": 3,
+        "seconds": 8.778042043559253e-06,
+        "fraction": 3.664893230299232e-07
+      }
+    ],
+    "median_seconds": 6.4994374988600614e-06,
+    "median_fraction": 2.68473844284768e-07
+  }
+}

@@ -1,3 +1,5 @@
+"""Checks for the four matched feature sets on outer holdouts."""
+
 import json
 
 import numpy as np

@@ -1,13 +1,16 @@
 """Check the staged results and summarize the paired experiments in FAMILIES.md."""
 
+import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean, median
+from timeit import repeat
 
 import family_study as study
 from benchmarks.realdata import families, nested, run
+from featranker import summary
 
 KEYS = ("study", "task", "group", "mode", "seed")
 PRIMARY = ("signal", "clf", "fast", "joint")
@@ -142,6 +145,31 @@ def summarize(replay, synthetic, real):
                 real=real_summary(real))
 
 
+def measure(rows):
+    primary = [r for r in rows if key(r)[:-1] == PRIMARY]
+    if sorted(r["seed"] for r in primary) != list(study.SEEDS):
+        raise ValueError("Expected all 30 primary runs once")
+    timings = []
+    calls = 1000
+    for row in primary:
+        evidence = row["evidence"]
+        # The compact snapshot omits n_splits. shadow_test uses the same denominator.
+        report = dict(evidence, n_splits=evidence["shadow_test"]["n_trials"])
+        wanted = set(row["selected"]["fam2"]) - set(row["selected"]["share"])
+        flags = summary._family_disagreement(report)
+        actual = set(flags[0]["evidence"]["groups"]) if flags else set()
+        if actual != wanted:
+            raise ValueError(f"Flag mismatch for seed {row['seed']}")
+        times = repeat(lambda: summary._family_disagreement(report), number=calls, repeat=5)
+        seconds = median(times) / calls
+        timings.append(dict(seed=row["seed"], flags=len(actual), seconds=seconds,
+                            fraction=seconds / row["seconds"]))
+    return dict(summary_sha256=hashlib.sha256(Path(summary.__file__).read_bytes()).hexdigest(),
+                calls_per_batch=calls, batches=5, timings=timings,
+                median_seconds=median(t["seconds"] for t in timings),
+                median_fraction=median(t["fraction"] for t in timings))
+
+
 def collect(root, output):
     raw = {name: json.loads((root / f"{name}.json").read_text())
            for name in ("replay", "synthetic", "real")}
@@ -154,6 +182,8 @@ def collect(root, output):
     if len(pilot) != 12 or pilot != raw["real"]["runs"][:12]:
         raise ValueError("Pilot evidence changed")
     result = summarize(*(data["runs"] for data in raw.values()))
+    if result["primary_passes"]:
+        result["timing"] = measure(raw["synthetic"]["runs"])
     output.mkdir(parents=True, exist_ok=False)
     for name, data in raw.items():
         # One line per run keeps the reviewable evidence small.
@@ -176,3 +206,5 @@ if __name__ == "__main__":
         sys.exit(f"[x] {error}")
     print(f"[+] Saved evidence to {args.output}")
     print(f"[*] Synthetic primary checks passed = {results['primary_passes']}")
+    if "timing" in results:
+        print(f"[*] Median extra cost was {results['timing']['median_fraction']:.7%} of ranking time")

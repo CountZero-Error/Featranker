@@ -2,6 +2,7 @@
 Deterministic findings for a FeatRanker report (the reading guide as code).
 """
 
+import math
 from typing import Any, Dict, List
 
 # A consensus resting on fewer families than this is flagged.
@@ -118,11 +119,15 @@ def _within_noise(report: Dict[str, Any]) -> List[Dict[str, Any]]:
     )]
 
 
+def _share(value: Any) -> bool:
+    return type(value) in (int, float) and 0 <= value <= 1
+
+
 def _below_shadow(report: Dict[str, Any]) -> List[Dict[str, Any]]:
     below = {
         row["feature_group"]: row["above_shadow_share"]
         for row in report["consensus"]
-        if "above_shadow_share" in row and row["above_shadow_share"] < MIN_SHADOW_SHARE
+        if _share(row.get("above_shadow_share")) and row["above_shadow_share"] < MIN_SHADOW_SHARE
     }
     if not below:
         return []
@@ -342,6 +347,49 @@ def _resampled_below_shadow(report: Dict[str, Any]) -> List[Dict[str, Any]]:
     return _below_shadow({"consensus": report["stability"]})
 
 
+def _family_disagreement(report: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Read support from stability. An incomplete vote can depress the overall share."""
+    n = report.get("n_splits")
+    splits = report["splits"]
+    test = report.get("shadow_test")
+    if (type(n) is not int or n < 2 or len(splits) != n or report["failures"]
+            or report.get("shadows") is False or (test is not None and test.get("n_trials") != n)):
+        return []
+    for index, entry in enumerate(splits):
+        child = entry["report"]
+        baseline = child.get("baseline_score")
+        if (type(entry.get("split")) is not int or entry["split"] != index or type(baseline) not in (int, float)
+                or not math.isfinite(baseline) or not child["consensus"]):
+            return []
+
+    groups = {}
+    details = []
+    for row in report["stability"]:
+        overall = row.get("above_shadow_share")
+        shares = row.get("family_above_shadow_share")
+        count = row.get("shadow_families")
+        if (not _share(overall) or overall >= MIN_SHADOW_SHARE or row.get("n_splits_ranked") != n
+                or type(count) is not int or count < 2 or not isinstance(shares, dict)
+                or not all(isinstance(f, str) and _share(s) for f, s in shares.items())):
+            continue
+        support = {f: s for f, s in sorted(shares.items()) if s > MIN_SHADOW_SHARE}
+        if len(support) != count:
+            continue
+        name = row["feature_group"]
+        groups[name] = {"above_shadow_share": overall, "family_above_shadow_share": support}
+        votes = ", ".join(f"{f} {s:g}" for f, s in support.items())
+        details.append(f"{name} (overall {overall:g}, {votes})")
+    if not groups:
+        return []
+    return [_finding(
+        "family_disagreement", "info",
+        "At least two families exceed 0.5 above-shadow support while the overall share is below 0.5 for "
+        + ", ".join(details) + ". This pattern cannot establish an interaction or statistical significance. "
+        "Check the effect of including these groups on independent data.",
+        {"groups": groups},
+    )]
+
+
 def _insufficient_splits(report: Dict[str, Any]) -> List[Dict[str, Any]]:
     test = report.get("shadow_test")
     if test is None or test["min_p_value"] <= SPLIT_Q_LEVEL:
@@ -359,7 +407,7 @@ def _insufficient_splits(report: Dict[str, Any]) -> List[Dict[str, Any]]:
 RESAMPLED_RULES = (
     _split_failures, _resampled_failures, _resampled_gate_off,
     _resampled_empty_consensus, _resampled_below_shadow, _insufficient_splits,
-    _constant_within_groups,
+    _constant_within_groups, _family_disagreement,
 )
 
 

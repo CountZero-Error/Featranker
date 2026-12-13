@@ -11,6 +11,26 @@ FeatRanker 1.5 labels the [shadow hits test](guide/noise-and-evidence.md#shadow-
 >
 > 2026-10-21: the `share` rows here (`min_shadow_share`) were computed when the resampled stability `above_shadow_share` averaged only over the splits that had a consensus. FeatRanker 1.8 divides by `n_splits` instead (see [the report reference](report.md)), which removes the one-lucky-split mechanism described under Observations; the `q` and family rows are unaffected. The effect on the regression null rate was measured on 2026-11-20 (see the note above).
 
+## Family disagreement study on 2026-12-14
+
+**The two-family rule kept both interaction columns in 28 of 30 fresh runs.** The overall share rule kept both in 0. This was the [preregistered test](../benchmarks/FAMILIES.md) with binary classification, a product interaction, `fast` and joint shadows. The two-family rule recovered each column individually in 29 runs. It selected 0 of 300 pure-noise groups in the matched null control. No run selected any. This clears the thresholds of at least 27 paired recoveries and at most 5% null selections in this setting.
+
+The [replay](../benchmarks/results/families-20261214/replay.json) on FeatRanker 2.1.0 reproduced all 5 selection rules in all 240 archived runs. We then used seeds 200 through 229 for [1,440 new rankings](../benchmarks/results/families-20261214/synthetic.json). Each cell below gives the number of classification runs out of 30 that kept both target columns, shown as **overall share / two families**. In regression both rules kept the pair in every run of these designs.
+
+| Design | Fast joint | Fast independent | Tree joint | Tree independent |
+|---|---:|---:|---:|---:|
+| Product | 0 / 28 | 0 / 29 | 25 / 29 | 27 / 29 |
+| Double noise | 0 / 26 | 0 / 23 | 22 / 24 | 17 / 23 |
+| XOR | 0 / 28 | 0 / 29 | 24 / 28 | 22 / 28 |
+| Correlated proxy | 0 / 27 | 1 / 25 | 26 / 25 | 24 / 22 |
+| Additive | 30 / 30 | 30 / 30 | 30 / 30 | 30 / 30 |
+
+The two-family rule sometimes lost ground with a correlated proxy. On the primary design, adding its groups to the overall selection restored 58 individual interaction columns across the runs. The additions also included 3 other signal columns and 2 neutral copies. In the additive control the extra groups included a noise column. Disagreement alone cannot identify an interaction.
+
+Under independent shadows, fast classification selected 3 of 300 pure-noise groups in 2 runs with the two-family rule. The other 7 null configurations selected none. All 17 runs with no consensus counted as empty selections. Reading the extra finding from saved evidence took a median of 6.5 microseconds per report. The median ratio to ranking time was 0.0000268%, below the 10% limit. The check needs no model fits or predictions.
+
+See the [cell counts, noise selections and timings](../benchmarks/results/families-20261214/summary.json), [reproduction steps](../benchmarks/results/families-20261214/README.md) and [real-data comparison](realdata.md). The [report finding](report.md) suggests groups to check on independent data. It leaves the chosen subset unchanged.
+
 ## Short version
 
 - **Hits test (decision Q): allowed.** On this study's null data (independent features and target), no group in any of the 8 configurations had `shadow_p_value <= 0.05` (0 of 160 to 200 groups per configuration; upper 95% bounds 1.8% to 2.3%). The preregistered rule allows the claim "on this study's null data, the binomial reference values were conservative for built-in `fast` and `tree` models", but read it with the caveats below: with 10 splits the test's real level is 0.0107 (it needs at least 9 hits in 10 splits), so "conservative" is partly built in, and in regression most null runs had too few voting splits for the rule to fire at all (post-hoc observation, see Observations). Classification is the informative null. `calibrated` stays `false`: custom estimators, other data, and dependent rows were not tested.

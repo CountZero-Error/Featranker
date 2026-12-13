@@ -13,6 +13,32 @@ Does FeatRanker's selection keep held-out performance close to using all feature
 - **Letter is the reverse.** `fr_share` kept every feature (share 1.00, delta 0), while `fr_half` and `rf_median`, which cut to half, lost about 0.10 with the linear model (-0.1052 and -0.1000).
 - **Selection bought fewer features, not accuracy.** Only one of 117 pairs was better than all features by more than 0.01 (`rf_median`, kc1, `HistGradientBoosting`).
 
+## Testing groups backed by two families on 2026-12-14
+
+**Adding groups helped some models and hurt another.** Compared with the overall share rule, the union improved 17 of 39 dataset and model averages by more than 0.01. Another 21 stayed within ±0.01 and 1 fell below the band. On `kc1`, keeping extra columns helped boosting and hurt the linear model. Validate the proposed subset with the model you intend to use.
+
+The [protocol](../benchmarks/FAMILIES.md) used FeatRanker 2.1.0 and a single `fast` ranking on each training split. We scored all columns, groups with overall share ≥0.5, groups with support above 0.5 from at least 2 families, and the union of both selections. All 36 pilot comparisons passed before expansion. The [saved results](../benchmarks/results/families-20261214/real.json) retain the pilot first. Across 13 datasets and 3 seeds we obtained 468 scores in 117 matched comparisons. All 234 full and overall-share scores matched the audit within 1e-9. All selected widths matched the corresponding audit widths.
+
+The union added 194 columns across 32 of 39 splits. It coincided with the family rule on all 39 splits. Relative to using all features, the overall rule stayed within ±0.01 for 20 dataset and model pairs and scored lower for 19. The union stayed within the band for 26 pairs and scored lower for 13. None beat the full model by more than 0.01. These datasets and splits were already known when we designed the study.
+
+The first two columns give mean feature counts. The last three give mean paired score changes over 3 seeds, computed as union minus overall share. Classification uses balanced accuracy and regression uses R². Values are rounded after comparing the scores.
+
+| Dataset | Overall | Union | Linear | Random forest | Histogram boosting |
+|---|---:|---:|---:|---:|---:|
+| analcatdata_authorship | 6.0 | 12.7 | +0.0583 | +0.0647 | +0.0708 |
+| elevators | 14.3 | 15.0 | 0.0000 | 0.0000 | +0.0010 |
+| jm1 | 6.3 | 12.0 | +0.0023 | +0.0037 | +0.0039 |
+| kc1 | 2.3 | 10.7 | -0.0108 | -0.0087 | +0.0258 |
+| letter | 16.0 | 16.0 | 0.0000 | 0.0000 | 0.0000 |
+| mfeat-zernike | 12.7 | 22.7 | +0.0522 | +0.0283 | +0.0394 |
+| ozone-level-8hr | 1.0 | 5.7 | +0.0199 | +0.0081 | +0.0594 |
+| pol | 16.7 | 20.3 | +0.0003 | 0.0000 | -0.0003 |
+| spambase | 13.0 | 24.7 | +0.0091 | +0.0125 | +0.0138 |
+| texture | 37.0 | 40.0 | -0.0002 | +0.0012 | 0.0000 |
+| us_crime | 6.0 | 10.3 | +0.0154 | +0.0186 | +0.0246 |
+| wdbc | 3.0 | 9.0 | +0.0172 | +0.0151 | +0.0338 |
+| wine_quality | 11.0 | 11.0 | 0.0000 | 0.0000 | 0.0000 |
+
 ## Nested subset validation on 2026-12-12
 
 **The recipe kept 50.01% of columns on average.** Of 39 dataset and model pairs, 32 had a mean test score within 0.01 of the full model. The remaining pairs scored lower in 6 cases and higher in 1. The largest mean loss was -0.0234 on `ozone-level-8hr` with `linear`. On individual splits, 21 of 117 scores fell more than 0.01 below the full model.

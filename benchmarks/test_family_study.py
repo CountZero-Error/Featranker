@@ -108,3 +108,26 @@ def test_replay_compares_membership_without_using_rank_order():
     assert results.replay_differences([original]) == []
     original["selected"]["fam2"].pop()
     assert results.replay_differences([original])[0]["rules"] == ["fam2"]
+
+
+def test_saved_evidence_reproduces_decisions_and_summary_flags():
+    root = study.ARCHIVE.parent / "families-20261214"
+    replay, synthetic, real = [
+        json.loads((root / f"{stage}.json").read_text())["runs"]
+        for stage in ("replay", "synthetic", "real")
+    ]
+    saved = json.loads((root / "summary.json").read_text())
+    timing = saved.pop("timing")
+    assert results.summarize(replay, synthetic, real) == saved
+    assert saved["primary_passes"] and not saved["replay_differences"]
+    assert saved["real"]["missing"] == saved["real"]["errors"] == 0
+    assert saved["real"]["counts"]["union-share"] == dict(better=17, worse=1, within=21, incomplete=0)
+    assert len(timing["timings"]) == 30 and 0 < timing["median_fraction"] <= .1
+    for row in synthetic:
+        if "evidence" not in row:
+            continue
+        report = dict(row["evidence"], n_splits=10, scoring="roc_auc")
+        assert study.cal.apply_rules(report["stability"]) == row["selected"]
+        finding = results.summary.summarize(report)[-1]
+        assert finding["code"] == "family_disagreement"
+        assert set(finding["evidence"]["groups"]) == set(row["selected"]["fam2"]) - set(row["selected"]["share"])

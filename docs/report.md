@@ -118,6 +118,14 @@ Within each split, `rank_std` still measures disagreement between model families
 
 Every `summarize()` finding has `basis` and `scoring` (the report's scorer name). Rankings, family support, ablation curves and the findings built on them are `"descriptive"`: they describe these models on these rows. Findings that rest on the shadow p- and q-values are `"experimental"`: those values are uncalibrated and not a significance test (today only `insufficient_splits`). Each entry of `models` records `"class"`, the fitted estimator's class name (for example `"Ridge"`), which `ablate()` checks against the ranker's model of that name. New reports also record `qualified_class` (module and qualified class name), so equally named classes from different modules are distinguished. Reports without this key retain the class-name check.
 
+### When families disagree
+
+`Report.summary()` and `summarize(report)` can list a group in both `below_shadow` and `family_disagreement`. The overall `above_shadow_share` must be strictly below 0.5, and at least 2 individual entries in `family_above_shadow_share` must be strictly above 0.5. A share equal to 0.5 passes the overall selection rule and contributes no family vote.
+
+For example, shares of 0.75, 1, 0 and 0 with the same families voting on every split give an overall share of 0.4375. The new finding's `evidence["groups"]` maps each flagged name to the overall share and the names and shares of just the supporting families. It requires complete resampled evidence, an active baseline gate, no reported failures and a matching `shadow_families` count. A missing finding can also mean missing evidence.
+
+This information cannot identify an interaction or establish significance. Compare the proposed subset with and without the groups on independent rows. Rankings, selections and the anonymous `share_summary()` export stay unchanged. See the [synthetic checks](calibration.md) and [held-out results](realdata.md).
+
 ## Structure
 
 Every report has a top-level `schema_version`, `2` for all 2.x reports. The code that makes the report stamps it, so it does not depend on `provenance`; `ablate()` warns when it is not 2, and ablates a 1.x report of built-in models with categorical columns using the dense one-hot preprocessing 1.x used.

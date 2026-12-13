@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Resampled `Report.summary()` and `summarize()` can now flag `family_disagreement`. A group may have support above 0.5 from at least two families even when its overall share falls below 0.5. This descriptive finding leaves selections, ranking, anonymous summaries and report schema 2 unchanged.
+- The [family study](benchmarks/FAMILIES.md) compares the shadow rules on fresh synthetic data and measures the effect of adding flagged groups on 13 real datasets.
+
+When loading saved reports, use the final filename. The 2.1.0 CLI naming rule still applies, so `--output report.txt` writes `report.txt.json`.
+
 ## 2.1.0 - 2026-12-12
 
 - `featranker --preview` shows the candidate models, row counts, fits, scoring passes and matrix sizes before training. Add `--timings FIT_SECONDS PASS_SECONDS` for a serial runtime estimate based on your own measurements.
