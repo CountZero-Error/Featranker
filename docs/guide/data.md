@@ -8,6 +8,8 @@ This page covers missing values, categorical features, sample weights, and how F
 
 ## Missing values
 
+Provide a target for every training and evaluation row. FeatRanker rejects missing labels before encoding, subsampling or splitting. Regression targets must also be finite. The `missing` policy applies only to features. Numeric infinity is invalid even in a categorical column. Evaluation matrices must match the training width and column order.
+
 By default NaN in the features raises `ValueError`. With `missing="impute"` FeatRanker accepts NaN (infinite values are still rejected) and imputes inside each model, so no evaluation row shapes an imputation.
 
 - Every built-in model becomes a pipeline that starts with `SimpleImputer(strategy="median")`, followed by the usual scaler for linear models. The imputer is fit on the rows the model is fit on and nothing else. Under `rank_resampled()` and `ConsensusSelector` each training split learns its own medians.

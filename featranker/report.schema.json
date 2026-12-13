@@ -12,9 +12,19 @@
     "provenance": {
       "type": "object",
       "required": ["featranker"],
-      "properties": {"featranker": {"type": ["string", "null"]}}
+      "properties": {
+        "featranker": {"type": ["string", "null"]},
+        "optional_packages": {"type": "array", "items": {"type": "string"}}
+      }
     },
-    "run": {"type": "object"},
+    "run": {
+      "type": "object",
+      "properties": {
+        "scorer_origin": {"enum": ["sklearn", "callable"]},
+        "registry_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "eval_rows_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
     "failures": {"type": "array"}
   },
   "allOf": [
@@ -52,7 +62,15 @@
           "ablation": {
             "type": "object",
             "required": ["curve"],
-            "properties": {"curve": {"type": "array"}}
+            "properties": {
+              "curve": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {"baseline_score": {"type": ["number", "null"]}}
+                }
+              }
+            }
           }
         }
       }

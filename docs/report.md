@@ -63,7 +63,7 @@ Each model family casts one vote. Voting models are grouped by `family` (for exa
     "run": {
         "task": "reg",
         "group": "all",
-        "fingerprint_scheme": 2,
+        "fingerprint_scheme": 3,
         "data_sha256": "9f2c...",
         "cv": 5,                      # or the splitter's repr
         "splits_sha256": "41ab...",
@@ -126,7 +126,7 @@ A JSON Schema for these keys ships as `featranker/report.schema.json`; see [Repo
 
 `evaluation_mode` is always `"held_out"`. It names the workflow (scoring on data passed to `rank_features()`); FeatRanker cannot check that this data is really separate from the training data.
 
-Every report has a `run` block (after `provenance`): `task`, `group`, `fingerprint_scheme` (`2`; integer and boolean columns are hashed exactly, and `ablate()` treats a report without the key as scheme 1), `data_sha256`, and, for `rank_features()`, `train_data_sha256` (`null` for a ranker pickled before 1.12); for `rank_resampled()`, `cv` and `splits_sha256` instead, with each split's report carrying its own `run`. When `feature_groups="auto"` chose the groups (`ConsensusSelector`, `--feature-groups auto`), `run["auto_groups"]` is `{"threshold": ..., "method": "spearman-complete-linkage"}`; otherwise the key is absent. See [Comparing runs](guide/selection.md#comparing-runs).
+Every report has a `run` block (after `provenance`): `task`, `group`, `fingerprint_scheme` (new fits use `3` to preserve integer features before float conversion, and `ablate()` still reads schemes 2 and 1, defaulting to 1 when absent), `data_sha256`, and, for `rank_features()`, `train_data_sha256` (`null` for a ranker pickled before 1.12); for `rank_resampled()`, `cv` and `splits_sha256` instead, with each split's report carrying its own `run`. When `feature_groups="auto"` chose the groups (`ConsensusSelector`, `--feature-groups auto`), `run["auto_groups"]` is `{"threshold": ..., "method": "spearman-complete-linkage"}`; otherwise the key is absent. See [Comparing runs](guide/selection.md#comparing-runs).
 
 With `shadows=True`, the report also has top-level `shadows: true`, `shadow_seed`, and `shadow_mode` (`"joint"` or `"independent"`; resampled reports add the `shadow_test` block, and their stability rows gain `shadow_hits`, `shadow_p_value`, `shadow_q_value`, `family_above_shadow_share`, and `shadow_families`); each model gains `shadow_importance` and `shadow_max`; each importance entry gains `above_shadow`; and each consensus row gains `above_shadow_share` and `family_above_shadow`. Without shadows, none of these keys appear.
 
@@ -154,9 +154,9 @@ A report returned by [`FeatureRanker.ablate()`](guide/selection.md#ablation-curv
 "ablation": {
     "scoring": "r2",                  # scorer used for the curve
     "models": ["ridge", "random_forest"],   # the voting models that were refit
-    "baseline_score": -0.01,          # the refits' dummy score; null only if no refit scored
+    "baseline_score": -0.01,          # first available refit dummy score, or null
     "n_groups": 10,                   # consensus groups; the largest possible k
-    "fingerprint_scheme": 2,          # scheme of data_sha256 and weights_sha256
+    "fingerprint_scheme": 3,          # scheme of data_sha256 and weights_sha256
     "data_sha256": "9f2c...",         # fingerprint of X_eval and y_eval
     "weights_sha256": None,           # of eval_sample_weight; null without
     "n_eval_rows": 133,
@@ -177,7 +177,7 @@ A report returned by [`FeatureRanker.ablate()`](guide/selection.md#ablation-curv
 }
 ```
 
-Scores are the models' scores on the data passed as `X_eval`, higher is better. `fingerprint_scheme` is the scheme of `data_sha256` and `weights_sha256` (always the current one, whatever scheme the report was ranked with). `baseline_score` is the dummy's score from the refits themselves, on every row of `X_eval` with the scorer named in `scoring`, so it can differ from the report's own `baseline_score`; it is `null` only if no refit scored. `paired_median_score` compares the same models at every `k`; `median_score` does not when `n_models_scored` varies. Ablation `failures` entries have `model`, `stage` (`"fit"` or `"ranking"`), `message`, and `k`, and no `error_type`; they are separate from the report's own `failures`. All numbers are finite or `null`.
+Scores are the models' scores on the data passed as `X_eval`, higher is better. `fingerprint_scheme` is the scheme of `data_sha256` and `weights_sha256` (always the current one, whatever scheme the report was ranked with). `baseline_score` is the dummy's score from the refits themselves, on every row of `X_eval` with the scorer named in `scoring`, so it can differ from the report's own `baseline_score`. The block stores the first successful dummy score or `null` if none succeeded. If scores differ across subsets, each row has a `baseline_score` that takes precedence, even when `null`. Dummy errors appear in `failures`. `paired_median_score` compares the same models at every `k`; `median_score` does not when `n_models_scored` varies. Ablation `failures` entries have `model`, `stage` (`"fit"` or `"ranking"`), `message`, and `k`, and no `error_type`; they are separate from the report's own `failures`. All numbers are finite or `null`.
 
 <a id="several-scorers"></a>
 
@@ -239,7 +239,7 @@ With `evidence=True`, each model also has `train_score` and `overfit_gap` (`null
     "run": {
         "task": "reg",
         "group": "tree",
-        "fingerprint_scheme": 2,
+        "fingerprint_scheme": 3,
         "data_sha256": "9f2c...",         # evaluation data
         "train_data_sha256": "c07e...",   # data passed to fit()
     },
@@ -298,6 +298,11 @@ With `evidence=True`, each model also has `train_score` and `overfit_gap` (`null
 
 ## Provenance and reproducibility
 
+Review reports before sharing. FeatRanker excludes recognized credential names such as `api_key`, `password`, `access_token`, `secret` and `credentials` from parameter capture, hashes and comparison, including nested estimator parameters and dictionary keys. A credential parameter also hides its descendants, such as `credentials__value`. Exceptions, column names, custom fields and older files can still expose sensitive values. Keep credentials outside estimator parameters.
+
+- `provenance.optional_packages` lists installed optional packages as `name==version` strings. Presence does not imply use.
+- `run.scorer_origin` identifies a primary scorer named through `sklearn` or supplied as a `callable`. Equal function names cannot establish identical implementations. `run.registry_sha256` identifies the loaded built-in model configuration and is `null` for custom models.
+- With evaluation sampling, `run.eval_rows_sha256` identifies the ordered positions actually scored. It is `null` when the sample covers all rows. For resampling, look inside each split. Check the full data fingerprint alongside this field. All these additions are optional for older reports.
 - `provenance` records the installed `featranker` version (`None` if the package is not installed), plus the Python, NumPy, and scikit-learn versions.
 - `run` records the preset and fingerprints of the data and splits, so two reports can be checked for the same inputs; see [Comparing runs](guide/selection.md#comparing-runs).
 - Each model's `params` is its fitted estimator's `get_params(deep=True)`, limited to strings, integers, booleans, `None`, and finite floats. Nested estimator objects are left out, while pipeline entries such as `ridge__alpha` remain. NumPy number and bool scalars, subclasses and enums are recorded as the plain Python type (`ablate()` compares both type and value, so `1` and `1.0` differ); other values (lists, arrays, callables, such as the column selectors of a `ColumnTransformer`) are left to `param_hashes`.

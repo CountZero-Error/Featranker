@@ -202,7 +202,7 @@ Keeps the columns of the selected groups, in their original order. If no group w
 
 ## Report
 
-A `Report` is a `dict` subclass: indexing, `json.dumps`, pickling and dict equality work as for any dict. The keys are described in [Report](report.md). Its three helpers import pandas or matplotlib only when called.
+A `Report` is a `dict` subclass: indexing, `json.dumps`, pickling and dict equality work as for any dict. The keys are described in [Report](report.md). Only the table and plot helpers need pandas or matplotlib.
 
 ### `Report.summary`
 
@@ -211,6 +211,24 @@ summary()
 ```
 
 Returns the [`summarize()`](#summarize) findings for this report, for single-split and resampled reports. It takes no parameters.
+
+### `Report.compare`
+
+```text
+compare(other)
+```
+
+Pass a second raw `Report` or a decoded JSON dictionary. Returns a dictionary with `status`, `issues`, `before`, `after` and `groups`. Each group records its change (`same`, `added`, `removed` or `regrouped`), both median ranks and the delta. The overviews list voters, families, scorer and failure counts. Diagnostics identify affected splits or sides where applicable.
+
+`comparable` means recorded comparison conditions match. A confirmed conflict gives `incompatible`. Insufficient information, callable scorers, disabled gates, missing splits or environment differences give `unverified`. Confirmed conflicts take precedence. Both latter states set every `delta` to `None`. Only primary rankings are compared. Ablation scores are outside this comparison. See [Comparing runs](guide/selection.md#comparing-runs).
+
+### `Report.share_summary`
+
+```text
+share_summary()
+```
+
+Returns a separate strict-JSON summary. Group, feature, model and family aliases use the prefixes `G`, `X`, `M` and `F`. Only summary identifiers, evaluation mode, aliased membership, median ranks and counts are included. The export omits raw names, exception text, model parameters and fingerprints. Both methods run offline without fitting models, reading files or modifying the inputs.
 
 ### `Report.to_frame`
 

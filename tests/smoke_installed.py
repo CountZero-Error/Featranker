@@ -83,6 +83,10 @@ def check_api(extras: bool) -> None:
     assert report["consensus"], f"empty consensus; failures: {report['failures']}"
     assert report["consensus"][0]["feature_group"] == "strong", report["consensus"][0]
     assert isinstance(summarize(report), list)
+    comparison = report.compare(json.loads(json.dumps(report, allow_nan=False)))
+    assert comparison["status"] == "comparable", comparison["issues"]
+    shared = report.share_summary()
+    assert shared["kind"] == "featranker_summary" and "strong" not in json.dumps(shared)
     ablation = ranker.ablate(X[train], y[train], X[val], y[val], report, ks=[1, 2])["ablation"]
     curve = ablation["curve"]
     assert len(curve) == 2, curve
@@ -138,11 +142,17 @@ def check_cli() -> None:
             data = np.column_stack([X[rows], y[rows]])
             np.savetxt(paths[label], data, delimiter=",", header=",".join([*names, "target"]), comments="")
         out = Path(tmp) / "report.json"
+        args = [console_script(), "--task", "clf", "--train-data", str(paths["train"]),
+                "--eval-data", str(paths["eval"]), "--target", "target", "--scoring", "accuracy",
+                "--group", "fast", "--n-repeats", "2", "--random-state", "0", "--quiet"]
+        preview = subprocess.run(
+            [*args, "--preview", "--timings", "0.5", "0.01"],
+            capture_output=True, text=True, timeout=SUBPROCESS_TIMEOUT_SECONDS,
+        )
+        assert preview.returncode == 0 and "scoring passes" in preview.stdout, preview.stderr
+        assert "Estimated serial time" in preview.stdout and not out.exists()
         run = subprocess.run(
-            [console_script(), "--task", "clf", "--train-data", str(paths["train"]),
-             "--eval-data", str(paths["eval"]), "--target", "target", "--scoring", "accuracy",
-             "--group", "fast", "--n-repeats", "2", "--random-state", "0", "--quiet",
-             "--output", str(out)],
+            [*args, "--output", str(out)],
             capture_output=True, text=True, timeout=SUBPROCESS_TIMEOUT_SECONDS,
         )
         assert run.returncode == 0, f"featranker CLI failed ({run.returncode}):\n{run.stderr}"

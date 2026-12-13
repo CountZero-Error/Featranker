@@ -8,6 +8,8 @@
 
 ## 缺失值
 
+训练和评估的每一行都要有目标值。FeatRanker 在编码、抽样和划分数据前检查标签是否缺失。回归目标还必须是有限数值。`missing` 策略只适用于特征。即使是类别列也不接受数值型无穷大。评估矩阵必须与训练矩阵的列数和列顺序一致。
+
 默认情况下，特征中出现 NaN 会抛出 `ValueError`。设置 `missing="impute"` 后，FeatRanker 接受 NaN（无穷值仍会被拒绝），并在每个模型内部进行插补，因此不会有评估行参与塑造插补值。
 
 - 每个内置模型都变成以 `SimpleImputer(strategy="median")` 开头的管道（Pipeline），线性模型随后再接常用的缩放器。插补器只在模型拟合所用的行上拟合，不使用其他数据。在 `rank_resampled()` 和 `ConsensusSelector` 下，每个训练划分各自学习自己的中位数。

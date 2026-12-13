@@ -4,12 +4,13 @@ Report: the dict FeatRanker returns, plus reading, table, and plot helpers.
 
 from typing import Any, Dict, List, Tuple
 
+from .comparison import compare, share_summary
 from .summary import summarize
 
 
 class Report(dict):
     """
-    A FeatRanker report: a plain ``dict`` with three helpers.
+    A FeatRanker report with helpers for reading, comparing and sharing results.
 
     Indexing, ``json.dumps``, pickling and dict equality work as for any
     dict. ``summary()`` lists the findings, ``to_frame()`` returns the ranking
@@ -29,6 +30,31 @@ class Report(dict):
             and resampled reports.
         """
         return summarize(self)
+
+    def compare(self, other: Dict[str, Any]) -> Dict[str, Any]:
+        """Compare primary rankings without refitting.
+
+        Parameters
+        ----------
+        other : dict
+            The later raw report or its decoded JSON.
+
+        Returns
+        -------
+        dict
+            Local names, diagnostic issues, voting models and families, and
+            median ranks. Deltas are other minus self and are null unless
+            the recorded comparison conditions match.
+        """
+        return compare(self, other)
+
+    def share_summary(self) -> Dict[str, Any]:
+        """Return a separate JSON summary with aliases, ranks and counts only.
+
+        Aliases are local to this summary. Keep the raw report for comparisons
+        and ablation. Review counts and ranks before sharing sensitive results.
+        """
+        return share_summary(self)
 
     def _rows(self) -> Tuple[str, List[Dict[str, Any]]]:
         if self.get("evaluation_mode") == "resampled":

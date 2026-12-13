@@ -803,6 +803,12 @@ def test_optional_estimators_are_not_core_dependencies():
 
 
 def test_pre_1_8_sklearn_gets_penalty_from_l1_ratio(monkeypatch):
+    if "penalty" not in sklearn.linear_model.LogisticRegression().get_params():
+        current = FeatureRanker(task="clf", group="linear").models["clf"]["linear"]
+        for suffix, ratio in (("l1", 1), ("l2", 0), ("elasticnet", 0.5)):
+            assert current[f"logistic_regression_{suffix}"].steps[-1][1].l1_ratio == ratio
+        # Capture the legacy constructor arguments when the installed API has removed penalty.
+        monkeypatch.setattr(sklearn.linear_model, "LogisticRegression", SimpleNamespace)
     monkeypatch.setattr(importance_module, "SKLEARN_NEEDS_PENALTY", True)
 
     models = FeatureRanker(task="clf", group="linear").models["clf"]["linear"]
@@ -974,7 +980,8 @@ def test_report_has_provenance_and_model_params(monkeypatch):
     )
 
     provenance = report["provenance"]
-    assert set(provenance) == {"featranker", "python", "numpy", "scikit-learn"}
+    assert set(provenance) == {"featranker", "python", "numpy", "scikit-learn", "optional_packages"}
+    assert "pandas==" + importlib.metadata.version("pandas") in provenance["optional_packages"]
     assert provenance["python"] == platform.python_version()
     assert provenance["numpy"] == np.__version__
     assert provenance["scikit-learn"] == sklearn.__version__

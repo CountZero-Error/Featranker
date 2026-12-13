@@ -287,11 +287,11 @@ def test_run_blocks_record_the_scheme():
         "reg", "r2", k=2, models={"lr": LinearRegression()}, cv=3, n_repeats=1, random_state=0
     ).fit(X, Y)
 
-    assert report["run"]["fingerprint_scheme"] == 2
-    assert resampled["run"]["fingerprint_scheme"] == 2
-    assert selector.report_["run"]["fingerprint_scheme"] == 2
+    assert report["run"]["fingerprint_scheme"] == 3
+    assert resampled["run"]["fingerprint_scheme"] == 3
+    assert selector.report_["run"]["fingerprint_scheme"] == 3
     assert all(
-        entry["report"]["run"]["fingerprint_scheme"] == 2 for entry in resampled["splits"]
+        entry["report"]["run"]["fingerprint_scheme"] == 3 for entry in resampled["splits"]
     )
     json.dumps(report["run"], allow_nan=False)
 
@@ -318,7 +318,7 @@ def test_a_ranker_pickled_before_scheme_2_ranks_and_ablates_with_scheme_1():
     labels = np.round(Y * 10).astype(np.int64)
     ranker = FeatureRanker("reg", models={"lr": LinearRegression()}, verbose=False)
     ranker.fit(X[TRAIN], labels[TRAIN], feature_names=NAMES)
-    assert ranker.fingerprint_scheme_ == 2
+    assert ranker.fingerprint_scheme_ == 3
     ranker.train_data_sha256_ = _fingerprint(NAMES, X[TRAIN], labels[TRAIN], scheme=1)
     del ranker.__dict__["fingerprint_scheme_"]
 
@@ -370,7 +370,7 @@ def test_provenance_keys_and_same_holdout():
     assert block["data_sha256"] == report["run"]["data_sha256"]
     assert block["weights_sha256"] is None
     assert block["n_eval_rows"] == N - N_TRAIN
-    assert block["fingerprint_scheme"] == 2
+    assert block["fingerprint_scheme"] == 3
     assert list(block)[:8] == [
         "scoring", "models", "baseline_score", "n_groups", "fingerprint_scheme",
         "data_sha256", "weights_sha256", "n_eval_rows",

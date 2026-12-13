@@ -79,7 +79,23 @@ print(selector.selected_groups_)
 > [!NOTE]
 > 每次 `fit()` 就是一次 `rank_resampled()` 运行：`cv` 次排名，开启影子特征时翻倍。在 `cross_val_score(cv=n)` 内部，这是 `n x cv` 次排名，拟合最终管道时再加一次运行。`GridSearchCV` 会把开销乘以候选数量，再加上它最后的重新拟合。搜索期间请使用 `group="fast"` 或 `"tree"`、较小的 `cv` 和较少的 `n_repeats`。
 
+## 用未参与选择的数据比较特征子集
+
+在源码根目录运行 `python -m examples.compare_subsets`。[示例](../../../examples/compare_subsets.py) 把 1、2、3、5 个组分别与全部特征进行比较。糖尿病数据使用 R²，乳腺癌数据使用平衡准确率。请在查看结果前，按评分单位设定允许的损失 `tolerance`。示例中的 0.01 仅供演示。
+
+每个外层训练集采用相同的三个内层验证折。每一折只用该折的训练行进行排名、标准化和模型拟合。`k` 会影响稳定性排名并列时的排序，因此每个候选值都要单独拟合。计算子集得分减去全部特征得分的配对差值，选择平均差值至少为 `-tolerance` 的最小组数。缺少任一配对的候选值会被排除。没有候选值达标时保留全部特征。
+
+锁定选择后，用整个外层训练集重新拟合，在同一批未参与选择的测试行上对每种方案评分一次。示例会报告组数、列数、内层差值、外层得分和配对差值、耗时、失败信息及各折的波动。容差仅用于筛选，无法保证新数据上的表现。
+
+例如，使用 scikit-learn 1.5.1 和随机种子 0 时，糖尿病数据的三折分别选择了 5 列、全部 10 列和 5 列。外层 R² 平均差值为 −0.0120（标准差 0.0140）。乳腺癌数据分别选择了全部 30 列、5 列和全部 30 列，平衡准确率平均差值为 −0.0042（标准差 0.0059）。这些结果仅用于说明选择规则。请根据实际任务确定容差。
+
+[嵌套验证研究](../realdata.md#2026-12-12-子集选择的嵌套验证)在 13 个数据集上使用 `fast` 预设测试了这项决策规则，平均保留了 50.01% 的列。在 39 个数据集与模型配对中，有 6 个的平均损失超过 0.01。
+
+示例假设各行独立。对于重复受试者或时间序列，在外层、内层和选择器内部都要采用[分组或按时间划分](validation.md)。按每折的训练行重新对齐组标签，保留时间顺序和间隔，并按研究设计限制置换范围。
+
 ## 消融曲线
+
+拟合前，`ablate()` 检查记录的任务，确保每一列恰好属于一组，每一组在共识排名中恰好出现一次。它直接在原评估行上为重新拟合的投票模型和哑模型评分。消融过程中自定义评分器不会收到置换后的数据。
 
 置换重要性显示，当一个特征组变成噪声时，已拟合的模型会损失多少。它并不表明前几个特征组是否足够：相关的特征组共享功劳，因此每个单独看起来都很小，而把两个都去掉就会受损。`ablate()` 通过重新拟合来检查排名。对于每个 `k`，每个在共识中投过票的模型都会在前 `k` 个特征组的列上重新拟合（沿用 `fit()` 所用的配置，之后对你的估计器调用 `set_params` 没有效果），并在评估数据上评分。这条曲线回答“我需要多少个特征组”：曲线变平的地方，后面的特征组增益很小。
 
@@ -132,7 +148,7 @@ k=10  validation 0.44  test 0.15  added sex
 - **失败。** 在某个 `k` 上拟合或评分失败的模型，在该处得到 `null`，并在 `ablation["failures"]` 中增加一条记录；其他模型和其他 k 继续进行。无法在很少的列上拟合的模型（内置的 `pls_regression` 只有一列时）会在较小的 `k` 上以这种方式失败。`median_score` 是未失败模型的中位数，如果全部失败则为 `null`。
 - **配对中位数。** 失败的模型可能随 `k` 而变化，因此即使没有任何模型的得分改变，`median_score` 也可能变化。所以每一行还带有 `n_models_scored` 和 `paired_median_score`，后者是 `paired_models`（在每个 `k` 上都有得分的模型）的中位数（如果没有则为 `null`）。当 `n_models_scored` 变化时，请优先使用 `paired_median_score`。
 - **来源。** 该块记录 `data_sha256`（`X_eval` 和 `y_eval` 的[指纹](#比较运行)）、`weights_sha256`（没有权重时为 `null`）、`n_eval_rows` 以及 `same_holdout`：当该数据和权重就是报告排名时所用的数据和权重时为 `true`。`false` 表示不完全相同（行顺序也算在内），并不表示这些行是新的。
-- **基线。** `baseline_score` 是重新拟合本身得到的哑基线（dummy baseline）得分（相同的训练行和权重、每个 `X_eval` 行、所用的评分器），因此它与曲线可比。它可能与报告的 `baseline_score` 不同，后者使用的是报告自己的行、评分器和 `max_samples`。只有没有任何重新拟合得到评分时，它才为 `null`。
+- **基线。** 每一行都可以用 `row.get("baseline_score", block["baseline_score"])` 读取。消融块保留首次成功的哑模型得分，全部失败时为 `null`。当各行得分不同时，每一行都记录自己的得分，无法评分时为 `null`。可在 `failures` 中查看对应的 `k`。
 - **汇总。** `summarize()` 会增加一条 `ablation_curve` 发现，并且当各行中被评分的模型集合不同时，增加一条 `ablation_cohort_changed` 警告。
 - **权重。** 排名器不记得权重，因此请再次传入 `sample_weight` 和 `eval_sample_weight`；它们会与报告的 `run["train_weights_sha256"]` 和 `run["weights_sha256"]` 核对。第三个数据集可以使用任何权重。
 
@@ -213,7 +229,7 @@ info insufficient_splits
 每份报告都有一个 `run` 块，说明它是由什么计算出来的，因此无需保留数据，就可以区分两份报告。
 
 - `task`、`group`：预设。
-- `fingerprint_scheme`：`2`。整数列和布尔列（例如类别标签）按其数据类型种类打上标记后被精确地哈希，因此大于 2**53 的整数会有所不同。布尔值按 0 和 1 哈希，对于相同的值，`int32` 等于 `int64`；数值相同的整数列和浮点列仍然不同。`ablate()` 把没有此键的报告视为方案 1。
+- 新拟合的 `fingerprint_scheme` 为 `3`。原始整数特征在转换为浮点数之前计算哈希，每个划分也一样。模型仍使用数值矩阵。复现时请保留原始列类型，数据导入时已损失的精度无法恢复。方案 2 可能无法区分大整数特征。方案 1（缺少此键时也使用方案 1）对标签也有这一限制。载入的排名器会沿用原方案，直到重新拟合。
 - `data_sha256`：对 `rank_features()` 而言是评估数据的指纹，对 `rank_resampled()` 而言是传入的所有数据的指纹。
 - `train_data_sha256`：传给 `fit()` 的数据的指纹（仅 `rank_features()` 报告；对于 1.12 之前 pickle 的排名器为 `null`）。
 - `weights_sha256`（以及 `train_weights_sha256`）：样本权重的指纹，仅在提供了权重时才有。
@@ -251,7 +267,27 @@ evaluation data differs: True
 training data differs: False
 ```
 
-要比较两份重采样报告，请先核对 `run["data_sha256"]`、`run["cv"]` 和 `run["splits_sha256"]`：三者都相等时，稳定性表来自相同划分中的相同行。
+用 `Report(json.loads(text))` 读取已保存的 JSON。以下示例沿用上文的两次运行，其中一次改了一个评估目标值。
+
+```python
+import json
+from featranker import Report
+
+previous = Report(json.loads(json.dumps(first)))
+current = json.loads(json.dumps(other))
+comparison = previous.compare(current)
+assert comparison["status"] == "incompatible"
+assert "data_changed" in {issue["code"] for issue in comparison["issues"]}
+assert all(row["delta"] is None for row in comparison["groups"])
+
+shared = previous.share_summary()
+assert shared["kind"] == "featranker_summary"
+payload = json.dumps(shared, allow_nan=False)
+```
+
+先查看 `issues`。当数据、权重、实际抽样行、评分器、分组或投票模型不同时，比较结果保留两份排名，但不计算名次差。重采样报告还会逐折核对。只有状态为 `comparable` 时才解读差值。差值为新排名中位数减去旧排名中位数，负值表示排名上升。
+
+比较结果保留本地名称。对外提供结果时可用 `share_summary()` 生成带别名的独立摘要。别名仅在该摘要内有效，不能用于跨运行匹配。排名、数量和分组结构也可能泄露信息，分享前仍需检查。请保留原始报告以进行比较和消融。
 
 ## 分组置换
 

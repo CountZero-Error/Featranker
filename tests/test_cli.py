@@ -811,3 +811,99 @@ def test_cli_feature_groups_naming_a_dropped_column_names_both_flags(
     )
 
     assert "'id' is given to both --drop and --feature-groups" in error
+
+
+@pytest.fixture
+def audit_cli(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    for file in ("train.csv", "eval.csv"):
+        (tmp_path / file).write_text("a,b,c,y\n1,2,3,4\n2,3,4,5\n")
+
+    def refuse(*args):
+        monkeypatch.setattr(sys, "argv", [
+            "featranker", "--task", "reg", "--target", "y", "--train-data", "train.csv",
+            "--eval-data", "eval.csv", "--scoring", "r2", "--quiet", *args,
+        ])
+        with pytest.raises(SystemExit) as exc:
+            cli_module.main()
+        assert exc.value.code == 2
+        return capsys.readouterr().err
+    return refuse
+
+
+@pytest.mark.parametrize("alias", ["suffix", "symlink", "hardlink"])
+def test_output_cannot_replace_an_input(audit_cli, tmp_path, alias):
+    path = tmp_path / "groups.json"
+    path.write_text('{"pair": ["a", "b"]}')
+    if alias == "symlink":
+        path = tmp_path / "train.csv"
+        try:
+            (tmp_path / "out.json").symlink_to(path)
+        except OSError:
+            pytest.skip("symlinks unavailable")
+    if alias == "hardlink":
+        path = tmp_path / "eval.csv"
+        (tmp_path / "out.json").hardlink_to(path)
+    before = path.read_bytes()
+    out = "./groups" if alias == "suffix" else "out"
+    assert "--output" in audit_cli("--feature-groups", "groups.json", "--output", out)
+    assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize("link", ["symlink", "hardlink", "other_destination"])
+def test_output_rechecked_after_fitting(audit_cli, tmp_path, monkeypatch, link):
+    source, out = tmp_path / "train.csv", tmp_path / "out.json"
+    before = source.read_bytes()
+    if link != "hardlink":
+        try:
+            out.symlink_to(tmp_path / "original")
+        except OSError:
+            pytest.skip("symlinks unavailable")
+
+    def rank(args):
+        if link != "hardlink":
+            out.unlink()
+            out.symlink_to(source if link == "symlink" else tmp_path / "other")
+        else:
+            out.hardlink_to(source)
+        return {"report": True}
+
+    monkeypatch.setattr(cli_module, "_run_ranking", rank)
+    assert "--output" in audit_cli("--output", "out")
+    assert source.read_bytes() == before
+    assert not (tmp_path / "other").exists()
+
+
+def test_in_place_writer_checks_the_open_file_before_truncation(tmp_path, monkeypatch):
+    import os
+
+    if os.name != "posix":
+        pytest.skip("POSIX hard links use the in-place writer")
+    out, source = tmp_path / "out.json", tmp_path / "data.csv"
+    source.write_text("original data")
+    out.write_text("old report")
+    (tmp_path / "link").hardlink_to(out)
+    fdopen = os.fdopen
+
+    def redirect(fd, *args, **kwargs):
+        # Exercise the last identity check using a different file descriptor.
+        with source.open("r+b") as handle:
+            os.dup2(handle.fileno(), fd)
+        return fdopen(fd, *args, **kwargs)
+
+    monkeypatch.setattr(os, "fdopen", redirect)
+    with pytest.raises(OSError, match="changed"):
+        cli_module._write_report({"report": True}, out, inputs=[source])
+    assert source.read_text() == "original data"
+    assert out.read_text() == "old report"
+
+
+def test_duplicate_yaml_group_is_refused(audit_cli, tmp_path):
+    (tmp_path / "g.yaml").write_text("pair: [a,b]\npair: [b,c]\n")
+    assert "pair" in audit_cli("--feature-groups", "g.yaml")
+
+
+def test_oversized_csv_field_has_context(audit_cli, tmp_path):
+    (tmp_path / "train.csv").write_text("a,b,c,y\n" + "1" * 135000 + ",4,5,6\n")
+    error = audit_cli()
+    assert "train.csv" in error and "field" in error

@@ -29,6 +29,8 @@ Run `featranker --help` for the flag list.
 
 ## Input files
 
+The CLI checks the final output name after adding `.json`. A path, symlink or hard link to either CSV or the group file is refused before fitting. Before writing, the CLI checks again for input aliases and refuses a changed destination. Use a unique name for each YAML group. CSV parsing errors identify the file. Supply a target on every row and use finite numeric values for regression.
+
 - Both CSV files need headers, the same feature columns in the same order, and the target column.
 - Feature values must be numeric unless named by `--categorical`. Targets may be numeric or strings.
 - By default empty feature cells are rejected. With `--missing impute` they are read as missing values and imputed per training split ([Data](guide/data.md#missing-values)). Only empty cells and the text `nan` (any case) are read as missing; `NA`, `N/A` and `null` are not, and raise the numeric-values error.
@@ -77,6 +79,8 @@ segment:
 | `--n-jobs` | sequential | Parallel workers over models; `-1` uses all cores. |
 | `--evidence` | off | Add [evidence](guide/noise-and-evidence.md#evidence) to the report: train score, overfit gap, correlated groups and SHAP when `shap` is installed. |
 | `--quiet` | off | Hide progress bars. Warnings and errors are still shown. |
+| `--preview` | off | Read both CSVs, resolve groups and initialize candidates. Print a [cost estimate](guide/performance.md#estimate-work-before-fitting) without fitting, scoring or writing a report. Omit `--output`. |
+| `--timings` | omitted | With `--preview`, supply two positive, finite numbers in seconds per fit and per scoring pass, in that order. Without measured timings the preview gives counts and matrix sizes only. |
 | `--output` | stdout | Write the JSON report to this path. A `.json` extension is appended if missing. An existing report is replaced once the new one is complete (written in place when its folder is read-only) and keeps its owner, group, mode and access rules; on Linux and macOS it is refused without write access to it. A report with other hard links, or whose owner or group cannot be copied, is overwritten in place (a failed write can then leave it partly written). A new report gets your default permissions (umask). On Windows, a report that is open in another program (or read-only) raises an error and stays unchanged. |
 
 ## Feature groups

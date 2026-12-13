@@ -4,7 +4,7 @@ English · [简体中文](zh-CN/realdata.md)
 
 [Manual](README.md) | [Getting started](getting-started.md) | [Reference](reference.md)
 
-Does FeatRanker's selection keep held-out performance close to using all features while dropping features, on real tabular data? This is a descriptive study, fixed in [`PREREG.md`](https://github.com/CountZero-Error/Featranker/blob/main/benchmarks/realdata/PREREG.md) on 2026-11-20 before any run: no significance test, and every dataset and outcome is reported, including where selection loses. The code is [`benchmarks/realdata/run.py`](https://github.com/CountZero-Error/Featranker/tree/main/benchmarks/realdata) (not part of the package, not run by CI). Every number below comes from `benchmarks/results/realdata/realdata-20261120-final.json` (rendered as `realdata-final.md`). FeatRanker 1.22.0 (an internal build; first released as part of 2.0), scikit-learn 1.5.1, NumPy 1.26.4.
+Does FeatRanker's selection keep held-out performance close to using all features while dropping features, on real tabular data? This is a descriptive study, fixed in [`PREREG.md`](https://github.com/CountZero-Error/Featranker/blob/main/benchmarks/realdata/PREREG.md) on 2026-11-20 before any run: no significance test, and every dataset and outcome is reported, including where selection loses. The code is [`benchmarks/realdata/run.py`](https://github.com/CountZero-Error/Featranker/tree/main/benchmarks/realdata) (not part of the package, not run by CI). The original study tables come from `benchmarks/results/realdata/realdata-20261120-final.json` (rendered as `realdata-final.md`). FeatRanker 1.22.0 (an internal build; first released as part of 2.0), scikit-learn 1.5.1, NumPy 1.26.4.
 
 ## Short version
 
@@ -13,7 +13,58 @@ Does FeatRanker's selection keep held-out performance close to using all feature
 - **Letter is the reverse.** `fr_share` kept every feature (share 1.00, delta 0), while `fr_half` and `rf_median`, which cut to half, lost about 0.10 with the linear model (-0.1052 and -0.1000).
 - **Selection bought fewer features, not accuracy.** Only one of 117 pairs was better than all features by more than 0.01 (`rf_median`, kc1, `HistGradientBoosting`).
 
+## Nested subset validation on 2026-12-12
+
+**The recipe kept 50.01% of columns on average.** Of 39 dataset and model pairs, 32 had a mean test score within 0.01 of the full model. The remaining pairs scored lower in 6 cases and higher in 1. The largest mean loss was -0.0234 on `ozone-level-8hr` with `linear`. On individual splits, 21 of 117 scores fell more than 0.01 below the full model.
+
+Start with the [lightweight example](guide/selection.md#compare-subsets-on-unseen-rows). This follow-up used the same decision rule with the `fast` selector and a wider grid. On 3 shared inner folds, each downstream model chose the smallest subset whose mean loss against all features was at most 0.01. It kept every column in 10 of 117 decisions when no subset qualified. These fallbacks count as zero differences. All 3 seeds fell back in 1 of the 39 pairs.
+
+We fixed the [protocol](../benchmarks/realdata/NESTED.md) before the [4-dataset pilot](../benchmarks/results/realdata/nested-20261212-pilot.json). Its 36 checks passed before expansion. The [full results](../benchmarks/results/realdata/nested-20261212.json) include those same pilot runs. All 13 datasets completed without failures. Every full score matched the audit rerun within 1e-9. Both studies used the same 2.0.2 source snapshot and dependencies. Median time per dataset and seed was 168 seconds under parallel load.
+
+### Comparison with the audit rerun
+
+Each comparison averages the 3 paired test differences for a dataset and model. Better and worse mean the nested score differs from the named method by more than 0.01 in that direction.
+
+| Comparator | Within 0.01 | Better | Worse | Incomplete |
+|---|---:|---:|---:|---:|
+| `all` | 32 | 1 | 6 | 0 |
+| `fr_share` | 21 | 17 | 1 | 0 |
+| `fr_half` | 28 | 8 | 3 | 0 |
+| `rf_median` | 27 | 8 | 4 | 0 |
+
+### Scores and columns kept
+
+Each cell gives the mean test difference from `all` followed by the columns kept for seeds 0/1/2. The first 9 datasets use balanced accuracy and the last 4 use R².
+
+| Dataset | Width | Linear / ridge | Random forest | Hist GB |
+|---|---:|---|---|---|
+| letter | 16 | +0.0000 (16/16/16) | -0.0009 (12/12/12) | -0.0027 (12/12/12) |
+| mfeat-zernike | 47 | -0.0028 (24/36/24) | -0.0006 (24/24/24) | -0.0083 (24/36/24) |
+| spambase | 57 | -0.0160 (29/29/15) | -0.0080 (15/15/15) | -0.0063 (29/15/29) |
+| analcatdata_authorship | 70 | -0.0085 (18/35/53) | -0.0002 (18/35/35) | -0.0050 (18/35/35) |
+| jm1 | 21 | -0.0097 (2/5/6) | -0.0227 (3/5/3) | -0.0004 (6/11/16) |
+| kc1 | 21 | -0.0051 (16/16/21) | -0.0164 (11/16/11) | +0.0102 (16/21/16) |
+| ozone-level-8hr | 72 | -0.0234 (72/36/72) | -0.0081 (36/2/3) | +0.0044 (18/18/18) |
+| wdbc | 30 | +0.0052 (23/23/23) | +0.0042 (15/8/15) | +0.0047 (15/15/15) |
+| texture | 40 | -0.0024 (20/20/20) | -0.0053 (20/10/10) | -0.0004 (20/20/20) |
+| pol | 48 | -0.0012 (12/12/12) | -0.0002 (12/12/12) | -0.0000 (12/12/12) |
+| elevators | 18 | -0.0014 (9/9/9) | +0.0083 (9/9/9) | -0.0005 (9/9/9) |
+| wine_quality | 11 | -0.0057 (5/6/6) | -0.0081 (11/9/9) | -0.0024 (11/9/11) |
+| us_crime | 126 | -0.0210 (32/32/5) | -0.0058 (32/32/32) | -0.0109 (32/32/63) |
+
+We knew the earlier results when choosing the pilot. The outer rows stayed outside selection, but these are the same datasets and splits as before. Use the tolerance to guide training decisions. Check the loss again on your own untouched data.
+
+## Audit rerun on 2026-12-12
+
+The [audit results](../benchmarks/results/realdata/realdata-20261212-audit.json) cover the same 13 datasets, 3 seeds, 3 downstream models and 4 methods as the [archived study](../benchmarks/results/realdata/realdata-20261120-final.json). All 468 rows completed, with no exclusions. Every selected column count matched the archive. The largest absolute score difference was below 1e-15. The counts in the tables below stayed unchanged.
+
+The rerun used the working tree based on 2.0.2, the same dependency versions and the existing benchmark script. The file records the package and script hashes and the parallel runs. The timing includes other verification work on the machine. Use it only to reproduce the score comparison.
+
+Keep an all-feature comparator. The benchmark evaluated fixed selection rules. The [nested validation example](guide/selection.md#compare-subsets-on-unseen-rows) separately demonstrates how to choose a subset size on training data and evaluate the decision on untouched rows.
+
 ## Datasets
+
+The remaining sections describe the original fixed selection study.
 
 13 datasets: 9 classification and 4 regression, from OpenML-CC18 and the AutoML Benchmark regression suite, 569 to 20,000 rows, 11 to 126 features, chosen by a rule fixed before any run (all 4 regression datasets; every third eligible classification dataset by data id). The full list, with OpenML ids, is in [`PREREG.md`](https://github.com/CountZero-Error/Featranker/blob/main/benchmarks/realdata/PREREG.md). All 13 loaded with the expected shape.
 
@@ -111,7 +162,7 @@ Mean delta against `all` over 3 seeds, with [min, max]. Negative means the arm s
 ### What this means for users
 
 - `min_shadow_share=0.5` is a strict filter, and on real data it can keep far fewer features than the signal needs. Do not use it as a default way to shrink a feature set.
-- Choose the subset by held-out score instead: use the [ablation curve](guide/selection.md#ablation-curve) to pick `k`, make that choice on training or validation rows only, and compare against all features once on rows nobody has touched (the [10-minute recipe](../README.md#-03--10-minute-recipe) does this; this study itself is an outer 70/30 train/test split per seed with `ConsensusSelector` cross-validating inside the training part, not nested cross-validation). Include all features (the largest `k`) in that curve, so the subset-versus-all decision is also made before the final held-out rows are used.
+- Choose the subset by held-out score instead: use the [ablation curve](guide/selection.md#ablation-curve) to pick `k`, make that choice on training or validation rows only, and compare against all features once on rows nobody has touched (the [10-minute recipe](../README.md#-03--10-minute-recipe) does this; the original study used an outer 70/30 train/test split per seed with `ConsensusSelector` cross-validating inside the training part, not nested cross-validation). Include all features (the largest `k`) in that curve, so the subset-versus-all decision is also made before the final held-out rows are used.
 - Treat the shadow rule as evidence that a group is distinguishable from noise, not as proof that the groups it drops are useless.
 
 ### What this does not show

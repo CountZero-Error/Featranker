@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Sequence
 import numpy as np
 import yaml
 
+from .ablation import _validate_ks
 from .evidence import _check_threshold, auto_groups, auto_groups_record
 from .importance import (
     FeatureRanker,
@@ -25,8 +26,11 @@ from .importance import (
     _is_positive_int,
     _resolve_feature_groups,
     _resolve_max_samples,
+    _sample_rows,
     _validate_max_categories,
     _validate_n_jobs,
+    _validate_weights,
+    _validate_y,
     _resolve_scorers,
     _seed,
 )
@@ -48,13 +52,15 @@ def _read_csv(path: Path, target: str) -> tuple[List[str], List[tuple[int, List[
         reader = csv.reader(csv_file)
         try:
             header = [name.strip() for name in next(reader)]
+            rows = [
+                (row_number, row)
+                for row_number, row in enumerate(reader, start=2)
+                if row
+            ]
         except StopIteration as error:
             raise ValueError(f"[!] CSV '{path}' is empty.") from error
-        rows = [
-            (row_number, row)
-            for row_number, row in enumerate(reader, start=2)
-            if row
-        ]
+        except csv.Error as error:
+            raise ValueError(f"[!] CSV '{path}', line {reader.line_num}: {error}") from error
 
     if any(not name for name in header):
         raise ValueError("[!] CSV column names must be non-empty.")
@@ -401,6 +407,16 @@ def _build_parser() -> argparse.ArgumentParser:
         help="With --ablate, comma-separated k values, such as 1,2,5 (default: 1, 2, 3, 5, 10, ...).",
     )
     parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="Show estimated fits, scoring passes and matrix sizes without fitting or writing a report.",
+    )
+    parser.add_argument(
+        "--timings",
+        nargs=2, type=float, metavar=("FIT_SECONDS", "PASS_SECONDS"),
+        help="With --preview, estimate serial work from measured seconds per fit and scoring pass.",
+    )
+    parser.add_argument(
         "--quiet",
         action="store_true",
         help="Hide progress bars (warnings and errors are still shown).",
@@ -418,11 +434,26 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+class _GroupLoader(yaml.SafeLoader):
+    def construct_mapping(self, node: Any, deep: bool = False) -> dict:
+        self.flatten_mapping(node)
+        seen = set()
+        for key, _ in node.value:
+            name = self.construct_object(key)
+            if isinstance(name, str):
+                if name in seen:
+                    raise ValueError(
+                        f"[!] Duplicate feature group '{name}' at line {key.start_mark.line + 1}."
+                    )
+                seen.add(name)
+        return super().construct_mapping(node, deep)
+
+
 def _load_feature_groups(path: Optional[str]) -> Optional[Dict[str, List[str]]]:
     if path is None:
         return None
     with Path(path).open("r", encoding="utf-8") as group_file:
-        feature_groups = yaml.safe_load(group_file)
+        feature_groups = yaml.load(group_file, Loader=_GroupLoader)
     if not isinstance(feature_groups, dict):
         raise ValueError("[!] Feature groups YAML must contain a mapping.")
     return feature_groups
@@ -542,6 +573,7 @@ def _load_cli_inputs(args: argparse.Namespace) -> Dict[str, Any]:
         "train": (X_train, y_train, feature_names),
         "eval": (X_eval, y_eval),
         "feature_groups": feature_groups,
+        "n_groups": n_groups,
         "categorical": categorical,
         "train_weight": train_weight,
         "eval_weight": eval_weight,
@@ -549,19 +581,92 @@ def _load_cli_inputs(args: argparse.Namespace) -> Dict[str, Any]:
     }
 
 
-def _run_ranking(args: argparse.Namespace) -> Dict[str, Any]:
+def _preview(args: argparse.Namespace, inputs: Dict[str, Any], ranker: FeatureRanker) -> None:
+    """Count planned scorer evaluations, including the dummy, without predicting."""
+    train, target, columns = inputs["train"]
+    evaluation, labels = inputs["eval"]
+    groups = inputs["n_groups"]
+    if not groups:
+        raise ValueError("[!] At least one feature column is required.")
+    models = sorted({name for group in ranker.models[args.task].values() for name in group})
+    if not models:
+        raise ValueError("[!] No candidate models initialized.")
+
+    def sample_size(y: np.ndarray, cap: Any, training: bool) -> int:
+        n = len(y)
+        _validate_y(y, n)
+        weights = _validate_weights(
+            inputs["train_weight" if training else "eval_weight"].get("sample_weight"), n
+        )
+        size = n if cap is None else _resolve_max_samples(cap, n)
+        check_classes = training and args.task == "clf"
+        if size < n and args.random_state is not None and (weights is not None or check_classes):
+            rows = _sample_rows(n, size, args.random_state, None, weights, training=training)
+            if check_classes and len(np.unique(y[rows])) != len(np.unique(y)):
+                raise ValueError("[!] The training sample misses classes. Increase --max-train-samples.")
+        return size
+
+    fitted = sample_size(target, args.max_train_samples, True)
+    scored = sample_size(labels, args.max_samples, False)
+    if args.task == "clf":
+        classes = np.unique(target)
+        if len(classes) > fitted or not np.isin(labels, classes).all():
+            raise ValueError("[!] Training rows must cover all classes used for scoring.")
+
+    count, metrics = len(models), len(_scoring_names(args))
+    fits = count + 1
+    passes = metrics * (fits + count * groups * args.n_repeats) + count * int(args.evidence)
+    extra = fits * len(_validate_ks(args.ablate_ks, groups)) if args.ablate else 0
+    row_bytes = len(columns) * np.dtype(float).itemsize
+    if args.timings:
+        per_fit, per_pass = args.timings
+        seconds = fits * per_fit + passes * per_pass
+        total = seconds + extra * (per_fit + per_pass)
+        if not math.isfinite(total):
+            raise ValueError("[!] Estimated time exceeds the supported range.")
+
+    print(f"[*] Preview only. Candidate models ({count}) {', '.join(models)}")
+    print(f"[*] 1 held-out split, {len(columns)} column{'s' if len(columns) != 1 else ''}, "
+          f"{groups} group{'s' if groups != 1 else ''}, 0 shadow groups, "
+          f"{args.n_repeats} repeat{'s' if args.n_repeats != 1 else ''}, "
+          f"{metrics} scorer{'s' if metrics != 1 else ''}")
+    print(f"[*] {fitted}/{len(train)} training rows, {scored}/{len(evaluation)} evaluation rows")
+    if args.random_state is None and (fitted < len(train) or scored < len(evaluation)):
+        print("[*] Unseeded sample. Actual rows, class coverage and sampled weights can vary.")
+    print(f"[*] Ranking with dummy and successful candidates: {fits} fits, {passes} scoring passes")
+    if extra:
+        print(f"[*] Ablation if all candidates vote: up to {extra} extra fits and "
+              f"{extra} extra scoring passes on all {len(evaluation)} evaluation rows")
+    print(f"[*] Input arrays: training {train.nbytes} bytes, evaluation {evaluation.nbytes} bytes")
+    print(f"[*] Float64 matrices: fit {fitted * row_bytes} bytes, shared scoring {scored * row_bytes} bytes, "
+          f"permutation scratch {scored * row_bytes} bytes per active model")
+    if args.timings:
+        print(f"[*] Estimated serial time: {seconds:g} s for ranking at {per_fit:g} s/fit "
+              f"and {per_pass:g} s/pass")
+        if extra:
+            print(f"[*] Estimated serial time with all voters and ablation: {total:g} s")
+    else:
+        print("[*] Supply --timings FIT_SECONDS PASS_SECONDS to estimate serial time.")
+    print("[*] Matrix sizes are not additive or peak memory. Estimators, encoding, parallelism, "
+          "prediction sharing and SHAP can change actual costs.")
+
+
+def _run_ranking(args: argparse.Namespace) -> Optional[Dict[str, Any]]:
     inputs = _load_cli_inputs(args)
     ranker = FeatureRanker(
         task=args.task,
         group=args.group,
         n_jobs=args.n_jobs,
-        verbose=not args.quiet,
+        verbose=not (args.quiet or args.preview),
         evidence=args.evidence,
         missing=args.missing,
         # Only when given, so a ranker without the option still works here.
         **({"categorical": inputs["categorical"]} if inputs["categorical"] else {}),
         **({} if args.max_categories is None else {"max_categories": args.max_categories}),
     )
+    if args.preview:
+        _preview(args, inputs, ranker)
+        return None
     train_sample: Dict[str, Any] = (
         {}
         if args.max_train_samples is None
@@ -611,16 +716,21 @@ def _output_file(output_path: Path) -> Path:
     return output_path
 
 
-def _check_output(output_path: Path) -> Optional[str]:
-    """Why the report cannot be written to output_path, or None."""
+def _checked_output(output_path: Path, inputs: Sequence[Path]) -> Path:
+    """Bind the extension and symlink resolution to the destination being checked."""
     if output_path.name in {"", ".", ".."}:
-        return "--output needs a file name"
-    target = _output_file(output_path)
+        raise ValueError("--output needs a file name")
+    target = _output_file(output_path).resolve()
     if target.is_dir():
-        return f"--output {str(target)!r} is a directory"
-    if not target.resolve().parent.is_dir():
-        return f"output folder {str(target.parent)!r} does not exist"
-    return None
+        raise ValueError(f"--output {str(target)!r} is a directory")
+    for source in inputs:
+        if target == source.resolve() or (
+            target.exists() and source.exists() and target.samefile(source)
+        ):
+            raise ValueError(f"--output would overwrite input file '{source}'")
+    if not target.parent.is_dir():
+        raise ValueError(f"output folder {str(target.parent)!r} does not exist")
+    return target
 
 
 _UNSUPPORTED = (errno.ENOTSUP, errno.EOPNOTSUPP)  # the volume has no ACLs or xattrs to keep
@@ -699,27 +809,45 @@ def _preserve_report_access(target: Path, tmp: Path, original: os.stat_result) -
         raise PermissionError(f"could not preserve report permissions for {target}")
 
 
-def _write_report(results: Dict[str, Any], output_path: Optional[Path]) -> None:
+def _write_report(
+    results: Dict[str, Any], output_path: Optional[Path], *,
+    checked: Optional[Path] = None, inputs: Sequence[Path] = (),
+) -> None:
     output = json.dumps(results, indent=2)
     if output_path is None:
         print(output)
         return
-    target = _output_file(output_path).resolve()  # a symlinked --output stays a link
+    target = _checked_output(output_path, inputs)
+    if checked is not None and target != checked:
+        raise ValueError("--output changed during ranking")
     try:
         original = target.stat()
     except FileNotFoundError:
         original = None
+
+    def write_in_place() -> None:
+        # Check the opened file before truncating, including when another hard link appeared.
+        fd = os.open(target, os.O_WRONLY | getattr(os, "O_NONBLOCK", 0))
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            current = os.fstat(fd)
+            if original is None or not os.path.samestat(current, original):
+                raise OSError("--output changed during writing")
+            if any(os.path.samestat(current, source.stat()) for source in inputs):
+                raise OSError("--output would overwrite an input file")
+            handle.truncate(0)
+            handle.write(output)
+
     if sys.platform != "win32" and original is not None and os.name == "posix":
         # Rename checks the directory permissions. Preserve the existing
         # behavior of also requiring write access to the original file.
         os.close(os.open(target, os.O_WRONLY | os.O_NONBLOCK))
     if original is not None and os.name == "posix" and original.st_nlink > 1:
-        target.write_text(output, encoding="utf-8")  # a replacement would orphan the other links
+        write_in_place()  # a replacement would orphan the other links
         return
     try:
         staging = tempfile.TemporaryDirectory(dir=target.parent)
     except PermissionError:  # e.g. a read-only folder around a writable file
-        target.write_text(output, encoding="utf-8")
+        write_in_place()
         return
     with staging as folder:
         if sys.platform == "darwin":
@@ -735,7 +863,7 @@ def _write_report(results: Dict[str, Any], output_path: Optional[Path]) -> None:
                 if denied.errno != errno.EPERM:
                     raise
                 # The owner or group cannot be copied; keep them by writing in place.
-                target.write_text(output, encoding="utf-8")
+                write_in_place()
                 return
         if sys.platform == "win32" and original is not None:
             import ctypes
@@ -757,10 +885,21 @@ def main() -> int:
         parser.print_help()
         return 0
     args = parser.parse_args()
+    if args.preview and args.output is not None:
+        parser.error("--preview cannot be combined with --output")
+    if args.timings is not None:
+        if not args.preview or not all(math.isfinite(t) and t > 0 for t in args.timings):
+            parser.error("--timings requires --preview and two finite positive seconds values")
     # Fail before a long ranking run, not after it.
-    problem = None if args.output is None else _check_output(args.output)
-    if problem:
-        parser.error(problem)
+    checked = None
+    inputs = [args.train_data, args.eval_data]
+    if args.output is not None:
+        if args.feature_groups not in (None, "auto"):
+            inputs.append(Path(args.feature_groups))
+        try:
+            checked = _checked_output(args.output, inputs)
+        except (OSError, RuntimeError, ValueError) as error:
+            parser.error(f"could not check --output: {error}")
     try:  # every option that needs no file, before any file is read (--categorical auto reads one)
         _seed(args.random_state, "random_state")
         if not _is_positive_int(args.n_repeats):
@@ -790,9 +929,11 @@ def main() -> int:
         yaml.YAMLError,
     ) as error:
         parser.error(str(error))
+    if results is None:
+        return 0
     try:
-        _write_report(results, args.output)
-    except OSError as error:
+        _write_report(results, args.output, checked=checked, inputs=inputs)
+    except (OSError, RuntimeError, ValueError) as error:
         parser.error(f"could not write the report: {error}")
     return 0
 

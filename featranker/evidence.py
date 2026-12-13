@@ -90,7 +90,7 @@ def _pairwise_spearman_matrix(X: np.ndarray) -> np.ndarray:
                 continue
             rows = present[:, first] & present[:, second]
             if rows.sum() >= MIN_PAIR_ROWS:
-                pair = X[rows][:, [first, second]]
+                pair = X[np.ix_(rows, [first, second])]
                 rho[first, second] = rho[second, first] = _spearman_matrix(pair)[0, 1]
     return rho
 

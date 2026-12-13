@@ -11,16 +11,28 @@ import sklearn
 from sklearn.base import clone
 
 from .importance import (
+    BASELINE_NAME,
     FINGERPRINT_SCHEME,
     REPORT_SCHEMA_VERSION,
     FeatureRanker,
     _check_index,
+    _encode_categorical,
+    _encode_labels,
+    _failure,
     _fingerprint,
+    _finite_float,
+    _float_target,
+    _model_X,
+    _read_only,
+    _resolve_feature_groups,
+    _run_models,
+    _score_weights,
     _components,
     _is_int,
     _json_params,
     _param_hashes,
     _params_equal,
+    _public_params,
     _labels_fingerprint,
     _resolve_scorer,
     _type_name,
@@ -35,7 +47,6 @@ FAILURE_STAGES = ("fit", "ranking")
 # The decades of the default ks: 10, 20, 50, 100, 200, 500, ...
 DECADE_MARKS = (1, 2, 5)
 LOW_MARKS = (1, 2, 3, 5)
-KEPT_GROUP = "kept"
 
 
 def _default_ks(n_groups: int) -> List[int]:
@@ -117,6 +128,15 @@ def _voters(ranker: FeatureRanker, report: Dict[str, Any], stacklevel: int = 3) 
     voters = [name for name, model in report["models"].items() if model["in_consensus"]]
     if not report["consensus"] or not voters:
         raise ValueError("[!] The report has no consensus ranking, so there is nothing to ablate.")
+    if report.get("run", {}).get("task", ranker.task) != ranker.task:
+        raise ValueError("[!] The report and ranker have different tasks.")
+    groups = report.get("feature_groups")
+    if not isinstance(groups, dict):
+        raise ValueError("[!] The report must include a feature_groups mapping.")
+    resolved = _resolve_feature_groups(ranker.feature_names_, groups)
+    order = [row["feature_group"] for row in report["consensus"]]
+    if resolved.keys() != groups.keys() or len(order) != len(groups) or set(order) != groups.keys():
+        raise ValueError("[!] The report must cover every column and rank every group exactly once.")
     known = (
         set(ranker.user_models)
         if ranker.user_models is not None
@@ -160,7 +180,7 @@ def _voters(ranker: FeatureRanker, report: Dict[str, Any], stacklevel: int = 3) 
                 f"but the report's is a {qualified_class}."
             )
         components = report["models"][name].get("components")  # older reports have none
-        if components is not None and components != _components(model):
+        if components is not None and _public_params(components) != _components(model):
             raise ValueError(
                 f"[!] The ranker's model '{name}' has other components than the report's; "
                 "use the ranker the report was made with."
@@ -171,12 +191,18 @@ def _voters(ranker: FeatureRanker, report: Dict[str, Any], stacklevel: int = 3) 
             continue
         current = {}
         if recorded is not None:
+            recorded = _public_params(recorded)
             current = _json_params(model, legacy=report.get("schema_version") != REPORT_SCHEMA_VERSION)
+            if ranker.user_models is None and name in {"catboost", "catboost_regressor"}:
+                # Older built-ins left file output at CatBoost's default.
+                for key in current.keys() - recorded.keys():
+                    if key.split("__")[-1] == "allow_writing_files" and current[key] is False:
+                        del current[key]
             if name in dense:  # 1.x recorded the dense threshold as 0 (or nothing)
                 recorded, current = ({**p, _THRESHOLD: 0} for p in (recorded, current))
         if hashes is not None:  # tagged, so a hash never equals a scalar; one dictionary because a
             # parameter may move between params and param_hashes across scikit-learn versions
-            recorded = {**(recorded or {}), **{k: ("hash", v) for k, v in hashes.items()}}
+            recorded = {**(recorded or {}), **{k: ("hash", v) for k, v in _public_params(hashes).items()}}
             current = {**current, **{k: ("hash", v) for k, v in _param_hashes(model).items()}}
         if different_version:
             # Parameter names differ between scikit-learn versions: compare the shared ones.
@@ -243,9 +269,11 @@ def _prepare(
     run = report.get("run", {})
     # Reports from before scheme 2 carry no key and were fingerprinted with scheme 1.
     scheme = run.get("fingerprint_scheme", 1)
+    if not _is_int(scheme) or scheme not in (1, 2, 3):
+        raise ValueError("[!] Unsupported report fingerprint scheme.")
     expected = run.get("train_data_sha256")
     if expected is not None:
-        supplied = _fingerprint(names, X_values, y_values, scheme)
+        supplied = _fingerprint(names, X_values, y_values, scheme, source=X)
         if supplied != expected:
             raise ValueError("[!] X and y are not the training data this report was ranked from.")
         # The run block leaves the weights key out when there were none.
@@ -254,7 +282,7 @@ def _prepare(
         if ranker.train_data_sha256_ is not None:
             fit_scheme = ranker.fingerprint_scheme_
             if fit_scheme != scheme:
-                supplied = _fingerprint(names, X_values, y_values, fit_scheme)
+                supplied = _fingerprint(names, X_values, y_values, fit_scheme, source=X)
             if supplied != ranker.train_data_sha256_ or expected_weights != ranker.train_weights_sha256_:
                 raise ValueError(
                     "[!] The ranker's latest fit used other training data or weights than the report."
@@ -272,7 +300,16 @@ def _prepare(
     _check_index(X_eval, y_eval, "y_eval")
     _check_index(X_eval, weights[1], "eval_sample_weight")
     y_eval_values = _validate_y(y_eval, len(eval_values))
-    same_data = _fingerprint(names, eval_values, y_eval_values, scheme) == run.get("data_sha256")
+    if scheme < 3 and any(
+        np.any(np.abs(matrix[:, i].astype(float)) >= 2**53)
+        for matrix in (X_values, eval_values) for i in range(len(names)) if i not in categorical
+    ):
+        warnings.warn(
+            "Legacy fingerprints cannot distinguish all integer features at or above 2**53. "
+            "Refit and rank again for exact comparisons.",
+            UserWarning, stacklevel=4,
+        )
+    same_data = _fingerprint(names, eval_values, y_eval_values, scheme, source=X_eval) == run.get("data_sha256")
     if same_data:  # the report's rows with other weights are refused, not recorded
         _check_weights(
             weights[1], len(eval_values), run.get("weights_sha256"), "eval_sample_weight"
@@ -289,9 +326,6 @@ def _kept_columns(
     """The top-k consensus groups, and the positions of their columns in training order."""
     top = [row["feature_group"] for row in report["consensus"][:k]]
     kept = {column for group in top for column in report["feature_groups"][group]}
-    unknown = sorted(kept - set(ranker.feature_names_))
-    if unknown:
-        raise ValueError(f"[!] The report's column '{unknown[0]}' is not a column of the ranker.")
     return top, [i for i, name in enumerate(ranker.feature_names_) if name in kept]
 
 
@@ -341,21 +375,19 @@ def _failure_rows(
     return [
         {"model": f["model"], "stage": f["stage"], "message": f["message"], "k": k}
         for f in failures
-        if f.get("model") in voters and f.get("stage") in FAILURE_STAGES
+        if f.get("model") in (*voters, BASELINE_NAME) and f.get("stage") in FAILURE_STAGES
     ]
 
 
-def _all_failed(
-    sub: FeatureRanker, voters: List[str], message: str, k: int
-) -> List[Dict[str, Any]]:
-    """Fit failures as recorded, and a ranking failure for each voter that did fit."""
-    rows = _failure_rows(sub.fit_failures_, voters, k)
-    failed = {row["model"] for row in rows}
-    return rows + [
-        {"model": name, "stage": "ranking", "message": message, "k": k}
-        for name in voters
-        if name not in failed
-    ]
+def _score_refit(
+    name: str, model: Any, scorer: Any, X: np.ndarray, y: np.ndarray,
+    columns: Optional[List[str]], weights: Optional[np.ndarray],
+) -> tuple:
+    try:
+        score = scorer(model, _model_X(X, columns), _read_only(y), **_score_weights(_read_only(weights)))
+        return name, _finite_float(score, "evaluation score"), None
+    except Exception as error:
+        return name, None, _failure(name, "ranking", error)
 
 
 def _refit_scores(
@@ -372,33 +404,35 @@ def _refit_scores(
     The last value is the dummy's score from the same fit, weights, rows and scorer.
     """
     X_train, y_train, X_eval, y_eval = data
-    nothing: Dict[str, Optional[float]] = {name: None for name in voters}
+    scores: Dict[str, Optional[float]] = {name: None for name in voters}
     try:
         sub.fit(
             X_train, y_train, feature_names=kept, sample_weight=settings["sample_weight"]
         )
     except RuntimeError:  # no model fit
-        return nothing, _failure_rows(sub.fit_failures_, voters, k), None
-    try:
-        with warnings.catch_warnings():
-            # A small k can lose to the dummy; that is the curve, not a warning.
-            warnings.filterwarnings("ignore", message="No model beat the dummy")
-            ranked = sub.rank_features(
-                X_eval,
-                y_eval,
-                scoring=settings["scoring"],
-                feature_groups={KEPT_GROUP: kept},
-                n_repeats=1,
-                random_state=settings["random_state"],
-                sample_weight=settings["eval_sample_weight"],
-            )
-    except RuntimeError as error:  # no model ranked
-        return nothing, _all_failed(sub, voters, str(error), k), None
-    scores: Dict[str, Optional[float]] = {
-        name: ranked["models"][name]["evaluation_score"] if name in ranked["models"] else None
-        for name in voters
-    }
-    return scores, _failure_rows(ranked["failures"], voters, k), ranked["baseline_score"]
+        return scores, _failure_rows(sub.fit_failures_, voters, k), None
+    categorical = [i for i, name in enumerate(kept) if name in sub.categorical_features_]
+    if categorical:
+        X_eval, _ = _encode_categorical(X_eval, categorical, kept, sub.categorical_levels_)
+    else:
+        X_eval = X_eval.astype(float, copy=False)
+    y_eval = (_encode_labels(sub.label_encoder, y_eval) if sub.label_encoder is not None
+              else _float_target(y_eval))
+    columns = sub._model_columns(kept)
+    scorer, weights = settings["scoring"], settings["eval_sample_weight"]
+    failures = list(sub.fit_failures_)
+    baseline = sub._score_baseline(
+        scorer, _model_X(X_eval, columns), _read_only(y_eval), failures, _read_only(weights)
+    )
+    jobs = [
+        (name, model, scorer, X_eval, y_eval, columns, weights)
+        for name, model in sub.trained_models.items()
+    ]
+    for name, score, failure in _run_models(_score_refit, jobs, sub.n_jobs, "[*] Scoring refits", False):
+        scores[name] = score
+        if failure is not None:
+            failures.append(failure)
+    return scores, _failure_rows(failures, voters, k), baseline
 
 
 def _median(scores: Dict[str, Optional[float]]) -> Optional[float]:
@@ -447,12 +481,14 @@ def ablate(
     _stacklevel: int = 3,  # private: FeatureRanker.ablate passes one more
 ) -> Report:
     """A copy of report with an "ablation" block; see FeatureRanker.ablate()."""
+    if report.get("kind") == "featranker_summary":
+        raise ValueError("[!] ablate() needs the raw report. A shared summary omits model and data checks.")
     _warn_if_old_report(report, _stacklevel)
     voters = _voters(ranker, report, _stacklevel)
     n_groups = len(report["consensus"])
     ks = _validate_ks(ks, n_groups)
     scoring = report["scoring"] if scoring is None else scoring
-    scoring_name = _resolve_scorer(scoring)[1]
+    scorer, scoring_name = _resolve_scorer(scoring)
     X_values, y_values, eval_values, y_eval_values, same_holdout = _prepare(
         ranker, (X, y, X_eval, y_eval), report, (sample_weight, eval_sample_weight)
     )
@@ -465,10 +501,9 @@ def ablate(
         train_weight = None if train_weight is None else train_weight[rows]
         X_values, y_values = X_values[rows], y_values[rows]
     settings = {
-        "scoring": scoring,
-        "random_state": report.get("random_state"),
+        "scoring": scorer,
         "sample_weight": train_weight,
-        "eval_sample_weight": eval_sample_weight,
+        "eval_sample_weight": _validate_weights(eval_sample_weight, len(eval_values)),
     }
     dense = _dense_voters(ranker, report)
     curve: List[Dict[str, Any]] = []
@@ -486,23 +521,31 @@ def ablate(
             "feature_groups": top,
             "n_features": len(positions),
             "scores": scores,
+            "baseline_score": k_baseline,
             "median_score": _median(scores),
             "n_models_scored": sum(score is not None for score in scores.values()),
         })
         failures.extend(k_failures)
-        if baseline_score is None:  # the dummy ignores the features, so any k will do
+        if baseline_score is None:  # retain the first available score for older readers
             baseline_score = k_baseline
+    if all(row["baseline_score"] == baseline_score for row in curve):
+        for row in curve:
+            del row["baseline_score"]
     paired = _paired_models(voters, curve)
     for row in curve:
         row["paired_median_score"] = _median({name: row["scores"][name] for name in paired})
     result = copy.deepcopy(report)
+    for entry in result["models"].values():
+        for key in ("params", "param_hashes", "components"):
+            if entry.get(key) is not None:
+                entry[key] = _public_params(entry[key])
     result["ablation"] = {
         "scoring": scoring_name,
         "models": voters,
         "baseline_score": baseline_score,
         "n_groups": n_groups,
         "fingerprint_scheme": FINGERPRINT_SCHEME,
-        "data_sha256": _fingerprint(ranker.feature_names_, eval_values, y_eval_values),
+        "data_sha256": _fingerprint(ranker.feature_names_, eval_values, y_eval_values, source=X_eval),
         "weights_sha256": _weights_fingerprint(
             _validate_weights(eval_sample_weight, len(eval_values))
         ),

@@ -6,9 +6,42 @@ This page shows how to make a run faster and keep its memory in check: a smaller
 
 [Manual](../README.md) | [Models and scoring](models-and-scoring.md) | [Custom models](custom-models.md) | [Reference](../reference.md)
 
+## Estimate work before fitting
+
+Add `--preview` to a ranking command and omit `--output`. The CLI reads both files, validates the inputs and initializes the available models. Automatic grouping still computes correlations. The preview prints a summary without training, scoring or writing a report.
+
+```bash
+featranker --task reg --group fast --target target --scoring r2 \
+  --train-data train.csv --eval-data eval.csv --n-repeats 3 \
+  --max-train-samples 5000 --max-samples 1000 --random-state 7 \
+  --preview --timings 2 0.25
+```
+
+The example assumes 2 seconds per fit and 0.25 seconds per scoring pass. Replace these with averages measured on similar models, hardware and row counts, or omit `--timings`. Estimated serial seconds equal fits × seconds per fit plus passes × seconds per pass. Parallelism, preprocessing and shared predictions can change elapsed time substantially.
+
+### Worksheet for one split
+
+Let `M` be the number of available candidate models, `G` the number of real groups including implicit singletons, `R` the repeats and `S` the number of scorers. Assume every model succeeds. A pass evaluates one scorer on a set of rows. Several scorers may reuse a prediction.
+
+| Work | Count |
+|---|---|
+| Fits including the dummy | `M + 1` |
+| Original and permuted scores | `S × (M + 1 + M × G × R)` |
+| Extra with Python shadows | `M × G × R` primary passes |
+| Extra with evidence | `M` primary training passes, plus unpriced SHAP and correlations |
+| Extra for each distinct ablation size | Up to `M + 1` fits and as many primary passes on **all** evaluation rows. Only voters and the dummy refit when a consensus exists. |
+
+For 1 model, 2 groups, 3 repeats and 1 scorer, expect 2 fits and 8 passes, or 6 serial seconds at the example rates. Shadows raise this to 14 passes. Over 2 identical shadow-enabled splits, expect 4 fits and 28 passes. Sum across splits when their sizes or settings differ.
+
+### Matrix sizes
+
+One float64 matrix costs `8 × rows × columns` bytes before one-hot encoding. For 3 columns, 20 training rows capped at 10 and 12 evaluation rows capped at 4, the fit matrix takes 240 bytes and the shared scoring matrix takes 96 bytes. Each active model also needs a permutation copy. Python shadows double the width, so the full evaluation matrix takes 576 bytes and the scoring matrix 192 bytes. Sampling whole groups can exceed the requested cap.
+
+These are individual buffer sizes. Some arrays share storage. The preview cannot bound peak memory. Allow for the full CSV input, text objects, encoding, estimator state, worker copies, scratch arrays and SHAP.
+
 ## Where the time goes
 
-Ranking time is models x groups x repeats x (1 + shadows) x scored rows. Each option below cuts one of these factors.
+The number of rows processed during permutation scoring grows with model count, group count, repeats and scored rows. Each option below reduces part of that work.
 
 | To cut | Use |
 |---|---|
@@ -65,6 +98,10 @@ A half-size sample already swaps `bp` out of the top three, so judge the ranking
 > The sample is plain random, not stratified. A small one can miss a rare class, and a scorer such as `roc_auc` can then fail. If every model fails, `rank_features()` raises a `RuntimeError` listing the failures. Keep `max_samples` large enough to hold every class; there is no stratified option.
 
 ## Large data
+
+Model jobs share one evaluation sample. Run `python -m spikes.memory.audit` from the checkout to reproduce the single-process measurement. For 20,000 rows, 40 columns and 12 linear models, peak traced allocations fell from 61.64 to 17.69 MiB at 60% and from 98.44 to 25.20 MiB at 100%. Incomplete Spearman pairs gather two columns each. The 20-, 40- and 80-column checks recorded zero full-width row copies. These are Python allocation measurements. Total process memory can be higher.
+
+Workers inherit scikit-learn settings. Built-in encoders use their default array or sparse output, and built-in CatBoost models disable training log files. Custom models control their own output.
 
 Time and memory grow in different places, and each option bounds one of them. The figures below were measured on a 16 GB laptop (Python 3.12, scikit-learn 1.5.1); the raw rows are in [`spikes/memory/FINDINGS.md`](https://github.com/CountZero-Error/Featranker/blob/main/spikes/memory/FINDINGS.md).
 

@@ -147,6 +147,7 @@ classification:
       import: catboost
       class: CatBoostClassifier
       params:
+        allow_writing_files: false
         random_seed: 42
         verbose: false
 
@@ -260,5 +261,6 @@ regression:
       import: catboost
       class: CatBoostRegressor
       params:
+        allow_writing_files: false
         random_seed: 42
         verbose: false

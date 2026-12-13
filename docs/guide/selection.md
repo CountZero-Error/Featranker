@@ -79,7 +79,23 @@ A selected group keeps all its columns, in their original order. Feature names c
 > [!NOTE]
 > Each `fit()` is one `rank_resampled()` run: `cv` rankings, doubled with shadows. Inside `cross_val_score(cv=n)` that is `n x cv` rankings, plus one more run when you fit the final pipeline. `GridSearchCV` multiplies the cost by the number of candidates, plus its final refit. Use `group="fast"` or `"tree"`, a small `cv` and fewer `n_repeats` while searching.
 
+## Compare subsets on unseen rows
+
+Run `python -m examples.compare_subsets` from the checkout. The [example](../../examples/compare_subsets.py) compares 1, 2, 3 and 5 groups with all columns. It uses R² for diabetes and balanced accuracy for breast cancer. Set `tolerance` in those score units before examining results. The example uses 0.01 for illustration.
+
+Each outer training set supplies three shared validation folds. On each fold the selector ranks only its training rows. Each candidate gets its own fit because `k` affects stability tie-breaking. The scaler and downstream model also fit inside the fold. Choose the smallest group count whose mean paired difference (subset minus all) is at least `-tolerance`. A missing pair disqualifies that candidate. If none qualify, keep all features.
+
+Freeze that choice, refit on the outer training set and score each arm once on the same untouched test rows. The example reports group and column counts, inner differences, outer scores, paired differences, elapsed time, failures and the spread across outer folds. The tolerance governs selection and gives no guarantee on new rows.
+
+For example, with scikit-learn 1.5.1 and seed 0, the diabetes folds chose 5, all 10 and 5 columns. Their mean outer R² difference was −0.0120 (SD 0.0140). Breast cancer chose all 30, 5 and all 30 columns, with a mean balanced accuracy difference of −0.0042 (SD 0.0059). These three-fold results illustrate the decision rule. Choose a tolerance appropriate for your own task.
+
+The [nested study](../realdata.md#nested-subset-validation-on-2026-12-12) tested this decision rule with the `fast` preset on 13 datasets. It kept 50.01% of columns on average. In 6 of 39 dataset and model pairs the mean loss exceeded 0.01.
+
+This example assumes independent rows. For repeated subjects or time series, use [grouped or chronological splits](validation.md) in the outer loop, the inner loop **and** the selector. Reindex groups to each training fold, preserve temporal order and gaps, and restrict permutations to match the design.
+
 ## Ablation curve
+
+Before fitting, `ablate()` checks the recorded task and verifies that every feature belongs to exactly one group and every group appears once in the consensus. It scores the refitted voters and dummy directly on the original evaluation rows. A custom scorer never receives a shuffled copy during ablation.
 
 Permutation importance shows how much a fitted model loses when a group becomes noise. It does not show whether the top groups are enough: correlated groups share credit, so each can look small while removing both hurts. `ablate()` checks the ranking by refitting. For each `k`, every model that voted in the consensus is fit again, with the configuration `fit()` used (later `set_params` on your estimators has no effect), on the columns of the top-`k` groups, and scored on the evaluation data. The curve answers "how many groups do I need": where it flattens, later groups add little.
 
@@ -132,7 +148,7 @@ How it works:
 - **Failures.** A model that fails to fit or score at some `k` gets `null` there and an entry in `ablation["failures"]`; other models and ks continue. A model that cannot fit few columns (the built-in `pls_regression` with one column) fails at small `k` this way. `median_score` is the median over the models that did not fail, and `null` if all did.
 - **Paired median.** The models that fail can change from one `k` to the next, so `median_score` can move although no model's score did. Each row therefore also has `n_models_scored` and `paired_median_score`, the median over `paired_models`, the models with a score at every `k` (`null` if none). Prefer `paired_median_score` when `n_models_scored` varies.
 - **Provenance.** The block records `data_sha256` (a [fingerprint](#comparing-runs) of `X_eval` and `y_eval`), `weights_sha256` (`null` without weights), `n_eval_rows`, and `same_holdout`: `true` when that data and weights are the ones the report was ranked on. `false` means not identical, row order included; it does not mean the rows are new.
-- **Baseline.** `baseline_score` is the dummy's score from the refits themselves (same training rows and weights, every `X_eval` row, the scorer used), so it is comparable to the curve. It can differ from the report's `baseline_score`, which used the report's own rows, scorer and `max_samples`. It is `null` only if no refit scored.
+- **Baseline.** Use `row.get("baseline_score", block["baseline_score"])` for each curve row. The block keeps the first successful dummy score, or `null` if none succeeded. When values differ, every row records its own score, including `null` for an unavailable baseline. Inspect `failures` for the affected `k`.
 - **Summary.** `summarize()` adds an `ablation_curve` finding and, when the set of scored models differs between rows, an `ablation_cohort_changed` warning.
 - **Weights.** The ranker does not remember weights, so pass `sample_weight` and `eval_sample_weight` again; they are checked against the report's `run["train_weights_sha256"]` and `run["weights_sha256"]`. A third data set takes any weights.
 
@@ -213,7 +229,7 @@ The per-split findings (`few_families`, `tied_groups` and the rest) are not repe
 Every report has a `run` block that says what it was computed from, so two reports can be told apart without keeping the data.
 
 - `task`, `group`: the preset.
-- `fingerprint_scheme`: `2`. Integer and boolean columns (class labels, for example) are hashed exactly, tagged by dtype kind, so integers above 2**53 differ. Booleans hash as 0 and 1 and `int32` equals `int64` for the same values; an integer column and a float column with the same numbers still differ. `ablate()` reads a report without this key as scheme 1.
+- `fingerprint_scheme` is `3` on new fits. Original integer features are hashed before float conversion, including in each split. The model still uses its numeric matrix. Keep the original column types when reproducing a run. Precision already lost on import cannot be recovered. Scheme 2 can conflate large feature integers, and scheme 1 (also used when the key is absent) can do the same for labels. Loaded rankers retain the original scheme until refitted.
 - `data_sha256`: a fingerprint of the evaluation data for `rank_features()`, and of all the data passed to `rank_resampled()`.
 - `train_data_sha256`: a fingerprint of the data passed to `fit()` (`rank_features()` reports only; `null` for a ranker pickled before 1.12).
 - `weights_sha256` (and `train_weights_sha256`): a fingerprint of the sample weights, present only when weights were given.
@@ -251,7 +267,27 @@ evaluation data differs: True
 training data differs: False
 ```
 
-To compare two resampled reports, check `run["data_sha256"]`, `run["cv"]` and `run["splits_sha256"]` first: with all three equal, the stability tables came from the same rows in the same splits.
+Wrap a saved JSON report with `Report(json.loads(text))`. This example uses the two runs above. One evaluation target changed.
+
+```python
+import json
+from featranker import Report
+
+previous = Report(json.loads(json.dumps(first)))
+current = json.loads(json.dumps(other))
+comparison = previous.compare(current)
+assert comparison["status"] == "incompatible"
+assert "data_changed" in {issue["code"] for issue in comparison["issues"]}
+assert all(row["delta"] is None for row in comparison["groups"])
+
+shared = previous.share_summary()
+assert shared["kind"] == "featranker_summary"
+payload = json.dumps(shared, allow_nan=False)
+```
+
+Read `issues` first. Changes to data, weights, sampled rows, scorer, grouping or voters leave both rankings visible and suppress deltas. Resampled reports are also checked split by split. Interpret deltas only for `comparable` reports. A negative delta means the group moved up because it is the new median rank minus the old one.
+
+Comparison output retains local names. Use `share_summary()` for a separate export with aliases. Each summary has its own aliases, so never join runs by alias. Ranks, counts and group structure can still be sensitive. Review them before sharing and keep the originals for comparison and ablation.
 
 ## Grouped permutation
 

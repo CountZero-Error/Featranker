@@ -336,7 +336,8 @@ class ConsensusSelector(SelectorMixin, BaseEstimator):
             names = list(X.columns)
             feature_names = None
         else:
-            X = np.asarray(X)
+            if not isinstance(X, np.ndarray):
+                X = np.asarray(X, dtype=object)
             if X.ndim != 2:
                 raise ValueError("[!] X must be a two-dimensional feature matrix.")
             # Same default names scikit-learn uses in get_feature_names_out().

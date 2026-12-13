@@ -24,7 +24,6 @@ from typing import Any, Callable, Dict, FrozenSet, List, Literal, Optional, Sequ
 import numpy as np
 import sklearn
 import yaml
-from joblib import Parallel, delayed
 import scipy.sparse
 from scipy.stats import binom
 from sklearn.base import clone, is_regressor
@@ -45,6 +44,7 @@ from sklearn.preprocessing import (
     StandardScaler,
 )
 from sklearn.utils.fixes import parse_version
+from sklearn.utils.parallel import Parallel, delayed
 from tqdm import tqdm
 
 try:
@@ -251,10 +251,24 @@ def _validate_X(
         values = np.array(raw, dtype=target_dtype)
     if values.ndim != 2:
         raise ValueError("[!] X must be a two-dimensional feature matrix.")
+    if expected_names is not None and values.shape[1] != len(expected_names):
+        raise ValueError(
+            f"[!] Expected {len(expected_names)} feature names/columns, "
+            f"got {values.shape[1]}."
+        )
+    if values.shape[0] == 0 or values.shape[1] == 0:
+        raise ValueError("[!] X must contain at least one row and one feature.")
     numeric = values
     if categorical:
+        if max(categorical) >= values.shape[1]:
+            raise ValueError("[!] Categorical feature index exceeds the number of columns.")
         if any(_has_dates(values[:, column]) for column in categorical):
             raise ValueError(NOT_NUMERIC)
+        if any(
+            isinstance(value, (float, np.floating)) and np.isinf(value)
+            for column in categorical for value in values[:, column]
+        ):
+            raise ValueError("[!] X must not contain infinite values.")
         numeric = values[:, np.setdiff1d(np.arange(values.shape[1]), categorical)].astype(float)
     if allow_nan:
         if np.isinf(numeric).any():
@@ -263,13 +277,6 @@ def _validate_X(
         raise ValueError(
             "[!] X must contain only finite values; impute or drop missing "
             "values before ranking."
-        )
-    if values.shape[0] == 0 or values.shape[1] == 0:
-        raise ValueError("[!] X must contain at least one row and one feature.")
-    if expected_names is not None and values.shape[1] != len(expected_names):
-        raise ValueError(
-            f"[!] Expected {len(expected_names)} feature names/columns, "
-            f"got {values.shape[1]}."
         )
 
     if dataframe_names is not None:
@@ -301,6 +308,7 @@ def _is_missing(column: np.ndarray) -> np.ndarray:
     return np.array(
         [value is None
          or isinstance(value, PANDAS_MISSING)
+         or (isinstance(value, (np.datetime64, np.timedelta64)) and np.isnat(value))
          or (isinstance(value, (float, np.floating)) and value != value)
          for value in column],
         dtype=bool,
@@ -411,7 +419,7 @@ def _with_one_hot(
             remainder=make_pipeline(*(step for _, step in numeric_steps)),
             # Keep sparse output unless the estimator rejects sparse input.
             sparse_threshold=0 if dense else 1.0,
-        ),
+        ).set_output(transform="default"),
         estimator,
     )
 
@@ -503,6 +511,12 @@ def _validate_y(y: Any, n_rows: int) -> np.ndarray:
         )
     if len(values) == 0:
         raise ValueError("[!] y must contain at least one value.")
+    # A mixed list of strings and NaN loses the missing marker in a string array.
+    raw = np.asarray(y, dtype=object) if values.dtype.kind in "US" and not hasattr(y, "dtype") else values
+    if (raw.dtype.kind in "fcmM" and np.isnan(raw).any()) or (
+        raw.dtype.kind == "O" and _is_missing(raw).any()
+    ):
+        raise ValueError("[!] y must not contain missing targets.")
     return values
 
 
@@ -565,9 +579,12 @@ def _encode_labels(label_encoder: LabelEncoder, values: np.ndarray) -> np.ndarra
 
 def _float_target(values: np.ndarray) -> np.ndarray:
     try:
-        return np.asarray(values, dtype=float)
+        target = np.asarray(values, dtype=float)
     except (TypeError, ValueError) as error:
         raise ValueError("[!] Regression targets must be numeric.") from error
+    if not np.isfinite(target).all():
+        raise ValueError("[!] Regression targets must be finite.")
+    return target
 
 
 MAX_COUNT = 2**63  # counts must stay serialisable in reports
@@ -663,7 +680,7 @@ def _components(model: Any) -> Dict[str, str]:
     params = model.get_params(deep=True) if hasattr(model, "get_params") else {}
     return {
         key: type(value).__name__
-        for key, value in params.items()
+        for key, value in _public_params(params).items()
         if hasattr(value, "get_params") and not isinstance(value, type)
     }
 
@@ -692,6 +709,20 @@ def _params_equal(first: Dict[str, Any], second: Dict[str, Any]) -> bool:
     return True
 
 
+_CREDENTIAL = re.compile(
+    r"(?:^|_)(?:api_?key|access_?key(?:_?id)?|private_?key|password|passwd|secret|"
+    r"secret_?key|token|credentials?|authorization)(?:__|$)", re.IGNORECASE
+)
+
+
+def _public_params(params: dict) -> dict:
+    """Omit credential fields before serialization, hashing and comparisons."""
+    return {
+        key: value for key, value in params.items()
+        if not (isinstance(key, str) and _CREDENTIAL.search(key.replace("-", "_")))
+    }
+
+
 def _json_params(model: Any, *, legacy: bool = False) -> Dict[str, Any]:
     """
     Estimator params restricted to JSON-safe scalars (finite if float), as plain Python types.
@@ -700,6 +731,7 @@ def _json_params(model: Any, *, legacy: bool = False) -> Dict[str, Any]:
     recorded; NumPy scalars of other types were left out.
     """
     params = model.get_params(deep=True) if hasattr(model, "get_params") else {}
+    params = _public_params(params)
     if not legacy:
         params = {key: _python_scalar(value) for key, value in params.items()}
     params = {
@@ -767,7 +799,7 @@ def _describe(value: Any, depth: int = 0, path: FrozenSet[int] = frozenset()) ->
         if isinstance(value, (set, frozenset)):
             return f"{kind}{{{','.join(sorted(_describe(item, inner, path) for item in value))}}}"
         if isinstance(value, dict):
-            pairs = ((_describe(k, inner, path), _describe(v, inner, path)) for k, v in value.items())
+            pairs = ((_describe(k, inner, path), _describe(v, inner, path)) for k, v in _public_params(value).items())
             return f"dict{{{','.join(sorted(f'{k}:{v}' for k, v in pairs))}}}"
         if isinstance(value, np.ndarray):
             text = _array_text(value, inner, path)
@@ -809,6 +841,7 @@ def _describe(value: Any, depth: int = 0, path: FrozenSet[int] = frozenset()) ->
 def _param_hashes(model: Any) -> Dict[str, str]:
     """sha256 of the described value of each get_params(deep=True) parameter that _json_params leaves out."""
     params = model.get_params(deep=True) if hasattr(model, "get_params") else {}
+    params = _public_params(params)
     held = _json_params(model)
     # An estimator that is itself a deep parameter is described by its type: its params are keys of their own.
     path = frozenset(id(v) for v in params.values() if hasattr(v, "get_params") and not isinstance(v, type))
@@ -819,16 +852,24 @@ def _param_hashes(model: Any) -> Dict[str, str]:
     }
 
 
-def _provenance() -> Dict[str, Optional[str]]:
+def _provenance() -> Dict[str, Any]:
     try:
         featranker_version = importlib.metadata.version("featranker")
     except importlib.metadata.PackageNotFoundError:
         featranker_version = None
+    # Package names such as "shap" are reserved evidence keys in raw reports.
+    optional = []
+    for name in ("catboost", "matplotlib", "pandas", "shap", "xgboost"):
+        try:
+            optional.append(f"{name}=={importlib.metadata.version(name)}")
+        except importlib.metadata.PackageNotFoundError:
+            pass
     return {
         "featranker": featranker_version,
         "python": platform.python_version(),
         "numpy": np.__version__,
         "scikit-learn": sklearn.__version__,
+        "optional_packages": optional,
     }
 
 
@@ -892,7 +933,7 @@ def _resolve_feature_groups(
 HASH_CHUNK_ROWS = 65536
 
 
-FINGERPRINT_SCHEME = 2
+FINGERPRINT_SCHEME = 3
 # Stamped on every report; see report.schema.json.
 REPORT_SCHEMA_VERSION = 2
 # Integer and boolean columns hash as int64, unsigned ones as uint64, never as float.
@@ -930,11 +971,29 @@ def _fingerprint(
     X_values: np.ndarray,
     y_values: np.ndarray,
     scheme: int = FINGERPRINT_SCHEME,
+    *,
+    source: Any = None,
 ) -> str:
     """SHA-256 hex digest of the feature names, feature values, and target values."""
     digest = hashlib.sha256(json.dumps(names).encode())
-    for column in (*X_values.T, y_values):
+    # Scheme 3 reads integer features before validation rounds them to float64.
+    if scheme >= 3 and source is not None and not hasattr(source, "iloc"):
+        source = np.asarray(source, dtype=None if isinstance(source, np.ndarray) else object)
+    for index, column in enumerate(X_values.T):
+        if scheme >= 3 and source is not None:
+            if hasattr(source, "iloc"):
+                series = source.iloc[:, index]
+                raw = series.to_numpy()
+                if series.dtype.kind in EXACT_INTEGER_TYPES and raw.dtype.kind == "f":
+                    raw = series.to_numpy(dtype=object, na_value=None)
+            else:
+                raw = source[:, index]
+            if raw.dtype.kind in EXACT_INTEGER_TYPES or (
+                raw.dtype.kind == "O" and any(isinstance(v, (int, np.integer)) for v in raw)
+            ):
+                column = raw
         _hash_column(digest, column, scheme)
+    _hash_column(digest, y_values, scheme)
     return digest.hexdigest()
 
 
@@ -1332,6 +1391,24 @@ def _sample_whole_groups(rng: np.random.Generator, labels: np.ndarray, size: int
     covered = np.cumsum(np.bincount(inverse)[order])
     chosen = order[: np.searchsorted(covered, size) + 1]
     return np.flatnonzero(np.isin(inverse, chosen))
+
+
+def _sample_rows(
+    n_rows: int, size: int, random_state: Optional[int], labels: Optional[np.ndarray],
+    weights: Optional[np.ndarray], *, training: bool,
+) -> np.ndarray:
+    """Keep the training and evaluation draws on independent, reproducible streams."""
+    sampler = np.random.default_rng(None if random_state is None else [random_state, 3 if training else 2])
+    # Within groups, sample whole groups: a lone sampled row could never move.
+    rows = (_sample_whole_groups(sampler, labels, size) if labels is not None
+            else np.sort(sampler.choice(n_rows, size, replace=False)))
+    if weights is not None and weights[rows].sum() == 0:
+        action = "fitted" if training else "scored"
+        raise ValueError(
+            "[!] The rows drawn by max_samples all have zero sample_weight, "
+            f"so nothing can be {action}; raise max_samples or give those rows weight."
+        )
+    return rows
 
 
 def _labels_fingerprint(
@@ -2118,6 +2195,7 @@ class FeatureRanker:
         # Built-in model name -> registry family; anything else is its own family.
         self.model_families_: Dict[str, str] = {}
         self.user_models = None if models is None else _validate_models(models)
+        self._registry_sha256: Optional[str] = None
         self.models = {} if models is not None else self.init_models()
         self.trained_models: Dict[str, Any] = {}
         # Unfitted clones of the templates the last fit() used (what ablate() refits).
@@ -2129,6 +2207,7 @@ class FeatureRanker:
     def __setstate__(self, state: Dict[str, Any]) -> None:
         # Rankers pickled by 0.4 lack the attributes added in 0.5.
         self.__dict__.update(state)
+        self.__dict__.setdefault("_registry_sha256", None)
         self.__dict__.setdefault("verbose", True)
         # ... and those pickled by 0.6 lack the 0.7 shadow options.
         self.__dict__.setdefault("shadows", False)
@@ -2278,7 +2357,7 @@ class FeatureRanker:
             self.shuffle, shuffle_groups, len(X_values), singletons_ok=not self.shadows
         )
         # Fingerprints cover every row passed, not only the rows fitted on.
-        train_data_sha256 = _fingerprint(names, X_values, y_values)
+        train_data_sha256 = _fingerprint(names, X_values, y_values, source=X)
         train_weights_sha256 = _weights_fingerprint(weights)
         train_shuffle_groups_sha256 = _labels_fingerprint(shuffle_labels)
 
@@ -2294,18 +2373,9 @@ class FeatureRanker:
         train_rows: Optional[np.ndarray] = None
         if max_samples is not None:
             size = _resolve_max_samples(max_samples, len(X_values))
-            sampler = np.random.default_rng(None if random_state is None else [random_state, 3])
-            # Within groups, sample whole groups: a lone sampled row could never move.
-            train_rows = (
-                _sample_whole_groups(sampler, shuffle_labels, size)
-                if shuffle_labels is not None
-                else np.sort(sampler.choice(len(X_values), size, replace=False))
+            train_rows = _sample_rows(
+                len(X_values), size, random_state, shuffle_labels, weights, training=True
             )
-            if weights is not None and weights[train_rows].sum() == 0:
-                raise ValueError(
-                    "[!] The rows drawn by max_samples all have zero sample_weight, "
-                    "so nothing can be fitted; raise max_samples or give those rows weight."
-                )
             if label_encoder is not None:
                 absent = np.setdiff1d(np.arange(len(label_encoder.classes_)), y_values[train_rows])
                 if len(absent):
@@ -2578,32 +2648,27 @@ class FeatureRanker:
         rows: Any = slice(None)
         if max_samples is not None:
             size = _resolve_max_samples(max_samples, len(X_values))
-            sampler = np.random.default_rng(None if random_state is None else [random_state, 2])
-            # Within groups, sample whole groups: a lone sampled row could never move.
-            rows = (
-                _sample_whole_groups(sampler, shuffle_labels, size)
-                if shuffle_labels is not None
-                else np.sort(sampler.choice(len(X_values), size, replace=False))
-            )
-            if weights is not None and weights[rows].sum() == 0:
-                raise ValueError(
-                    "[!] The rows drawn by max_samples all have zero sample_weight, "
-                    "so nothing can be scored; raise max_samples or give those rows weight."
-                )
+            rows = _sample_rows(len(X_values), size, random_state, shuffle_labels, weights, training=False)
         scored_labels = _shuffle_labels(
             self.shuffle,
             None if shuffle_labels is None else shuffle_labels[rows],
             len(y_values[rows]),
         )
+        primary = scoring[0] if isinstance(scoring, (list, tuple)) else scoring
         run = {
             "task": self.task,
             "group": self.group,
             "fingerprint_scheme": self.fingerprint_scheme_,
             "data_sha256": _fingerprint(
-                self.feature_names_, raw_values, y_values, self.fingerprint_scheme_
+                self.feature_names_, raw_values, y_values, self.fingerprint_scheme_, source=X_eval
             ),
             "train_data_sha256": self.train_data_sha256_,
+            "scorer_origin": "sklearn" if isinstance(primary, str) else "callable",
+            "registry_sha256": self._registry_sha256,
         }
+        if max_samples is not None:
+            # A null hash explicitly denotes every row, in input order.
+            run["eval_rows_sha256"] = _labels_fingerprint(rows) if len(rows) < len(y_values) else None
         for key, value in (
             ("train_weights_sha256", self.train_weights_sha256_),
             ("weights_sha256", _weights_fingerprint(weights)),
@@ -2650,7 +2715,8 @@ class FeatureRanker:
         )
         columns = self._model_columns(self.feature_names_)
         # The dummy sees what the models see: their columns (shadows too), form and views.
-        baseline_X = _model_X(X_models[rows], columns)
+        X_scored = X_models[rows]
+        baseline_X = _model_X(X_scored, columns)
         baseline_y, baseline_w = _read_only(y_scored), _read_only(weights_scored)
         baseline_score = self._score_baseline(
             scorer, baseline_X, baseline_y, ranking_failures, baseline_w
@@ -2683,7 +2749,7 @@ class FeatureRanker:
         # Mapped families override the registry's; anything else is its own family.
         family_of = {**self.model_families_, **(self.families or {})}
         jobs = [
-            (name, model, scorer, X_models[rows], y_scored, groups, n_repeats,
+            (name, model, scorer, X_scored, y_scored, groups, n_repeats,
              random_state, baseline_score, family_of.get(name, name),
              None if name in no_shadows else shadow_groups, train_data, columns,
              weights_scored, secondary_scorers, (self.shuffle, scored_labels))
@@ -2743,7 +2809,7 @@ class FeatureRanker:
         if self.shuffle != "rows":
             report["shuffle"] = self.shuffle
         if scored_labels is not None:
-            constant = _constant_within_groups(X_values[rows], scored_labels, groups)
+            constant = _constant_within_groups(X_scored, scored_labels, groups)
             report["constant_within_groups"] = constant
             if constant:
                 warnings.warn(
@@ -2888,6 +2954,8 @@ class FeatureRanker:
         for label, value in (("y", y), ("sample_weight", sample_weight), ("groups", groups)):
             _check_index(X, value, label)
         y_values = _validate_y(y, len(X_values))
+        if self.task == "reg":
+            _float_target(y_values)
         weights = _validate_weights(sample_weight, len(X_values))
         _resolve_feature_groups(names, feature_groups)
         # Each split builds its own ranker; check the names once, up front.
@@ -2914,6 +2982,10 @@ class FeatureRanker:
             # Splitters may give unordered indices; a cyclic shift needs time order.
             splits = [(np.sort(train), np.sort(test)) for train, test in splits]
 
+        # Preserve integer dtypes for the individual train and holdout fingerprints.
+        rows = X.iloc if hasattr(X, "iloc") else (
+            X if isinstance(X, np.ndarray) else np.asarray(X, dtype=object)
+        )
         split_reports: List[Dict[str, Any]] = []
         failures: List[Dict[str, Any]] = []
         for index, (train, evaluation) in enumerate(splits):
@@ -2935,11 +3007,10 @@ class FeatureRanker:
                     shuffle=self.shuffle,
                     families=self.families,
                     max_categories=self.max_categories,
-                    # Names, so "auto" survives the loss of the DataFrame dtypes.
                     categorical=[names[column] for column in categorical] or None,
                 )
                 ranker.fit(
-                    X_values[train],
+                    rows[train],
                     y_values[train],
                     feature_names=names,
                     sample_weight=None if weights is None else weights[train],
@@ -2948,7 +3019,7 @@ class FeatureRanker:
                     random_state=None if random_state is None else (random_state + index) % 2**64,
                 )
                 report = ranker.rank_features(
-                    X_values[evaluation],
+                    rows[evaluation],
                     y_values[evaluation],
                     scoring=scoring,
                     feature_groups=feature_groups,
@@ -2982,9 +3053,11 @@ class FeatureRanker:
             "task": self.task,
             "group": self.group,
             "fingerprint_scheme": FINGERPRINT_SCHEME,
-            "data_sha256": _fingerprint(names, X_values, y_values),
+            "data_sha256": _fingerprint(names, X_values, y_values, source=X),
             "cv": _cv_record(cv),
             "splits_sha256": _splits_fingerprint(splits),
+            "scorer_origin": first["run"]["scorer_origin"],
+            "registry_sha256": first["run"]["registry_sha256"],
         }
         if weights is not None:
             run["weights_sha256"] = _weights_fingerprint(weights)
@@ -3145,8 +3218,9 @@ class FeatureRanker:
         """
         self._built_missing = self.missing
         # Load the YAML config that ships alongside this module.
-        with CONFIG_PATH.open("r", encoding="utf-8") as config_file:
-            config = yaml.safe_load(config_file) or {}
+        registry = CONFIG_PATH.read_bytes()
+        self._registry_sha256 = hashlib.sha256(registry).hexdigest()
+        config = yaml.safe_load(registry) or {}
 
         models: Dict[str, Dict[str, Dict[str, Any]]] = {
             "clf": {"linear": {}, "tree": {}},

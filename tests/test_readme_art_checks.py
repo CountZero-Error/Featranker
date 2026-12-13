@@ -43,9 +43,6 @@ def test_test_extra_installs_the_pypi_renderer():
 
 @pytest.mark.parametrize("name", ["README.md", "README.zh-CN.md"])
 def test_pypi_renders_both_readmes(name):
-    # readme_renderer >= 44 renders Markdown with comrak, not cmarkgfm; without it render() returns None.
-    # The [test] extra installs it (checked above), so CI never skips this.
-    pytest.importorskip("comrak")
-    renderer = pytest.importorskip("readme_renderer.markdown")
+    from readme_renderer import markdown as renderer
     html = renderer.render((ROOT / name).read_text(encoding="utf-8"), variant="GFM")
     assert html and "featranker-banner.svg" in html and "consensus.png" in html

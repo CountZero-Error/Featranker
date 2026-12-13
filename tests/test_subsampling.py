@@ -114,7 +114,10 @@ def test_reproducible_and_seed_dependent():
 
 
 def test_run_record_fingerprints_full_eval_data():
-    assert rank(max_samples=50)["run"] == rank()["run"]
+    sampled = rank(max_samples=50)["run"]
+    assert len(sampled.pop("eval_rows_sha256")) == 64
+    assert sampled == rank()["run"]
+    assert rank(max_samples=1.0)["run"]["eval_rows_sha256"] is None
 
 
 def test_works_with_shadows_evidence_and_dataframe_input():

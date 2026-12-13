@@ -202,7 +202,7 @@ transform(X)
 
 ## Report
 
-`Report` 是 `dict` 的子类：索引、`json.dumps`、pickle 序列化和字典相等性都与普通字典一样。各键的说明见[报告](report.md)。它的三个辅助方法只在调用时才导入 pandas 或 matplotlib。
+`Report` 是 `dict` 的子类：索引、`json.dumps`、pickle 序列化和字典相等性都与普通字典一样。各键的说明见[报告](report.md)。只有表格和绘图方法需要 pandas 或 matplotlib。
 
 ### `Report.summary`
 
@@ -211,6 +211,24 @@ summary()
 ```
 
 返回此报告的 [`summarize()`](#summarize) 发现，适用于单次划分报告和重采样报告。不接受任何参数。
+
+### `Report.compare`
+
+```text
+compare(other)
+```
+
+传入另一份原始 `Report` 或已解码的 JSON 字典。返回值为字典，含 `status`、`issues`、`before`、`after` 和 `groups`。每个组记录变动类型（`same`、`added`、`removed` 或 `regrouped`）、两次排名的中位数和差值。两边的概览列出投票模型、模型族、评分器和失败次数。诊断信息指出受影响的划分或报告。
+
+状态 `comparable` 表示已记录的比较条件一致。存在明确冲突时为 `incompatible`。信息不足、自定义评分器、哑基线失效、划分不完整或运行环境不一致时为 `unverified`。明确冲突优先。后两种状态下 `delta` 为 `None`。仅比较主排名，不比较消融得分。详见[比较运行](guide/selection.md#比较运行)。
+
+### `Report.share_summary`
+
+```text
+share_summary()
+```
+
+返回可序列化为严格 JSON 的独立摘要。组、特征、模型和模型族分别使用 `G`、`X`、`M`、`F` 开头的别名。仅输出摘要标记、评估方式、匿名分组、排名中位数和计数。原始名称、异常文本、模型参数和哈希均不会复制。两种方法均不会拟合模型、读写文件或修改输入。
 
 ### `Report.to_frame`
 

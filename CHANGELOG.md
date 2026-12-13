@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.1.0 - 2026-12-12
+
+- `featranker --preview` shows the candidate models, row counts, fits, scoring passes and matrix sizes before training. Add `--timings FIT_SECONDS PASS_SECONDS` for a serial runtime estimate based on your own measurements.
+
+- `Report.compare(other)` checks saved rankings, voters, groups and provenance. It shows both ranks and withholds deltas when the comparison is incompatible or unverified.
+- `Report.share_summary()` exports anonymous group membership, median ranks and counts. Keep the original report for comparison and ablation.
+- New reports can record the primary scorer origin, model registry digest, optional package versions and actual evaluation row selection. These additions are optional in schema 2.
+- A separate nested validation study evaluates the fast selector against the archived real-data methods. The lightweight example remains the entry point for choosing a subset.
+- The CLI checks the final report path (including `report.txt.json` for `--output report.txt`) against the training, evaluation and grouping files before fitting and again before writing. It refuses aliases, duplicate YAML group names and malformed CSV fields.
+- Missing labels, nonfinite regression targets, infinite numeric categories and wrong-width evaluation matrices fail validation. Reports omit recognized credential parameters from scalar values, hashes and model comparisons. Review free text before sharing.
+- Ablation checks the task, partition and full consensus before refitting. It scores each refit directly and records dummy failures. When dummy scores differ across subsets, each curve row carries its own `baseline_score`. Report schema 2 remains in use.
+- Scheme 3 fingerprints preserve integer features before float conversion. Old reports and pickled rankers keep their original comparison rules.
+- Parallel workers inherit scikit-learn settings. Built-in encoders use their configured array or sparse output, and built-in CatBoost models disable training logs. Evaluation subsamples are shared across model jobs. Incomplete correlations gather only the two columns in each pair.
+- `python -m examples.compare_subsets` compares candidate group counts against all features with paired nested validation in the source checkout.
+
 ## 2.0.2 - 2026-12-01
 
 `--output` appends `.json` instead of replacing a dotted suffix (`run.v1` -> `run.v1.json`, and `--output report.txt` now writes `report.txt.json`, not `report.json`; `--output .json` writes `.json`, not `.json.json`); `--categorical auto` no longer reads the `--sample-weight` column as categorical; CI also tests Python 3.11. README art is regenerated with LF line endings on every platform, and the test suite renders both READMEs with PyPI's renderer.

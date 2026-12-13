@@ -63,7 +63,7 @@
     "run": {
         "task": "reg",
         "group": "all",
-        "fingerprint_scheme": 2,
+        "fingerprint_scheme": 3,
         "data_sha256": "9f2c...",
         "cv": 5,                      # or the splitter's repr
         "splits_sha256": "41ab...",
@@ -126,7 +126,7 @@
 
 `evaluation_mode` 始终是 `"held_out"`。它指明工作流（在传给 `rank_features()` 的数据上评分）；FeatRanker 无法检查这些数据是否真的与训练数据分开。
 
-每个报告都有 `run` 块（在 `provenance` 之后）：`task`、`group`、`fingerprint_scheme`（`2`；整数列和布尔列按精确值哈希，`ablate()` 把没有此键的报告视为方案 1）、`data_sha256`，以及：对 `rank_features()` 还有 `train_data_sha256`（对 1.12 之前序列化的排名器为 `null`）；对 `rank_resampled()` 则改为 `cv` 和 `splits_sha256`，每个划分的报告带有自己的 `run`。当 `feature_groups="auto"` 选择了分组（`ConsensusSelector`、`--feature-groups auto`）时，`run["auto_groups"]` 为 `{"threshold": ..., "method": "spearman-complete-linkage"}`；否则该键不存在。见[比较运行](guide/selection.md#比较运行)。
+每个报告都有 `run` 块（在 `provenance` 之后）：`task`、`group`、`fingerprint_scheme`（新拟合用方案 `3`，在转换为浮点数前保留整数特征的精确值，仍可核对旧方案 2 和 1，缺少该键时按方案 1 处理）、`data_sha256`，以及：对 `rank_features()` 还有 `train_data_sha256`（对 1.12 之前序列化的排名器为 `null`）；对 `rank_resampled()` 则改为 `cv` 和 `splits_sha256`，每个划分的报告带有自己的 `run`。当 `feature_groups="auto"` 选择了分组（`ConsensusSelector`、`--feature-groups auto`）时，`run["auto_groups"]` 为 `{"threshold": ..., "method": "spearman-complete-linkage"}`；否则该键不存在。见[比较运行](guide/selection.md#比较运行)。
 
 当 `shadows=True` 时，报告还有顶层的 `shadows: true`、`shadow_seed` 和 `shadow_mode`（`"joint"` 或 `"independent"`；重采样报告增加 `shadow_test` 块，其稳定性行增加 `shadow_hits`、`shadow_p_value`、`shadow_q_value`、`family_above_shadow_share` 和 `shadow_families`）；每个模型增加 `shadow_importance` 和 `shadow_max`；每个重要性条目增加 `above_shadow`；每个共识行增加 `above_shadow_share` 和 `family_above_shadow`。不使用影子时，这些键都不会出现。
 
@@ -154,9 +154,9 @@
 "ablation": {
     "scoring": "r2",                  # scorer used for the curve
     "models": ["ridge", "random_forest"],   # the voting models that were refit
-    "baseline_score": -0.01,          # the refits' dummy score; null only if no refit scored
+    "baseline_score": -0.01,          # first available refit dummy score, or null
     "n_groups": 10,                   # consensus groups; the largest possible k
-    "fingerprint_scheme": 2,          # scheme of data_sha256 and weights_sha256
+    "fingerprint_scheme": 3,          # scheme of data_sha256 and weights_sha256
     "data_sha256": "9f2c...",         # fingerprint of X_eval and y_eval
     "weights_sha256": None,           # of eval_sample_weight; null without
     "n_eval_rows": 133,
@@ -177,7 +177,7 @@
 }
 ```
 
-得分是模型在作为 `X_eval` 传入的数据上的得分，越高越好。`fingerprint_scheme` 是 `data_sha256` 和 `weights_sha256` 的方案（始终是当前方案，不论报告用哪个方案排名）。`baseline_score` 是各次重新拟合本身得到的哑模型得分，在 `X_eval` 的每一行上用 `scoring` 中指明的评分器计算，因此可能与报告自己的 `baseline_score` 不同；只有当没有任何重新拟合被评分时它才为 `null`。`paired_median_score` 在每个 `k` 上比较同样的模型；当 `n_models_scored` 变化时，`median_score` 则不是。消融的 `failures` 条目有 `model`、`stage`（`"fit"` 或 `"ranking"`）、`message` 和 `k`，没有 `error_type`；它们与报告自己的 `failures` 分开。所有数字都是有限值或 `null`。
+得分是模型在作为 `X_eval` 传入的数据上的得分，越高越好。`fingerprint_scheme` 是 `data_sha256` 和 `weights_sha256` 的方案（始终是当前方案，不论报告用哪个方案排名）。`baseline_score` 是各次重新拟合本身得到的哑模型得分，在 `X_eval` 的每一行上用 `scoring` 中指明的评分器计算，因此可能与报告自己的 `baseline_score` 不同。块中保留首次成功的哑模型得分，全部失败时为 `null`。各个子集得分不同时，每行另有 `baseline_score`，该行的值优先，即便为 `null`。哑模型失败也会记入 `failures`。`paired_median_score` 在每个 `k` 上比较同样的模型；当 `n_models_scored` 变化时，`median_score` 则不是。消融的 `failures` 条目有 `model`、`stage`（`"fit"` 或 `"ranking"`）、`message` 和 `k`，没有 `error_type`；它们与报告自己的 `failures` 分开。所有数字都是有限值或 `null`。
 
 <a id="several-scorers"></a>
 
@@ -239,7 +239,7 @@
     "run": {
         "task": "reg",
         "group": "tree",
-        "fingerprint_scheme": 2,
+        "fingerprint_scheme": 3,
         "data_sha256": "9f2c...",         # evaluation data
         "train_data_sha256": "c07e...",   # data passed to fit()
     },
@@ -298,6 +298,11 @@
 
 ## 来源与可复现性
 
+分享前请检查报告。程序在写入参数、计算参数哈希和比较模型前，会略过名称中可识别的凭据字段，如 `api_key`、`password`、`access_token`、`secret` 和 `credentials`，包括嵌套参数和字典中的同类字段。凭据参数的所有下级字段（如 `credentials__value`）也会被隐藏。异常信息、列名、自定义字段和旧文件仍可能含有敏感信息。请在模型参数之外管理凭据。
+
+- `provenance.optional_packages` 以 `name==version` 字符串列出已安装的可选包，不表示该次运行使用了所有这些包。
+- `run.scorer_origin` 标记主评分器的来源（`sklearn` 或 `callable`）。函数名相同无法证明实现相同。`run.registry_sha256` 标识加载的内置模型配置，自定义模型使用 `null`。
+- 评估抽样时，`run.eval_rows_sha256` 标识实际评分行的有序位置。抽样覆盖全部行时为 `null`。重采样报告把该字段保存在各划分中。解读时请同时核对完整数据指纹。以上字段在旧报告中均可缺省。
 - `provenance` 记录已安装的 `featranker` 版本（包未安装时为 `None`），以及 Python、NumPy 和 scikit-learn 的版本。
 - `run` 记录预设以及数据和划分的指纹，因此可以检查两个报告是否有相同的输入；见[比较运行](guide/selection.md#比较运行)。
 - 每个模型的 `params` 是其已拟合估计器的 `get_params(deep=True)`，仅限于字符串、整数、布尔值、`None` 和有限浮点数。嵌套的估计器对象被省略，而 `ridge__alpha` 这样的管道条目仍然保留。NumPy 的数值和布尔标量、子类以及枚举按普通 Python 类型记录（`ablate()` 同时比较类型和值，所以 `1` 和 `1.0` 不同）；其他值（列表、数组、可调用对象，例如 `ColumnTransformer` 的列选择器）交给 `param_hashes`。
