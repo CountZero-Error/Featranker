@@ -13,6 +13,22 @@ Does FeatRanker's selection keep held-out performance close to using all feature
 - **Letter is the reverse.** `fr_share` kept every feature (share 1.00, delta 0), while `fr_half` and `rf_median`, which cut to half, lost about 0.10 with the linear model (-0.1052 and -0.1000).
 - **Selection bought fewer features, not accuracy.** Only one of 117 pairs was better than all features by more than 0.01 (`rf_median`, kc1, `HistGradientBoosting`).
 
+## Final validation of the live diagnostic
+
+**Test flagged groups with the model you will use.** On `kc1`, adding the flagged groups changed mean balanced accuracy by −0.0108 for the linear model and +0.0258 for histogram boosting. On `ozone-level-8hr`, the linear model gained +0.0199 yet remained 0.1155 below the full model. Keep all columns when the saving does not justify the loss.
+
+For the 2.3.0 release we tested the public `Report.summary()` from 2.2.0 on 13 datasets. We froze each selection on the training rows before scoring. The finding added 194 columns across 32 of 39 partitions. The remaining 7 had no flags. All splits voted and no findings were withheld. Average retention rose from 40.20% to 53.02%.
+
+Each entry counts dataset and model averages across 3 seeds. The 117 comparisons yielded 351 scores with no failures.
+
+| Score for share plus flagged groups compared with | Higher by more than 0.01 | Within ±0.01 | Lower by more than 0.01 |
+|---|---:|---:|---:|
+| Share alone | 17 | 21 | 1 |
+| All columns | 0 | 26 | 13 |
+| Historical nested choice | 1 | 28 | 10 |
+
+The masks matched the earlier union of rules on these same splits. Incomplete evidence can suppress the live finding elsewhere. These are descriptive results on previously studied data. The [archive](../benchmarks/results/diagnostic-20261214/README.md) includes the protocol, replayable votes and per-model results. For your own data, start with the [selection workflow](guide/selection.md#decide-which-features-to-keep).
+
 ## Testing groups backed by two families on 2026-12-14
 
 This study compared selection rules directly. It used the union of the groups passing either rule, even on splits where a summary might withhold a finding. The saved real-data records contain the selected columns and scores. They cannot establish which findings the later diagnostic would emit. The [worked example](guide/selection.md#check-flagged-groups-on-unseen-rows) uses the diagnostic itself.

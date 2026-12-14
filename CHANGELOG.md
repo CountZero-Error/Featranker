@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.0 - 2026-12-14
+
+This is the final planned feature release. Maintenance patches are reserved for critical correctness defects, security vulnerabilities and breaking dependency changes. There is no scheduled release cycle. New features or further studies require the maintainer to reopen development explicitly.
+
+- The [final validation](benchmarks/results/diagnostic-20261214/README.md) evaluated the actual 2.2.0 `family_disagreement` finding on 13 datasets. Adding flagged groups improved 17 of 39 dataset and model averages by more than 0.01 over the share selection. It still lost more than 0.01 against all columns in 13 cases.
+- The [selection guide](docs/guide/selection.md) and [简体中文指南](docs/zh-CN/guide/selection.md) explain when to keep all columns, how to compare subsets on independent, grouped or time-ordered data, and how to interpret missing votes.
+- The runtime package, public interfaces, dependencies, schema 2 and selection defaults are unchanged from 2.2.0. The diagnostic remains advisory.
+- The CLI still appends `.json` to non-JSON output names. For example, `--output report.txt` writes `report.txt.json`. Use that filename when loading saved reports.
+
 ## 2.2.0 - 2026-12-14
 
 - Resampled `Report.summary()` and `summarize()` can now flag `family_disagreement`. A group may have support above 0.5 from at least two families even when its overall share falls below 0.5. This descriptive finding leaves selections, ranking, anonymous summaries and report schema 2 unchanged.

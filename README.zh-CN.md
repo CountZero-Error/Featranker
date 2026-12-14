@@ -2,7 +2,7 @@
 
 <a id="featranker"></a>
 
-<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER 2.2.0 版本，特征排名手册：可检验的特征排名。留出数据、哑基线、单一共识。" width="100%">
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER 2.3.0 版本，特征排名手册：可检验的特征排名。留出数据、哑基线、单一共识。" width="100%">
 
 <p>对模型所依赖的特征组进行排名，并在留出数据上对照哑基线（dummy baseline）加以检验。</p>
 <p>
@@ -20,6 +20,8 @@
 [English](https://github.com/CountZero-Error/Featranker/blob/main/README.md) · 简体中文
 
 </div>
+
+**仅做维护。** 2.3.0 是最后一个计划中的功能版本。今后仅在出现严重的计算或逻辑错误、安全漏洞或依赖项破坏兼容性时发布补丁，没有固定的发布周期。
 
 FeatRanker 训练多个模型，在**独立的**评估数据上测量置换重要性（permutation importance），并把每个模型的排名合并为一个共识排名。内置 **40 个模型**（22 个分类、18 个回归），也可以使用你自己的 scikit-learn 估计器和管道（Pipeline）。可选的随机打乱影子特征可显示哪些特征组胜过纯噪声。
 

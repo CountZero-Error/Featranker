@@ -6,6 +6,15 @@ This page shows how to turn a ranking into a feature subset: `ConsensusSelector`
 
 [Manual](../README.md) | [Validation](validation.md) | [Noise and evidence](noise-and-evidence.md) | [Report](../report.md) | [Reference](../reference.md)
 
+## Decide which features to keep
+
+1. **Define the trade-off first.** Choose the model, score and largest loss you can accept in exchange for collecting fewer columns. Keep all features if dropping them has little practical value.
+2. **Reserve the test rows.** For independent rows, stratify classification splits when possible. Keep each subject in one fold for grouped data. For time series, train on the past, test on the future and leave the required gap. Apply the [same constraints](validation.md) to every inner split and the selector. Restrict shuffles to the dependence structure.
+3. **Compare candidates inside the training data.** Start with the [nested subset example](#compare-subsets-on-unseen-rows). Fit preprocessing and selection on each training fold. Compare each subset with all columns on the same validation rows. Treat a [family disagreement](#check-flagged-groups-on-unseen-rows) as a reason to test another complete group. A flag alone cannot tell you whether adding it helps your model.
+4. **Freeze the decision.** Choose the smallest candidate with complete paired scores within your tolerance. Keep all columns if none qualifies. Investigate failed fits or folds without votes. Refit on the training data, then report the held-out score difference, retained column count and variation across outer folds. If you revise the choice after inspecting test results, use fresh test rows.
+
+The bundled examples assume independent numeric rows. The [real-data results](../realdata.md) show how often a smaller subset cost predictive accuracy even after inner validation.
+
 ## ConsensusSelector in a pipeline
 
 Choosing features from a ranking of all your data and then cross-validating a model on them overstates its performance. `ConsensusSelector` avoids that by ranking inside `fit()`: as a `Pipeline` step under `cross_val_score` or `GridSearchCV`, it reranks on each training fold and never sees the rows it is scored on.

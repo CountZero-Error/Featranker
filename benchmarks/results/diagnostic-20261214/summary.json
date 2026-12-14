@@ -1,0 +1,555 @@
+{
+  "runs": 39,
+  "scores": 351,
+  "flagged_runs": 32,
+  "flagged_groups": 194,
+  "silent_runs": 0,
+  "silent_splits": 0,
+  "withheld_runs": 0,
+  "withheld_groups": 0,
+  "ordinary_no_flag": 7,
+  "dummy_masks": 0,
+  "failed_runs": 0,
+  "mean_retained": {
+    "share": 0.4020009903828493,
+    "plus": 0.5302303255410759
+  },
+  "median_ranking_seconds": 52.50852712499909,
+  "median_run_seconds": 58.124799584038556,
+  "counts": {
+    "plus-share": {
+      "within": 21,
+      "better": 17,
+      "worse": 1,
+      "incomplete": 0
+    },
+    "plus-all": {
+      "within": 26,
+      "better": 0,
+      "worse": 13,
+      "incomplete": 0
+    },
+    "share-all": {
+      "within": 20,
+      "better": 0,
+      "worse": 19,
+      "incomplete": 0
+    },
+    "plus-nested": {
+      "within": 28,
+      "better": 1,
+      "worse": 10,
+      "incomplete": 0
+    }
+  },
+  "datasets": {
+    "letter": {
+      "widths": {
+        "all": [
+          16,
+          16,
+          16
+        ],
+        "share": [
+          16,
+          16,
+          16
+        ],
+        "plus": [
+          16,
+          16,
+          16
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.0,
+          "plus-all": 0.0,
+          "share-all": 0.0,
+          "plus-nested": 0.0
+        },
+        "random_forest": {
+          "plus-share": 0.0,
+          "plus-all": 0.0,
+          "share-all": 0.0,
+          "plus-nested": 0.0009346800377700119
+        },
+        "hist_gb": {
+          "plus-share": 0.0,
+          "plus-all": 0.0,
+          "share-all": 0.0,
+          "plus-nested": 0.002662444808363936
+        }
+      }
+    },
+    "mfeat-zernike": {
+      "widths": {
+        "all": [
+          47,
+          47,
+          47
+        ],
+        "share": [
+          13,
+          12,
+          13
+        ],
+        "plus": [
+          25,
+          22,
+          21
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.052222222222222205,
+          "plus-all": 0.0016666666666666312,
+          "share-all": -0.050555555555555576,
+          "plus-nested": 0.004444444444444399
+        },
+        "random_forest": {
+          "plus-share": 0.02833333333333321,
+          "plus-all": 0.003333333333333336,
+          "share-all": -0.024999999999999873,
+          "plus-nested": 0.0038888888888888675
+        },
+        "hist_gb": {
+          "plus-share": 0.03944444444444443,
+          "plus-all": -0.008888888888888872,
+          "share-all": -0.048333333333333305,
+          "plus-nested": -0.0005555555555555314
+        }
+      }
+    },
+    "spambase": {
+      "widths": {
+        "all": [
+          57,
+          57,
+          57
+        ],
+        "share": [
+          12,
+          14,
+          13
+        ],
+        "plus": [
+          22,
+          28,
+          24
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.009099301309532145,
+          "plus-all": -0.013265894768899203,
+          "share-all": -0.02236519607843135,
+          "plus-nested": 0.002726605875324991
+        },
+        "random_forest": {
+          "plus-share": 0.012514787874528532,
+          "plus-all": -0.0022668640335464785,
+          "share-all": -0.01478165190807501,
+          "plus-nested": 0.0057288372338182665
+        },
+        "hist_gb": {
+          "plus-share": 0.013756017640030946,
+          "plus-all": -0.006019836249912165,
+          "share-all": -0.019775853889943112,
+          "plus-nested": 0.00032174608194535104
+        }
+      }
+    },
+    "analcatdata_authorship": {
+      "widths": {
+        "all": [
+          70,
+          70,
+          70
+        ],
+        "share": [
+          7,
+          5,
+          6
+        ],
+        "plus": [
+          10,
+          12,
+          16
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.05829482318333331,
+          "plus-all": -0.0457668269509505,
+          "share-all": -0.10406165013428381,
+          "plus-nested": -0.03723782102569454
+        },
+        "random_forest": {
+          "plus-share": 0.06471937316982013,
+          "plus-all": -0.014154754609845535,
+          "share-all": -0.07887412777966567,
+          "plus-nested": -0.013943796141938525
+        },
+        "hist_gb": {
+          "plus-share": 0.07080039790105186,
+          "plus-all": -0.023318029618252245,
+          "share-all": -0.0941184275193041,
+          "plus-nested": -0.01835693222837968
+        }
+      }
+    },
+    "jm1": {
+      "widths": {
+        "all": [
+          21,
+          21,
+          21
+        ],
+        "share": [
+          7,
+          5,
+          7
+        ],
+        "plus": [
+          12,
+          12,
+          12
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.002310142601296213,
+          "plus-all": -0.004694172922093102,
+          "share-all": -0.007004315523389315,
+          "plus-nested": 0.0049578860022618425
+        },
+        "random_forest": {
+          "plus-share": 0.0037438446924187665,
+          "plus-all": -0.0016667787997911576,
+          "share-all": -0.0054106234922099245,
+          "plus-nested": 0.021008140864834712
+        },
+        "hist_gb": {
+          "plus-share": 0.003924659355586946,
+          "plus-all": -0.0010654649199530002,
+          "share-all": -0.004990124275539946,
+          "plus-nested": -0.0006960263224500274
+        }
+      }
+    },
+    "kc1": {
+      "widths": {
+        "all": [
+          21,
+          21,
+          21
+        ],
+        "share": [
+          1,
+          3,
+          3
+        ],
+        "plus": [
+          10,
+          10,
+          12
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": -0.010801703859113795,
+          "plus-all": -0.01669527624133771,
+          "share-all": -0.0058935723822239145,
+          "plus-nested": -0.011593235425011192
+        },
+        "random_forest": {
+          "plus-share": -0.00871320490813147,
+          "plus-all": -0.016409180494627734,
+          "share-all": -0.007695975586496262,
+          "plus-nested": 0.0
+        },
+        "hist_gb": {
+          "plus-share": 0.02582173056138341,
+          "plus-all": -0.0029467861911119573,
+          "share-all": -0.028768516752495366,
+          "plus-nested": -0.01315086782376503
+        }
+      }
+    },
+    "ozone-level-8hr": {
+      "widths": {
+        "all": [
+          72,
+          72,
+          72
+        ],
+        "share": [
+          1,
+          1,
+          1
+        ],
+        "plus": [
+          5,
+          5,
+          7
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.019898316970547003,
+          "plus-all": -0.11545017141966647,
+          "share-all": -0.1353484883902135,
+          "plus-nested": -0.0920796322268973
+        },
+        "random_forest": {
+          "plus-share": 0.008079125759700786,
+          "plus-all": -0.013689223936418879,
+          "share-all": -0.021768349696119665,
+          "plus-nested": -0.005541919900264943
+        },
+        "hist_gb": {
+          "plus-share": 0.05942710768271777,
+          "plus-all": -0.059061866916004346,
+          "share-all": -0.11848897459872211,
+          "plus-nested": -0.06343501636278633
+        }
+      }
+    },
+    "wdbc": {
+      "widths": {
+        "all": [
+          30,
+          30,
+          30
+        ],
+        "share": [
+          4,
+          2,
+          3
+        ],
+        "plus": [
+          10,
+          9,
+          8
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.017158294392523366,
+          "plus-all": -0.015089563862928332,
+          "share-all": -0.0322478582554517,
+          "plus-nested": -0.0202978971962617
+        },
+        "random_forest": {
+          "plus-share": 0.015089563862928368,
+          "plus-all": 0.0,
+          "share-all": -0.015089563862928368,
+          "plus-nested": -0.004161799065420542
+        },
+        "hist_gb": {
+          "plus-share": 0.03380549065420565,
+          "plus-all": 0.0,
+          "share-all": -0.03380549065420565,
+          "plus-nested": -0.0046972352024922115
+        }
+      }
+    },
+    "texture": {
+      "widths": {
+        "all": [
+          40,
+          40,
+          40
+        ],
+        "share": [
+          37,
+          37,
+          37
+        ],
+        "plus": [
+          40,
+          40,
+          40
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": -0.00020202020202020332,
+          "plus-all": 0.0,
+          "share-all": 0.00020202020202020332,
+          "plus-nested": 0.00242424242424244
+        },
+        "random_forest": {
+          "plus-share": 0.0012121212121211828,
+          "plus-all": 0.0,
+          "share-all": -0.0012121212121211828,
+          "plus-nested": 0.005252525252525249
+        },
+        "hist_gb": {
+          "plus-share": 0.0,
+          "plus-all": 0.0,
+          "share-all": 0.0,
+          "plus-nested": 0.00040404040404044367
+        }
+      }
+    },
+    "pol": {
+      "widths": {
+        "all": [
+          48,
+          48,
+          48
+        ],
+        "share": [
+          16,
+          16,
+          18
+        ],
+        "plus": [
+          19,
+          21,
+          21
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.0002967646666508135,
+          "plus-all": -4.128505812150962e-05,
+          "share-all": -0.00033804972477232315,
+          "plus-nested": 0.0011720186799139738
+        },
+        "random_forest": {
+          "plus-share": -5.934206210126784e-06,
+          "plus-all": 6.638721287810512e-05,
+          "share-all": 7.23214190882319e-05,
+          "plus-nested": 0.0002377642087513232
+        },
+        "hist_gb": {
+          "plus-share": -0.00031114479105328236,
+          "plus-all": 2.8948578182882063e-05,
+          "share-all": 0.00034009336923616446,
+          "plus-nested": 5.887900394907497e-05
+        }
+      }
+    },
+    "elevators": {
+      "widths": {
+        "all": [
+          18,
+          18,
+          18
+        ],
+        "share": [
+          15,
+          14,
+          14
+        ],
+        "plus": [
+          16,
+          15,
+          14
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 8.791262958163237e-06,
+          "plus-all": -0.00017573409565974085,
+          "share-all": -0.0001845253586179041,
+          "plus-nested": 0.001225188532287776
+        },
+        "random_forest": {
+          "plus-share": -1.926298183574371e-05,
+          "plus-all": 0.0003372769770115432,
+          "share-all": 0.0003565399588472869,
+          "plus-nested": -0.007927586508991094
+        },
+        "hist_gb": {
+          "plus-share": 0.000996482397368011,
+          "plus-all": 0.000272833118910946,
+          "share-all": -0.0007236492784570651,
+          "plus-nested": 0.0007919063698858716
+        }
+      }
+    },
+    "wine_quality": {
+      "widths": {
+        "all": [
+          11,
+          11,
+          11
+        ],
+        "share": [
+          11,
+          11,
+          11
+        ],
+        "plus": [
+          11,
+          11,
+          11
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.0,
+          "plus-all": 0.0,
+          "share-all": 0.0,
+          "plus-nested": 0.00574645642168677
+        },
+        "random_forest": {
+          "plus-share": 0.0,
+          "plus-all": 0.0,
+          "share-all": 0.0,
+          "plus-nested": 0.008071902301317527
+        },
+        "hist_gb": {
+          "plus-share": 0.0,
+          "plus-all": 0.0,
+          "share-all": 0.0,
+          "plus-nested": 0.0023841554245784455
+        }
+      }
+    },
+    "us_crime": {
+      "widths": {
+        "all": [
+          126,
+          126,
+          126
+        ],
+        "share": [
+          6,
+          7,
+          5
+        ],
+        "plus": [
+          11,
+          12,
+          8
+        ]
+      },
+      "mean_deltas": {
+        "linear": {
+          "plus-share": 0.015392560534525831,
+          "plus-all": -0.020001920435882597,
+          "share-all": -0.035394480970408426,
+          "plus-nested": 0.001015833569745217
+        },
+        "random_forest": {
+          "plus-share": 0.01855176676870988,
+          "plus-all": -0.02308391794659233,
+          "share-all": -0.04163568471530221,
+          "plus-nested": -0.017289035115454543
+        },
+        "hist_gb": {
+          "plus-share": 0.02457053027502787,
+          "plus-all": -0.03174979535648551,
+          "share-all": -0.05632032563151338,
+          "plus-nested": -0.020841099662197642
+        }
+      }
+    }
+  },
+  "pilot_sha256": "b9d3d4a5c006f72d9dbf652cff2162847045ae5945b9879c29cedd84a2ec4456"
+}

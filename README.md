@@ -2,7 +2,7 @@
 
 <a id="featranker"></a>
 
-<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV 2.2.0. FEATRANKER: Feature ranking you can check. Held-out data, dummy baseline, one consensus." width="100%">
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV 2.3.0. FEATRANKER: Feature ranking you can check. Held-out data, dummy baseline, one consensus." width="100%">
 
 <p>Rank the feature groups your models rely on, checked on held-out data against a dummy baseline.</p>
 <p>
@@ -20,6 +20,8 @@
 English · [简体中文](https://github.com/CountZero-Error/Featranker/blob/main/README.zh-CN.md)
 
 </div>
+
+**Maintenance only.** 2.3.0 is the final planned feature release. Future patches are reserved for critical correctness defects, security vulnerabilities and breaking dependency changes. There is no scheduled release cycle.
 
 FeatRanker trains many models, measures permutation importance on **separate** evaluation data, and combines each model's ranking into one consensus. It ships with **40 built-in models** (22 classification, 18 regression), or you can bring your own scikit-learn estimators and pipelines. Optional shuffled shadow features show which groups beat pure noise.
 
