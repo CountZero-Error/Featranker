@@ -29,7 +29,7 @@ The two-family rule sometimes lost ground with a correlated proxy. On the primar
 
 Under independent shadows, fast classification selected 3 of 300 pure-noise groups in 2 runs with the two-family rule. The other 7 null configurations selected none. All 17 runs with no consensus counted as empty selections.
 
-The original finding took a median of 6.5 microseconds per report. The [2.2.0 check](../benchmarks/results/families-20261214/verification-2.2.0.json) also checks the individual split votes. It reproduced all 63 flags on 30 retained reports without fitting models or making predictions. Its median time was 42.4 microseconds, with a median ratio to ranking time of 0.00018%, below the 10% limit. Timings depend on hardware and system load.
+The original finding took a median of 6.5 microseconds per report. The [2.2.0 check](../benchmarks/results/families-20261214/verification-2.2.0.json) also checks the individual split votes. It reproduced all 63 flags on 30 retained reports without fitting models or making predictions. Its median time was 43.7 microseconds, with a median ratio to ranking time of 0.00018%, below the 10% limit. Timings depend on hardware and system load.
 
 See the [cell counts, noise selections and timings](../benchmarks/results/families-20261214/summary.json), [reproduction steps](../benchmarks/results/families-20261214/README.md) and [real-data comparison](realdata.md). The [report finding](report.md) suggests groups to check on independent data. It leaves the chosen subset unchanged.
 

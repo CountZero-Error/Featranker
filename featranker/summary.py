@@ -357,7 +357,8 @@ def _matches_votes(row: dict, splits: List[dict]) -> bool:
                                  or any(type(r) is not int or r < 1 for r in ranks)):
         return False
     totals: Dict[str, List[float]] = {}
-    overall = []
+    recorded = []
+    recomputed = []
     for split in splits:
         vote = split.get(row["feature_group"])
         if not vote or not _share(vote.get("above_shadow_share")):
@@ -368,14 +369,17 @@ def _matches_votes(row: dict, splits: List[dict]) -> bool:
         share = math.fsum(fractions.values()) / len(fractions)
         if not math.isclose(share, vote["above_shadow_share"], rel_tol=1e-12):
             return False
-        overall.append(share)
+        recorded.append(vote["above_shadow_share"])
+        recomputed.append(share)
         for family, value in fractions.items():
             totals.setdefault(family, []).append(value)
     shares = row["family_above_shadow_share"]
-    mean = math.fsum(overall) / n
-    if (mean >= MIN_SHADOW_SHARE or not math.isclose(row["above_shadow_share"], mean, rel_tol=1e-12)
-            or shares.keys() != totals.keys()):
+    if shares.keys() != totals.keys():
         return False
+    for split_shares in (recorded, recomputed):
+        mean = math.fsum(split_shares) / n
+        if mean >= MIN_SHADOW_SHARE or not math.isclose(row["above_shadow_share"], mean, rel_tol=1e-12):
+            return False
     for family, values in totals.items():
         observed = math.fsum(values) / n
         saved = shares[family]

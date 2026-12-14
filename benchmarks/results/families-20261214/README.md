@@ -30,7 +30,7 @@ The real-data study compared the rules directly. Its saved columns and scores do
 
 ## Recheck with 2.2.0
 
-The [new timing](verification-2.2.0.json) includes checking the shares against individual split records. The updated rule recovered all 63 expected flags on the 30 retained primary snapshots. Its median cost was 42.4 microseconds per report and the median ratio to ranking time was 0.00018%. The original timing in [summary.json](summary.json) measures the earlier implementation at `e8226c9`.
+The [new timing](verification-2.2.0.json) includes checking the shares against individual split records. The updated rule recovered all 63 expected flags on the 30 retained primary snapshots. Its median cost was 43.7 microseconds per report and the median ratio to ranking time was 0.00018%. The original timing in [summary.json](summary.json) measures the earlier implementation at `e8226c9`.
 
 To recompute the decisions and time the current check using only saved evidence, run these commands at the checkout root.
 

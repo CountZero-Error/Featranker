@@ -72,3 +72,18 @@ def test_roundoff_cannot_turn_an_exact_half_into_disagreement(votes):
     row["family_above_shadow_share"]["forest"] = math.nextafter(.5, 1) if votes == 2 else 1.
     row["above_shadow_share"] = .375 if votes == 2 else math.nextafter(.5, 0)
     assert flagged(raw) == {"private_b"}
+
+
+@pytest.mark.parametrize("saved_half", [True, False])
+def test_both_saved_and_recomputed_split_means_must_be_below_half(saved_half):
+    raw = report()
+    below = math.nextafter(.5, 0)
+    forest = 4 * below - 1 if saved_half else 1.
+    for entry in raw["splits"]:
+        vote = entry["report"]["consensus"][0]
+        vote["family_above_shadow"]["forest"] = forest
+        vote["above_shadow_share"] = .5 if saved_half else below
+    row = raw["stability"][0]
+    row["family_above_shadow_share"]["forest"] = forest
+    row["above_shadow_share"] = below
+    assert flagged(raw) == {"private_b"}
