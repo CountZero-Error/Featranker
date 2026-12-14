@@ -2,7 +2,7 @@
 
 <a id="featranker"></a>
 
-<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV 2.1.0. FEATRANKER: Feature ranking you can check. Held-out data, dummy baseline, one consensus." width="100%">
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER // FEATURE RANKING // FIELD MANUAL // REV 2.2.0. FEATRANKER: Feature ranking you can check. Held-out data, dummy baseline, one consensus." width="100%">
 
 <p>Rank the feature groups your models rely on, checked on held-out data against a dummy baseline.</p>
 <p>
@@ -161,6 +161,8 @@ What this shows:
 - On the untouched test rows the five groups score r2 0.13 against 0.15 for all ten: selection did **not** beat using every feature here, and a smaller feature set is the only gain. The drop from validation to test is mostly two small splits, and partly optimism from choosing `k` on validation (see [Ablation curve](https://github.com/CountZero-Error/Featranker/blob/main/docs/guide/selection.md#ablation-curve)).
 - Report the test number, and do not change the choice because of it, or the test rows become part of the selection.
 - To decide again, use new development data (or cross-validate inside the training rows) and test once more on unused rows.
+
+For a resampled report with `family_disagreement`, [compare the subset with and without the flagged groups](https://github.com/CountZero-Error/Featranker/blob/main/docs/guide/selection.md#check-flagged-groups-on-unseen-rows). The example tests both models against all features and leaves the choice to you.
 
 <img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/04-how-it-works.svg" alt="" width="100%">
 

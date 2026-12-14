@@ -17,7 +17,9 @@ The primary rule requires support above 0.5 from at least two model families. Th
 
 None of the 30 primary null runs selected a group. In a separate null configuration with independent shadows and fast classification, the same family rule selected 3 of 300 groups across 2 runs. The other 6 null configurations selected none under that rule.
 
-Adding the flagged groups changed 32 of 39 real training subsets. Within each dataset and model, we averaged the three paired test differences. The union beat the overall rule by more than 0.01 in 17 pairs, stayed within ±0.01 in 21, and lost more than 0.01 in 1. Compared with all features, the union was within the band in 26 pairs and below it in 13. In this sample the two-family selection equalled the union on every split. The data and split identities were known from earlier work.
+Taking the union of the two selection rules changed 32 of 39 real training subsets. Within each dataset and model, we averaged the three paired test differences. The union beat the overall rule by more than 0.01 in 17 pairs, stayed within ±0.01 in 21, and lost more than 0.01 in 1. Compared with all features, the union was within the band in 26 pairs and below it in 13. In this sample the two-family selection equalled the union on every split. The data and split identities were known from earlier work.
+
+The real-data study compared the rules directly. Its saved columns and scores do not establish whether the diagnostic would have enough evidence to flag each addition. The [worked example](../../../examples/compare_family_groups.py) uses the live finding.
 
 ## Evidence
 
@@ -25,6 +27,25 @@ Adding the flagged groups changed 32 of 39 real training subsets. Within each da
 - [Fresh synthetic data results](synthetic.json) contain 1,440 runs across 48 configurations. All 1,103 splits with no consensus count as misses. All 17 entirely empty runs count as empty selections. No model or ranking failed and every baseline gate was active.
 - [Real-data results](real.json) contain 39 split records, starting with the unchanged 12 pilot records. All 468 scores are present. No dummy fallback was needed. Both the all-column and overall-share baselines matched the [audit](../realdata/realdata-20261212-audit.json) within 1e-9, including matching column counts.
 - [Summary](summary.json) gives per-configuration counts, real-data paired differences, and timing samples. Each synthetic rule's `both` counts runs selecting both c and d. Divide each `by_role` count by the number of successful runs for individual recall. Missing role counts are zero. Divide `noise` by `noise_inputs` for group selection rates and `runs_with_noise` by successful runs for run-level rates. `added` is the two-family selection minus the overall selection. A report finding also requires reliable evidence.
+
+## Recheck with 2.2.0
+
+The [new timing](verification-2.2.0.json) includes checking the shares against individual split records. The updated rule recovered all 63 expected flags on the 30 retained primary snapshots. Its median cost was 42.4 microseconds per report and the median ratio to ranking time was 0.00018%. The original timing in [summary.json](summary.json) measures the earlier implementation at `e8226c9`.
+
+To recompute the decisions and time the current check using only saved evidence, run these commands at the checkout root.
+
+```bash
+python -m pytest -q benchmarks/test_family_study.py tests/test_family_evidence.py
+PYTHONPATH="$PWD:$PWD/benchmarks" python - <<'PY'
+import json
+from pathlib import Path
+from family_results import measure
+
+path = Path("benchmarks/results/families-20261214/synthetic.json")
+result = measure(json.loads(path.read_text())["runs"])
+print(f"[*] Median extra cost {result['median_fraction']:.6%}")
+PY
+```
 
 ## Reproduction
 

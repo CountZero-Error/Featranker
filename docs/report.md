@@ -124,7 +124,9 @@ Every `summarize()` finding has `basis` and `scoring` (the report's scorer name)
 
 For example, shares of 0.75, 1, 0 and 0 with the same families voting on every split give an overall share of 0.4375. The new finding's `evidence["groups"]` maps each flagged name to the overall share and the names and shares of just the supporting families. It requires complete resampled evidence, an active baseline gate, no reported failures and a matching `shadow_families` count. A missing finding can also mean missing evidence.
 
-This information cannot identify an interaction or establish significance. Compare the proposed subset with and without the groups on independent rows. Rankings, selections and the anonymous `share_summary()` export stay unchanged. See the [synthetic checks](calibration.md) and [held-out results](realdata.md).
+The summary checks the recorded shares against each split. A family that did not vote in a split contributes zero for that split. A group with missing, duplicated or inconsistent votes is omitted from the finding.
+
+This information cannot identify an interaction or establish significance. [Compare the proposed subset with and without the groups](guide/selection.md#check-flagged-groups-on-unseen-rows) on independent rows. Rankings, selections and the anonymous `share_summary()` export stay unchanged. See the [synthetic checks](calibration.md) and [held-out results](realdata.md).
 
 ## Structure
 

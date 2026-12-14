@@ -15,6 +15,8 @@ Does FeatRanker's selection keep held-out performance close to using all feature
 
 ## Testing groups backed by two families on 2026-12-14
 
+This study compared selection rules directly. It used the union of the groups passing either rule, even on splits where a summary might withhold a finding. The saved real-data records contain the selected columns and scores. They cannot establish which findings the later diagnostic would emit. The [worked example](guide/selection.md#check-flagged-groups-on-unseen-rows) uses the diagnostic itself.
+
 **Adding groups helped some models and hurt another.** Compared with the overall share rule, the union improved 17 of 39 dataset and model averages by more than 0.01. Another 21 stayed within ±0.01 and 1 fell below the band. On `kc1`, keeping extra columns helped boosting and hurt the linear model. Validate the proposed subset with the model you intend to use.
 
 The [protocol](../benchmarks/FAMILIES.md) used FeatRanker 2.1.0 and a single `fast` ranking on each training split. We scored all columns, groups with overall share ≥0.5, groups with support above 0.5 from at least 2 families, and the union of both selections. All 36 pilot comparisons passed before expansion. The [saved results](../benchmarks/results/families-20261214/real.json) retain the pilot first. Across 13 datasets and 3 seeds we obtained 468 scores in 117 matched comparisons. All 234 full and overall-share scores matched the audit within 1e-9. All selected widths matched the corresponding audit widths.

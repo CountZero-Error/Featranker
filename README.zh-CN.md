@@ -2,7 +2,7 @@
 
 <a id="featranker"></a>
 
-<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER 2.1.0 版本，特征排名手册：可检验的特征排名。留出数据、哑基线、单一共识。" width="100%">
+<img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/featranker-banner.svg" alt="FEATRANKER 2.2.0 版本，特征排名手册：可检验的特征排名。留出数据、哑基线、单一共识。" width="100%">
 
 <p>对模型所依赖的特征组进行排名，并在留出数据上对照哑基线（dummy baseline）加以检验。</p>
 <p>
@@ -161,6 +161,8 @@ test r2, chosen 5 groups: 0.13   all 10 groups: 0.15
 - 在未触碰的测试行上，五个特征组的 r2 为 0.13，而全部十个为 0.15：这里选择**没有**胜过使用全部特征，唯一的收益是特征集更小。验证到测试的下降主要来自两个都很小的划分，部分来自在验证曲线上选择 `k` 带来的乐观偏差（见[消融曲线](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/guide/selection.md#消融曲线)）。
 - 报告测试集的数值，且不要因为它而改变选择，否则测试行就成了选择过程的一部分。
 - 若要重新决定，请使用新的开发数据（或在训练行内做交叉验证），然后在未用过的行上再测试一次。
+
+如果重采样报告中出现 `family_disagreement`，可以[比较加入标记组前后的子集](https://github.com/CountZero-Error/Featranker/blob/main/docs/zh-CN/guide/selection.md#在留出数据上检验标记的组)。示例还会用全部特征作为两种模型的对照，最终选择由你决定。
 
 <img src="https://raw.githubusercontent.com/CountZero-Error/Featranker/main/docs/assets/chapters/zh-04-how-it-works.svg" alt="" width="100%">
 

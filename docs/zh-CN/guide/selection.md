@@ -93,6 +93,27 @@ print(selector.selected_groups_)
 
 示例假设各行独立。对于重复受试者或时间序列，在外层、内层和选择器内部都要采用[分组或按时间划分](validation.md)。按每折的训练行重新对齐组标签，保留时间顺序和间隔，并按研究设计限制置换范围。
 
+## 在留出数据上检验标记的组
+
+当 `report.summary()` 返回 `family_disagreement` 时，一些模型家族支持的组被总体占比规则排除。在源码根目录运行 `python -m examples.compare_family_groups`，即可测量加入这些组的效果。[示例](../../../examples/compare_family_groups.py)使用 scikit-learn 自带的乳腺癌数据集，无需下载。
+
+外层使用 3 折分层划分。每折只在训练行上用 `fast` 排序一次，采用联合影子、3 个内层划分、3 次置换重复和随机种子 0。两种模型共用相同的留出行和以下三套特征。
+
+- `all` 使用全部列。
+- `share` 使用 `min_shadow_share=0.5`。
+- `plus` 在此基础上加入提示中列出的每个组的所有列。多列组整组加入。
+
+下表为使用 scikit-learn 1.5.1 得到的平均平衡准确率。最后一列先计算配对差值的平均数，再四舍五入。
+
+| 模型 | 全部列 | 总体占比 | 加入标记组 | 加入前后之差 |
+|---|---:|---:|---:|---:|
+| 逻辑回归 | 0.9723 | 0.9032 | 0.9390 | +0.0358 |
+| 直方图梯度提升 | 0.9572 | 0.8994 | 0.9379 | +0.0385 |
+
+加入标记组后，两种模型的得分都有提高，但使用全部列时得分仍然最高。结果会随数据集和库版本变化。没有标记组时，两套子集相同。示例会报告缺失的得分，配对不完整时不计算平均差值。如果根据这些结果选择子集，请在新数据上评估最终选择。
+
+要换用自己的数据，请将相互独立的数值行和类别标签传给 `compare(X, y)`。数组列名从 `x0` 开始。可以通过 `feature_groups` 映射将多列合为一组。若要选择组数，请使用[嵌套验证示例](#用未参与选择的数据比较特征子集)。
+
 ## 消融曲线
 
 拟合前，`ablate()` 检查记录的任务，确保每一列恰好属于一组，每一组在共识排名中恰好出现一次。它直接在原评估行上为重新拟合的投票模型和哑模型评分。消融过程中自定义评分器不会收到置换后的数据。
@@ -204,8 +225,9 @@ info within_noise
 | `gate_off` | warning | `baseline_score` 为 `None` 的划分。 |
 | `empty_consensus` | warning | 共识为空的划分。 |
 | `below_shadow` | info | 开启影子特征时，稳定性 `above_shadow_share` 低于 0.5 的特征组。 |
-| `constant_within_groups` | warning | 在某些划分中，在每个打乱组内为常数的特征组（证据 `groups` 和 `splits`）。 |
 | `insufficient_splits` | info | 开启影子特征时，命中检验在这么多划分下无法达到 0.05 的 q 值（`shadow_test.min_p_value > 0.05`，即少于 5 个划分）。 |
+| `constant_within_groups` | warning | 在某些划分中，在每个打乱组内为常数的特征组（证据 `groups` 和 `splits`）。 |
+| `family_disagreement` | info | 总体占比低于 0.5，且至少 2 个家族的支持占比高于 0.5，并通过完整的划分证据核对。可[在留出数据上检验标记的组](#在留出数据上检验标记的组)。 |
 
 ```python
 ranker = FeatureRanker(task="reg", group="fast", shadows=True, shadow_seed=0, verbose=False)

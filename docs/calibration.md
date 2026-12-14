@@ -27,7 +27,9 @@ The [replay](../benchmarks/results/families-20261214/replay.json) on FeatRanker 
 
 The two-family rule sometimes lost ground with a correlated proxy. On the primary design, adding its groups to the overall selection restored 58 individual interaction columns across the runs. The additions also included 3 other signal columns and 2 neutral copies. In the additive control the extra groups included a noise column. Disagreement alone cannot identify an interaction.
 
-Under independent shadows, fast classification selected 3 of 300 pure-noise groups in 2 runs with the two-family rule. The other 7 null configurations selected none. All 17 runs with no consensus counted as empty selections. Reading the extra finding from saved evidence took a median of 6.5 microseconds per report. The median ratio to ranking time was 0.0000268%, below the 10% limit. The check needs no model fits or predictions.
+Under independent shadows, fast classification selected 3 of 300 pure-noise groups in 2 runs with the two-family rule. The other 7 null configurations selected none. All 17 runs with no consensus counted as empty selections.
+
+The original finding took a median of 6.5 microseconds per report. The [2.2.0 check](../benchmarks/results/families-20261214/verification-2.2.0.json) also checks the individual split votes. It reproduced all 63 flags on 30 retained reports without fitting models or making predictions. Its median time was 42.4 microseconds, with a median ratio to ranking time of 0.00018%, below the 10% limit. Timings depend on hardware and system load.
 
 See the [cell counts, noise selections and timings](../benchmarks/results/families-20261214/summary.json), [reproduction steps](../benchmarks/results/families-20261214/README.md) and [real-data comparison](realdata.md). The [report finding](report.md) suggests groups to check on independent data. It leaves the chosen subset unchanged.
 

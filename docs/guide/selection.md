@@ -93,6 +93,27 @@ The [nested study](../realdata.md#nested-subset-validation-on-2026-12-12) tested
 
 This example assumes independent rows. For repeated subjects or time series, use [grouped or chronological splits](validation.md) in the outer loop, the inner loop **and** the selector. Reindex groups to each training fold, preserve temporal order and gaps, and restrict permutations to match the design.
 
+## Check flagged groups on unseen rows
+
+When `report.summary()` returns `family_disagreement`, some families support a group that the overall share rule drops. To measure what those groups add, run `python -m examples.compare_family_groups` from the checkout. The [example](../../examples/compare_family_groups.py) uses scikit-learn's bundled breast cancer dataset and needs no download.
+
+Each of 3 stratified folds uses one `fast` ranking on its training rows, with joint shadows, 3 inner splits, 3 permutation repeats and seed 0. Both models use the same held-out rows and the same three sets of columns.
+
+- `all` uses every column.
+- `share` uses `min_shadow_share=0.5`.
+- `plus` adds every column in each group named by the finding. A group with multiple columns stays together.
+
+The table shows mean balanced accuracy with scikit-learn 1.5.1. The last column averages the paired differences before rounding.
+
+| Model | All | Share | Plus | Plus minus share |
+|---|---:|---:|---:|---:|
+| Logistic regression | 0.9723 | 0.9032 | 0.9390 | +0.0358 |
+| Histogram gradient boosting | 0.9572 | 0.8994 | 0.9379 | +0.0385 |
+
+Both models gained from the added groups and still scored highest with all columns. Results vary across datasets and library versions. If no groups are flagged, the two subsets coincide. The example reports missing scores and omits the mean when a pair is incomplete. If you use these results to choose a subset, evaluate that choice on fresh data.
+
+To adapt the example, pass independent numeric rows and class labels to `compare(X, y)`. Array column names start at `x0`. Supply a `feature_groups` mapping to combine columns. Use the [nested recipe](#compare-subsets-on-unseen-rows) when choosing a group count.
+
 ## Ablation curve
 
 Before fitting, `ablate()` checks the recorded task and verifies that every feature belongs to exactly one group and every group appears once in the consensus. It scores the refitted voters and dummy directly on the original evaluation rows. A custom scorer never receives a shuffled copy during ablation.
@@ -204,8 +225,9 @@ A resampled report has its own findings, in this order, each only when its condi
 | `gate_off` | warning | Splits whose `baseline_score` is `None`. |
 | `empty_consensus` | warning | Splits whose consensus is empty. |
 | `below_shadow` | info | With shadows on, groups whose stability `above_shadow_share` is below 0.5. |
-| `constant_within_groups` | warning | Groups constant within every shuffle group in some splits (evidence `groups` and `splits`). |
 | `insufficient_splits` | info | With shadows on, the hits test cannot reach a q-value of 0.05 with this many splits (`shadow_test.min_p_value > 0.05`, below 5 splits). |
+| `constant_within_groups` | warning | Groups constant within every shuffle group in some splits (evidence `groups` and `splits`). |
+| `family_disagreement` | info | Overall share below 0.5 and support above 0.5 from at least 2 families, verified against complete split evidence. [Check the groups on unseen rows](#check-flagged-groups-on-unseen-rows). |
 
 ```python
 ranker = FeatureRanker(task="reg", group="fast", shadows=True, shadow_seed=0, verbose=False)

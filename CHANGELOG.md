@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2.2.0 - 2026-12-14
 
 - Resampled `Report.summary()` and `summarize()` can now flag `family_disagreement`. A group may have support above 0.5 from at least two families even when its overall share falls below 0.5. This descriptive finding leaves selections, ranking, anonymous summaries and report schema 2 unchanged.
-- The [family study](benchmarks/FAMILIES.md) compares the shadow rules on fresh synthetic data and measures the effect of adding flagged groups on 13 real datasets.
+- The finding checks each group's saved shares against the individual splits. It skips incomplete or inconsistent evidence.
+- Run `python -m examples.compare_family_groups` from the checkout to compare all features, the overall share selection and the same selection with flagged groups added. The example evaluates logistic regression and histogram gradient boosting on the same held-out rows.
+- The [family study](benchmarks/results/families-20261214/README.md) compares shadow selection rules on synthetic data and 13 real datasets. Its real-data comparison uses the union of two rules. The example uses the live finding.
 
 When loading saved reports, use the final filename. The 2.1.0 CLI naming rule still applies, so `--output report.txt` writes `report.txt.json`.
 
