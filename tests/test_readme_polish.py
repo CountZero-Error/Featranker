@@ -67,6 +67,7 @@ def slug(heading):
 
 
 def test_pypi_renders_the_readme():
-    from readme_renderer import markdown as renderer
+    pytest.importorskip("comrak")  # readme_renderer >= 44 markdown backend
+    renderer = pytest.importorskip("readme_renderer.markdown")
     html = renderer.render(body("README.md"))
     assert html and "[!" not in html and "featranker-banner.svg" in html and "consensus.png" in html
